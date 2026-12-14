@@ -1,0 +1,88 @@
+---
+import { NAV } from '../consts';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="logo mono" aria-label="홈으로">
+      <span class="prompt">~/softtrack</span><span class="dollar">$</span><span class="caret">_</span>
+    </a>
+
+    <nav class="nav" id="site-nav">
+      {NAV.map((n) => (
+        <a href={n.href} class:list={['mono', { active: isActive(n.href) }]}>./{n.label}</a>
+      ))}
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn mono" id="open-palette" title="빠른 검색 (Ctrl+K)">
+        <span class="hide-sm">search</span> <kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="theme-toggle" title="밝게 / 어둡게" aria-label="테마 전환">
+        <span class="sun">☀️</span><span class="moon">🌙</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="메뉴 열기">☰</button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; gap: 1.2rem; height: 64px; }
+  .logo { font-weight: 700; color: var(--text); font-size: 1.05rem; }
+  .logo:hover { text-decoration: none; }
+  .prompt { color: var(--accent); }
+  .dollar { color: var(--accent-3); margin-left: .35rem; }
+  .caret { animation: blink 1s steps(1) infinite; color: var(--accent-2); }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .nav { display: flex; gap: .3rem; margin-left: auto; }
+  .nav a {
+    color: var(--muted); padding: .35rem .7rem; border-radius: 8px; font-size: .92rem;
+    transition: all .2s;
+  }
+  .nav a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+  .nav a.active { color: var(--accent); background: var(--surface-2); }
+
+  .actions { display: flex; gap: .4rem; align-items: center; }
+  .icon-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 9px; height: 36px; padding: 0 .6rem; cursor: pointer; font-size: .82rem;
+    display: inline-flex; align-items: center; gap: .4rem; transition: all .2s;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  kbd { font-size: .7rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 .3rem; background: var(--surface-2); }
+  :global(:root[data-theme='dark']) .sun, :global(:root:not([data-theme='dark'])) .moon { display: none; }
+  .menu-btn { display: none; }
+
+  @media (max-width: 760px) {
+    .hide-sm { display: none; }
+    .menu-btn { display: inline-flex; }
+    .nav {
+      position: absolute; top: 64px; left: 0; right: 0; flex-direction: column;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: .8rem 1.2rem; display: none;
+    }
+    .nav.open { display: flex; }
+    .actions { margin-left: auto; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  toggle?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+  });
+  document.getElementById('menu-toggle')?.addEventListener('click', () => {
+    document.getElementById('site-nav')?.classList.toggle('open');
+  });
+</script>

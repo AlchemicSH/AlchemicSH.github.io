@@ -1,0 +1,22 @@
+---
+import { categoryHref, categoryLabel } from '../utils/blog';
+interface Props { id: string; title: string; description: string; date: Date; category: string; subcategory?: string; tags: string[]; }
+const { id, title, description, date, category, subcategory, tags } = Astro.props;
+const d = date.toISOString().slice(0, 10);
+---
+<article class="card post-card reveal">
+  <div class="meta mono"><a class="cat" href={categoryHref(category, subcategory)}>[{categoryLabel(category, subcategory)}]</a><time datetime={d}>{d}</time></div>
+  <h3><a href={`/blog/${id}/`}>{title}</a></h3>
+  <p class="muted">{description}</p>
+  <div class="tags">{tags.map((t) => <a class="tag" href={`/tags/${t}/`}>#{t}</a>)}</div>
+</article>
+<style>
+  .post-card { display: flex; flex-direction: column; gap: .5rem; }
+  .meta { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); }
+  .cat { color: var(--accent-3); }
+  h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+  h3 a { color: var(--text); }
+  h3 a:hover { color: var(--accent); }
+  p { margin: 0; font-size: .93rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
+</style>

@@ -1,0 +1,25 @@
+---
+import { SITE, SOCIALS } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <p class="mono muted">
+      <span class="ok">[✓]</span> © {year} {SITE.author} · built with Astro · hosted on GitHub Pages
+    </p>
+    <div class="links mono">
+      {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+      <a href="/rss.xml">RSS</a>
+      <a href="/privacy/">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--border); margin-top: 4rem; padding: 2rem 0; font-size: .85rem; }
+  .inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+  .inner p { margin: 0; }
+  .ok { color: var(--accent-3); }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--accent); }
+</style>

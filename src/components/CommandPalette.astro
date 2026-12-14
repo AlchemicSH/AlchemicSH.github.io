@@ -1,0 +1,106 @@
+---
+// Ctrl+K (Mac은 ⌘K) 로 여는 빠른 검색창. 페이지와 블로그 글을 한 번에 찾아요.
+import { getCollection } from 'astro:content';
+import { NAV } from '../consts';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const items = [
+  ...NAV.map((n) => ({ type: 'page', title: n.label, href: n.href, hint: n.href })),
+  ...posts.map((p) => ({
+    type: 'post',
+    title: p.data.title,
+    href: `/blog/${p.id}/`,
+    hint: [p.data.category, p.data.subcategory, ...p.data.tags].filter(Boolean).join(' · '),
+  })),
+  { type: 'action', title: 'toggle theme (밝게/어둡게)', href: '#theme', hint: 'action' },
+];
+---
+<div class="palette-backdrop" id="palette" hidden>
+  <div class="palette" role="dialog" aria-label="빠른 검색">
+    <div class="input-row mono">
+      <span class="ps">❯</span>
+      <input id="palette-input" type="text" placeholder="페이지나 글 제목을 입력해 보세요…" autocomplete="off" />
+      <kbd>esc</kbd>
+    </div>
+    <ul id="palette-list" class="list"></ul>
+  </div>
+</div>
+<script id="palette-data" type="application/json" set:html={JSON.stringify(items)} />
+
+<style>
+  .palette-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, .35); backdrop-filter: blur(4px);
+    display: grid; place-items: start center; padding-top: 12vh;
+  }
+  .palette-backdrop[hidden] { display: none; }
+  .palette {
+    width: min(620px, 92vw); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.4); overflow: hidden;
+    animation: pop .18s ease-out;
+  }
+  @keyframes pop { from { transform: scale(.97); opacity: 0; } }
+  .input-row { display: flex; align-items: center; gap: .6rem; padding: .9rem 1rem; border-bottom: 1px solid var(--border); }
+  .ps { color: var(--accent-3); }
+  input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; }
+  kbd { font-size: .7rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 .35rem; color: var(--muted); }
+  .list { list-style: none; margin: 0; padding: .4rem; max-height: 50vh; overflow-y: auto; }
+  .list :global(li) {
+    display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .8rem;
+    border-radius: 10px; cursor: pointer; font-size: .95rem;
+  }
+  .list :global(li.sel) { background: var(--surface-2); color: var(--accent); }
+  .list :global(.type) { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); white-space: nowrap; }
+  .list :global(.empty) { color: var(--muted); justify-content: center; cursor: default; }
+</style>
+
+<script>
+  type Item = { type: string; title: string; href: string; hint: string };
+  const data: Item[] = JSON.parse(document.getElementById('palette-data')!.textContent || '[]');
+  const backdrop = document.getElementById('palette')!;
+  const input = document.getElementById('palette-input') as HTMLInputElement;
+  const list = document.getElementById('palette-list')!;
+  let results: Item[] = data;
+  let sel = 0;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function render() {
+    if (!results.length) { list.innerHTML = '<li class="empty">결과가 없어요 ¯\\_(ツ)_/¯</li>'; return; }
+    list.innerHTML = results.map((r, i) =>
+      `<li data-i="${i}" class="${i === sel ? 'sel' : ''}"><span>${esc(r.title)}</span><span class="type">${r.type} · ${esc(r.hint)}</span></li>`
+    ).join('');
+    list.querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
+  }
+  function filter() {
+    const q = input.value.trim().toLowerCase();
+    results = !q ? data : data.filter((d) => (d.title + ' ' + d.hint).toLowerCase().includes(q));
+    sel = 0; render();
+  }
+  function go(item?: Item) {
+    if (!item) return;
+    if (item.href === '#theme') { document.getElementById('theme-toggle')?.click(); close(); return; }
+    location.href = item.href;
+  }
+  function open() { backdrop.hidden = false; input.value = ''; filter(); input.focus(); }
+  function close() { backdrop.hidden = true; }
+
+  (window as any).openPalette = open;
+  document.getElementById('open-palette')?.addEventListener('click', open);
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+  input.addEventListener('input', filter);
+  list.addEventListener('click', (e) => {
+    const li = (e.target as HTMLElement).closest('li[data-i]') as HTMLElement | null;
+    if (li) go(results[Number(li.dataset.i)]);
+  });
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); backdrop.hidden ? open() : close(); return; }
+    if (backdrop.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, results.length - 1); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); }
+    else if (e.key === 'Enter') go(results[sel]);
+  });
+</script>

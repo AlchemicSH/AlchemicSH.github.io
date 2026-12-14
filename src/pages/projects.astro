@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+const all = ['all', ...new Set(projects.flatMap((p) => p.tags))];
+---
+<BaseLayout title="Projects" description="연구 및 프로젝트">
+  <section class="container section">
+    <p class="mono muted">$ find ~/projects -type d</p>
+    <h1 class="title">Projects</h1>
+    <p class="muted">연구실과 현업에서 진행한 주요 프로젝트예요. 태그를 눌러 걸러볼 수 있어요.</p>
+    {projects.length === 0 && (
+      <div class="card empty mono">
+        <p><span class="ok">$</span> ls ~/projects</p>
+        <p class="muted">total 0 — 새로운 프로젝트를 준비하고 있어요. 🚧</p>
+        <p class="muted">그동안의 연구는 <a href="/about/">./about</a> 의 Publications 에서 볼 수 있어요.</p>
+      </div>
+    )}
+    {projects.length > 0 && <div class="filter mono">
+      {all.map((t, i) => <button class:list={['f', { active: i === 0 }]} data-tag={t}>{t}</button>)}
+    </div>}
+    <div class="grid">
+      {projects.map((p) => (
+        <a class="card proj reveal" href={p.link} target="_blank" rel="noopener" data-tags={p.tags.join('|')}>
+          <div class="top mono"><span class={`st ${p.status}`}>● {p.status}</span><span class="muted">{p.year}</span></div>
+          <h2>{p.title}</h2>
+          <p class="muted">{p.summary}</p>
+          <div class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          <span class="go mono">open ↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.f').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.f').forEach((x) => x.classList.toggle('active', x === b));
+      document.querySelectorAll<HTMLElement>('.proj').forEach((el) => {
+        el.hidden = b.dataset.tag !== 'all' && !el.dataset.tags!.split('|').includes(b.dataset.tag!);
+      });
+    }));
+  </script>
+</BaseLayout>
+<style>
+  .empty { margin-top: 1.5rem; }
+  .empty p { margin: .3rem 0; }
+  .ok { color: var(--accent-3); }
+  .title { font-size: clamp(2rem, 4vw, 2.8rem); margin: .2rem 0; }
+  .filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.5rem 0; }
+  .f { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: .3rem .8rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: .8rem; }
+  .f.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .proj { color: var(--text); display: flex; flex-direction: column; gap: .5rem; position: relative; }
+  .proj[hidden] { display: none; }
+  .proj:hover { text-decoration: none; }
+  .top { display: flex; justify-content: space-between; font-size: .78rem; }
+  .st.paper { color: var(--accent); } .st.research { color: var(--accent-2); } .st.tool { color: var(--accent-3); }
+  h2 { margin: 0; font-size: 1.2rem; font-family: var(--font-mono); }
+  p { margin: 0; font-size: .93rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .go { font-size: .8rem; color: var(--accent); opacity: 0; transition: opacity .2s; }
+  .proj:hover .go { opacity: 1; }
+</style>

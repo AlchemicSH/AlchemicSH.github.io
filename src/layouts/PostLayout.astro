@@ -1,0 +1,96 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { MarkdownHeading } from 'astro';
+import AdSlot from '../components/AdSlot.astro';
+import { categoryHref, categoryLabel } from '../utils/blog';
+import { ADSENSE, SITE, SOCIALS } from '../consts';
+const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn')?.href;
+
+interface Props {
+  title: string; description: string; date: Date; updated?: Date;
+  category: string; subcategory?: string; tags: string[]; headings: MarkdownHeading[]; readingMinutes: number;
+}
+const { title, description, date, updated, category, subcategory, tags, headings, readingMinutes } = Astro.props;
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const toc = headings.filter((h) => h.depth <= 3);
+---
+<BaseLayout title={title} description={description}>
+  <div class="container post-wrap">
+    <article>
+      <header class="post-head">
+        <a href="/blog/" class="mono back">← cd ../blog</a>
+        <p class="mono meta"><a class="cat" href={categoryHref(category, subcategory)}>[{categoryLabel(category, subcategory)}]</a> {fmt(date)}{updated && ` (updated ${fmt(updated)})`} · ☕ {readingMinutes} min read</p>
+        <h1>{title}</h1>
+        <p class="muted desc">{description}</p>
+        <div class="tags">{tags.map((t) => <a class="tag" href={`/tags/${t}/`}>#{t}</a>)}</div>
+      </header>
+      <div class="prose"><slot /></div>
+      <div class="feedback">
+        <p class="mono fb-title">💬 <span class="ok">$</span> echo "feedback"</p>
+        <p>이 글에 대한 질문이나 의견은 편하게 보내주세요!</p>
+        <div class="fb-links">
+          <a class="btn" href={`mailto:${SITE.email}?subject=${encodeURIComponent(`[SoftTrack] ${title}`)}`}>✉ Email</a>
+          {linkedin && <a class="btn" href={linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+        </div>
+      </div>
+      <AdSlot slot={ADSENSE.slots.postBottom} />
+    </article>
+    {toc.length > 0 && (
+      <aside class="toc">
+        <p class="mono muted">// on this page</p>
+        <ul>
+          {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`} data-slug={h.slug}>{h.text}</a></li>)}
+        </ul>
+      </aside>
+    )}
+  </div>
+
+  <script>
+    // 코드 블록에 "copy" 버튼 달기
+    document.querySelectorAll('.prose pre').forEach((pre) => {
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn'; btn.textContent = 'copy';
+      btn.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? '');
+        btn.textContent = 'copied ✓'; setTimeout(() => (btn.textContent = 'copy'), 1500);
+      });
+      pre.appendChild(btn);
+    });
+
+    // 지금 읽고 있는 제목을 목차에서 강조
+    const links = document.querySelectorAll<HTMLAnchorElement>('.toc a');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) links.forEach((l) => l.classList.toggle('active', l.dataset.slug === e.target.id));
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    document.querySelectorAll('.prose h2, .prose h3').forEach((h) => io.observe(h));
+  </script>
+</BaseLayout>
+
+<style>
+  .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 3rem; padding-top: 3rem; }
+  article { min-width: 0; }
+  .back { font-size: .85rem; }
+  .meta { color: var(--muted); font-size: .82rem; margin: 1.2rem 0 .3rem; }
+  .cat { color: var(--accent-3); }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.25; margin: .2rem 0 .6rem; }
+  .desc { font-size: 1.08rem; margin: 0 0 .8rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .post-head { border-bottom: 1px dashed var(--border); padding-bottom: 1.5rem; margin-bottom: 1rem; }
+  .feedback {
+    margin-top: 3rem; padding: 1.3rem 1.5rem; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  }
+  .feedback p { margin: 0 0 .4rem; }
+  .fb-title { font-size: .85rem; color: var(--muted); }
+  .ok { color: var(--accent-3); }
+  .fb-links { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+  .toc { position: sticky; top: 90px; align-self: start; font-size: .85rem; }
+  .toc ul { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
+  .toc li a { display: block; padding: .25rem .8rem; color: var(--muted); margin-left: -2px; border-left: 2px solid transparent; }
+  .toc li.d3 a { padding-left: 1.6rem; }
+  .toc a:hover { color: var(--text); text-decoration: none; }
+  .toc a.active { color: var(--accent); border-left-color: var(--accent); }
+  @media (max-width: 960px) { .post-wrap { grid-template-columns: 1fr; } .toc { display: none; } }
+</style>

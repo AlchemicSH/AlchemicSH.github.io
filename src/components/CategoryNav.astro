@@ -1,0 +1,92 @@
+---
+// 블로그 옆 카테고리 메뉴. 터미널의 tree 명령어처럼 보이게 만들었어요.
+// active 는 지금 보고 있는 주소 (예: "dev" 또는 "dev/github-pages")
+import { getCategoryTree, getPublishedPosts } from '../utils/blog';
+interface Props { active?: string; }
+const { active } = Astro.props;
+const tree = await getCategoryTree();
+const total = (await getPublishedPosts()).length;
+const openCat = active?.split('/')[0];
+const open = tree.find((c) => c.slug === openCat);
+---
+<nav class="cat-nav mono" aria-label="카테고리">
+  <p class="muted head">$ tree ~/blog</p>
+  <a href="/blog/" class:list={['row', { active: !active }]}>
+    <span class="name">📂 all</span><span class="count">{total}</span>
+  </a>
+  <ul class="top">
+    {tree.map((c, i) => {
+      const lastCat = i === tree.length - 1;
+      return (
+        <li>
+          <a href={`/blog/category/${c.slug}/`} class:list={['row', { active: active === c.slug, parent: openCat === c.slug && active !== c.slug, empty: c.posts.length === 0 }]}>
+            <span class="name"><span class="branch">{lastCat ? '└─' : '├─'}</span> {c.name}/</span>
+            <span class="count">{c.posts.length}</span>
+          </a>
+          {c.children.length > 0 && (
+            <ul class="subs">
+              {c.children.map((s, j) => {
+                const path = `${c.slug}/${s.slug}`;
+                return (
+                  <li>
+                    <a href={`/blog/category/${path}/`} class:list={['row', 'sub', { active: active === path, empty: s.posts.length === 0 }]}>
+                      <span class="name"><span class="branch">{lastCat ? '  ' : '│ '} {j === c.children.length - 1 ? '└─' : '├─'}</span> {s.name}</span>
+                      <span class="count">{s.posts.length}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+  {open && open.children.length > 0 && (
+    <ul class="mobile-subs">
+      {open.children.map((s) => {
+        const path = `${open.slug}/${s.slug}`;
+        return (
+          <li><a href={`/blog/category/${path}/`} class:list={['row', 'sub', { active: active === path, empty: s.posts.length === 0 }]}>
+            <span class="name">{s.name}</span><span class="count">{s.posts.length}</span>
+          </a></li>
+        );
+      })}
+    </ul>
+  )}
+</nav>
+<style>
+  .cat-nav {
+    position: sticky; top: 90px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1rem .8rem; font-size: .88rem;
+    max-height: calc(100vh - 110px); overflow-y: auto;
+  }
+  .head { margin: 0 0 .6rem; font-size: .8rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+    padding: .38rem .6rem; border-radius: 8px; color: var(--text); transition: all .15s;
+  }
+  .row.sub { font-size: .8rem; padding: .28rem .5rem; }
+  .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row:hover { background: var(--surface-2); color: var(--accent); text-decoration: none; }
+  .row.empty { color: var(--muted); }
+  .row.parent { color: var(--accent); font-weight: 600; }
+  .row.active { background: var(--accent); color: #fff; }
+  .branch { color: var(--muted); white-space: pre; }
+  .row.active .branch { color: #fff; opacity: .7; }
+  .count {
+    font-size: .72rem; min-width: 1.6rem; text-align: center; padding: .05rem .4rem;
+    border-radius: 999px; background: var(--surface-2); color: var(--muted); flex-shrink: 0;
+  }
+  .row.empty .count { opacity: .55; }
+  .row.active .count { background: rgba(255,255,255,.25); color: #fff; }
+  .mobile-subs { display: none; }
+  @media (max-width: 900px) {
+    .cat-nav { position: static; max-height: none; }
+    .top, .mobile-subs { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .subs, .branch { display: none; }
+    .mobile-subs { margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--border); }
+  }
+</style>

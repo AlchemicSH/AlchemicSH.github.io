@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { about, skills, experience, education } from '../data/cv';
+import pubs from '../data/publications.json';
+import { SITE, SOCIALS } from '../consts';
+
+const years = [...new Set(pubs.papers.map((p) => p.year))].sort((a, b) => (b ?? 0) - (a ?? 0));
+// 논문 종류: publications.json 의 "type" 에 아래 중 하나를 적으면 돼요
+const TYPE_ORDER = ['SCI', 'SCIE', 'SCOPUS', 'KCI', 'International Conference', 'Domestic Conference'];
+const types = TYPE_ORDER.filter((t) => pubs.papers.some((p) => p.type === t));
+const typeClass = (t: string) =>
+  ({ SCI: 'sci', SCIE: 'sci', SCOPUS: 'sci', KCI: 'kci', 'International Conference': 'intl' } as Record<string, string>)[t] ?? 'dom';
+// 특허/수상/뉴스를 group 별로 묶기
+type Item = { group: string; id: string; url: string; text: string; extra?: { label: string; url: string }[] };
+const byGroup = (list: Item[]) => {
+  const m = new Map<string, Item[]>();
+  list.forEach((it) => m.set(it.group, [...(m.get(it.group) ?? []), it]));
+  return [...m.entries()];
+};
+const sections = ([['Patents', pubs.patents], ['Awards & Certificates', pubs.awards], ['News', pubs.news]] as [string, Item[]][])
+  .map(([label, list]) => ({ label, groups: byGroup(list), total: list.length }));
+const groupIcon = (g: string) => (/Award/.test(g) ? '🏆' : /Certificate/.test(g) ? '📜' : /Patent/.test(g) ? '💡' : /News/.test(g) ? '📰' : '•');
+// "Excellent Paper Award - CISC-W'22 [November 2022]" → 이름 / 주관 / 날짜로 나누기
+const splitAward = (t: string) => {
+  const m = t.match(/^(.*?)\s+-\s+(.*?)\s*\[([^\]]+)\]\s*$/);
+  return m ? { name: m[1], org: m[2], date: m[3] } : { name: t, org: '', date: '' };
+};
+const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`);
+---
+<BaseLayout title="About" description="이세한(Se-Han Lee) 이력서 · CV">
+  <section class="container section about-hero">
+    <div class="profile reveal">
+      <div class="avatar-wrap"><img src="/images/profile.jpg" alt="Se-Han Lee" width="180" height="180" /></div>
+      <div>
+        <p class="mono muted">$ cat about.md</p>
+        <h1>Se-Han Lee <span class="muted ko">이세한</span></h1>
+        <p class="mono handle">@{SITE.handle} · Automotive Cybersecurity Engineer</p>
+        {about.summary.map((s) => <p>{s}</p>)}
+        <div class="links">
+          <a class="btn primary" href={`mailto:${SITE.email}`}>✉ Contact</a>
+          {SOCIALS.map((s) => <a class="btn" href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+          <button class="btn" onclick="window.print()">🖨 Print CV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 기술 -->
+  <section class="container section">
+    <h2 class="section-title"><span class="num">01.</span> Skills</h2>
+    <div class="skills">
+      {skills.map((g) => (
+        <div class="card reveal">
+          <h3 class="mono">{g.group}</h3>
+          <div class="chips">{g.items.map((i) => <span class="tag">{i}</span>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 경력 + 학력 타임라인 (탭으로 전환) -->
+  <section class="container section">
+    <h2 class="section-title"><span class="num">02.</span> Timeline</h2>
+    <div class="tabs mono" role="tablist">
+      <button class="tab active" data-tab="experience">experience</button>
+      <button class="tab" data-tab="education">education</button>
+    </div>
+    {[['experience', experience], ['education', education]].map(([key, list]) => (
+      <ol class="timeline" data-panel={key as string} hidden={key !== 'experience'}>
+        {(list as typeof experience).map((it) => (
+          <li class="reveal">
+            <span class={`node ${it.tag}`}></span>
+            <div class="card">
+              <p class="period mono">{it.period}</p>
+              <h3>{it.title}</h3>
+              <p class="org">{it.url ? <a href={it.url} target="_blank" rel="noopener">{it.org}</a> : it.org}</p>
+              {it.details && <ul>{it.details.map((d) => <li class="muted">{d}</li>)}</ul>}
+              {it.links && <p class="extra">{it.links.map((l) => <a class="tag" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    ))}
+  </section>
+
+  <!-- 논문: 검색 + 연도 필터 -->
+  <section class="container section">
+    <h2 class="section-title"><span class="num">03.</span> Publications <span class="muted count mono">({pubs.papers.length})</span></h2>
+    <div class="filters">
+      <input id="pub-search" class="search mono" placeholder="grep -i '키워드' papers.txt" />
+      <div class="year-chips mono">
+        <button class="chip active" data-year="all">all</button>
+        {years.map((y) => <button class="chip" data-year={y}>{y}</button>)}
+      </div>
+      <div class="year-chips mono">
+        <button class="chip type-chip active" data-type="all">all types</button>
+        {types.map((t) => <button class="chip type-chip" data-type={t}>{t} <span class="n">{pubs.papers.filter((p) => p.type === t).length}</span></button>)}
+      </div>
+      <label class="mono first"><input type="checkbox" id="first-only" /> 1저자만</label>
+    </div>
+    <ul class="pubs">
+      {pubs.papers.map((p) => (
+        <li class="pub card" data-year={p.year} data-type={p.type} data-first={p.authors.startsWith('Se-Han Lee') ? '1' : '0'}
+            data-text={`${p.title} ${p.authors} ${p.venue}`.toLowerCase()}>
+          <div class="pub-head mono">
+            <span class="pid">{p.id}</span>
+            <span class="muted">{p.year}</span>
+            <span class={`ptype ${typeClass(p.type)}`}>{p.type}</span>
+            {p.badge && <span class="badge">{p.badge}</span>}
+          </div>
+          <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
+          <p class="muted authors" set:html={hl(p.authors)} />
+          <p class="venue">{p.venue}</p>
+          {p.extra.length > 0 && (
+            <p class="extra">{p.extra.map((e) => <a class="tag" href={e.url} target="_blank" rel="noopener">{e.label}</a>)}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="mono muted empty" id="pub-empty" hidden>검색 결과가 없어요.</p>
+  </section>
+
+  <!-- 특허 / 수상 / 뉴스 (publications.json 의 "group" 별로 묶어서 보여줘요) -->
+  <section class="container section">
+    <h2 class="section-title"><span class="num">04.</span> Patents · Awards · News</h2>
+    <div class="three">
+      {sections.map(({ label, groups, total }) => (
+        <details class="card reveal" open={label !== 'News'}>
+          <summary class="mono">{label} <span class="muted">({total})</span></summary>
+          {groups.map(([group, list]) => (
+            <div class="group">
+              <p class="group-title mono">{groupIcon(group)} {group} <span class="muted">· {list.length}</span></p>
+              {label === 'Awards & Certificates' ? (
+                <ul class="awards">
+                  {list.map((it) => {
+                    const a = splitAward(it.text);
+                    return (
+                      <li class="award">
+                        <a class="mono pid" href={it.url} target="_blank" rel="noopener">{it.id}</a>
+                        <div class="award-body">
+                          <p class="award-name">{a.name}{it.extra?.map((e) => <> <a class="tag" href={e.url} target="_blank" rel="noopener">{e.label}</a></>)}</p>
+                          {a.org && <p class="muted award-org">{a.org}</p>}
+                        </div>
+                        {a.date && <span class="mono muted award-date">{a.date}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <ul class="simple">
+                  {list.map((it) => (
+                    <li>
+                      <a class="mono pid" href={it.url} target="_blank" rel="noopener">{it.id}</a>
+                      {label === 'Patents' && (it.text.includes('등록번호')
+                        ? <span class="pstate reg mono">등록</span>
+                        : <span class="pstate mono">공개</span>)}
+                      {' '}{it.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    // 경력/학력 탭 전환
+    document.querySelectorAll<HTMLButtonElement>('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => {
+          p.hidden = p.dataset.panel !== btn.dataset.tab;
+          p.querySelectorAll('.reveal').forEach((r) => r.classList.add('visible'));
+        });
+      });
+    });
+
+    // 논문 검색 / 필터
+    const search = document.getElementById('pub-search') as HTMLInputElement;
+    const firstOnly = document.getElementById('first-only') as HTMLInputElement;
+    const items = [...document.querySelectorAll<HTMLElement>('.pub')];
+    let year = 'all';
+    let type = 'all';
+    function apply() {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((el) => {
+        const ok = (year === 'all' || el.dataset.year === year)
+          && (type === 'all' || el.dataset.type === type)
+          && (!firstOnly.checked || el.dataset.first === '1')
+          && (!q || el.dataset.text!.includes(q));
+        el.hidden = !ok; if (ok) shown++;
+      });
+      document.getElementById('pub-empty')!.hidden = shown > 0;
+    }
+    search.addEventListener('input', apply);
+    firstOnly.addEventListener('change', apply);
+    document.querySelectorAll<HTMLButtonElement>('.chip[data-year]').forEach((c) => c.addEventListener('click', () => {
+      year = c.dataset.year!;
+      document.querySelectorAll('.chip[data-year]').forEach((x) => x.classList.toggle('active', x === c));
+      apply();
+    }));
+    document.querySelectorAll<HTMLButtonElement>('.chip[data-type]').forEach((c) => c.addEventListener('click', () => {
+      type = c.dataset.type!;
+      document.querySelectorAll('.chip[data-type]').forEach((x) => x.classList.toggle('active', x === c));
+      apply();
+    }));
+  </script>
+</BaseLayout>
+
+<style>
+  .about-hero { padding-top: 3.5rem; }
+  .profile { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; align-items: start; }
+  .avatar-wrap {
+    padding: 5px; border-radius: 50%; width: 190px; height: 190px;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+    animation: spin 8s linear infinite;
+  }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid var(--bg); animation: spin 8s linear infinite reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 { margin: .2rem 0; font-size: clamp(2rem, 4vw, 2.8rem); }
+  .ko { font-size: .55em; font-weight: 400; }
+  .handle { color: var(--accent-2); margin-top: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .skills h3 { margin: 0 0 .8rem; font-size: 1rem; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+  .tabs { display: flex; gap: .4rem; margin-bottom: 1.5rem; }
+  .tab, .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    padding: .4rem .9rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: .85rem;
+  }
+  .tab.active, .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .timeline { list-style: none; padding: 0 0 0 1.8rem; margin: 0; border-left: 2px dashed var(--border); }
+  .timeline > li { position: relative; margin-bottom: 1.2rem; }
+  .node { position: absolute; left: calc(-1.8rem - 8px); top: 1.3rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--glow); }
+  .node.work { background: var(--accent-3); } .node.military { background: var(--warn); } .node.edu { background: var(--accent-2); }
+  .period { margin: 0; color: var(--accent-2); font-size: .8rem; }
+  .timeline h3 { margin: .2rem 0; font-size: 1.1rem; }
+  .org { margin: 0; }
+  .timeline ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .93rem; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-bottom: 1.2rem; }
+  .search {
+    flex: 1 1 260px; padding: .6rem .9rem; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: .9rem; outline: none;
+  }
+  .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+  .year-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .first { font-size: .85rem; color: var(--muted); display: flex; gap: .3rem; align-items: center; }
+  .count { font-size: .7em; }
+  .pubs { list-style: none; padding: 0; display: grid; gap: .8rem; }
+  .pub { padding: 1rem 1.2rem; }
+  .pub[hidden] { display: none; }
+  .pub-head { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; font-size: .78rem; }
+  /* 논문 종류 라벨 색 */
+  .ptype { padding: .05rem .5rem; border-radius: 999px; border: 1px solid currentColor; font-size: .72rem; }
+  .ptype.dom { color: var(--muted); }
+  .ptype.kci { color: var(--accent-3); }
+  .ptype.intl { color: var(--accent-2); }
+  .ptype.sci { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .type-chip .n { opacity: .6; font-size: .85em; }
+  .pid { color: var(--accent-3); font-weight: 700; }
+  .badge { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); padding: .05rem .5rem; border-radius: 999px; }
+  .pub h3 { margin: .35rem 0; font-size: 1.02rem; line-height: 1.45; }
+  .pub h3 a { color: var(--text); }
+  .pub h3 a:hover { color: var(--accent); }
+  .authors, .venue { margin: .1rem 0; font-size: .88rem; }
+  .authors :global(mark) { background: none; color: var(--accent); font-weight: 700; }
+  .extra { margin: .5rem 0 0; display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .three { display: grid; gap: 1rem; }
+  summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .simple { padding-left: 1rem; font-size: .9rem; }
+  .simple li { margin: .45rem 0; }
+  .group { margin-top: 1rem; }
+  .group + .group { border-top: 1px dashed var(--border); padding-top: .8rem; }
+  .group-title { margin: 0 0 .4rem; font-size: .85rem; font-weight: 700; color: var(--accent-2); }
+  .awards { list-style: none; margin: 0; padding: 0; }
+  .award { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: baseline; padding: .5rem .4rem; border-radius: 8px; }
+  .award:hover { background: var(--surface-2); }
+  .award p { margin: 0; }
+  .award-name { font-weight: 600; font-size: .93rem; }
+  .award-org { font-size: .84rem; }
+  .award-date { font-size: .76rem; white-space: nowrap; }
+  .pstate { font-size: .7rem; padding: .02rem .4rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); margin-left: .3rem; }
+  .pstate.reg { color: var(--warn); border-color: currentColor; }
+  @media (max-width: 600px) {
+    .award { grid-template-columns: 3.2rem minmax(0, 1fr); }
+    .award-date { grid-column: 2; }
+  }
+
+  @media (max-width: 760px) {
+    .profile { grid-template-columns: 1fr; justify-items: start; }
+    .skills { grid-template-columns: 1fr; }
+  }
+  @media print {
+    :global(.site-header), :global(.site-footer), .links, .filters, .tabs { display: none !important; }
+    .timeline[hidden] { display: block !important; }
+    :global(.reveal) { opacity: 1 !important; transform: none !important; }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { SITE, ADSENSE } from '../consts';
+
+interface Props { title?: string; description?: string; }
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.shortTitle}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/softtrack-logo.png', Astro.site)} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- 폰트: 한글 Pretendard + 코드용 JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+    <!-- 구글 애드센스: consts.ts 에 client 를 넣었을 때만 들어가요 -->
+    {ADSENSE.client && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`} crossorigin="anonymous"></script>
+    )}
+
+    <!-- 화면 깜빡임 없이 저장된 테마 적용 -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <CommandPalette />
+
+    <style>
+      .scroll-progress {
+        position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+    </style>
+    <script>
+      // 1) 스크롤하면 요소가 스르륵 나타나는 효과
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // 2) 맨 위 읽기 진행 막대
+      const bar = document.getElementById('scroll-progress')!;
+      const onScroll = () => {
+        const h = document.documentElement;
+        const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        bar.style.width = `${p * 100}%`;
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+
+      // 3) 콘솔을 열어본 개발자에게 인사 👋
+      console.log('%c> whoami\n%cSe-Han Lee · Automotive Cybersecurity Engineer\n힌트: 홈 화면 터미널에서 `help` 를 입력해 보세요 :)',
+        'color:#16a34a;font:600 14px monospace', 'color:#6d28d9;font:12px monospace');
+    </script>
+  </body>
+</html>

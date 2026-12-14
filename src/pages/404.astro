@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="404">
+  <section class="container nf">
+    <pre class="mono glitch" data-text="404">404</pre>
+    <div class="card mono log">
+      <p><span class="err">[ERROR]</span> Segmentation fault (core dumped)</p>
+      <p><span class="warn">[WARN]</span> 요청한 페이지를 찾을 수 없어요: <span id="path"></span></p>
+      <p><span class="ok">[HINT]</span> <a href="/">cd ~</a> 로 돌아가거나 <kbd>Ctrl K</kbd> 로 검색해 보세요.</p>
+    </div>
+  </section>
+  <script>document.getElementById('path')!.textContent = location.pathname;</script>
+</BaseLayout>
+<style>
+  .nf { min-height: 60vh; display: grid; place-items: center; text-align: center; padding: 4rem 0; }
+  .glitch { position: relative; font-size: clamp(6rem, 20vw, 10rem); font-weight: 700; margin: 0; color: var(--accent); }
+  .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; }
+  .glitch::before { color: var(--accent-2); animation: g1 2.5s infinite; clip-path: inset(0 0 60% 0); }
+  .glitch::after { color: var(--accent-3); animation: g2 2s infinite; clip-path: inset(55% 0 0 0); }
+  @keyframes g1 { 0%, 90%, 100% { transform: none; } 92% { transform: translate(-4px, 2px); } 96% { transform: translate(3px, -2px); } }
+  @keyframes g2 { 0%, 88%, 100% { transform: none; } 90% { transform: translate(4px, 1px); } 94% { transform: translate(-3px, -1px); } }
+  .log { text-align: left; font-size: .9rem; }
+  .log p { margin: .3rem 0; }
+  .err { color: #ef4444; } .warn { color: var(--warn); } .ok { color: var(--accent-3); }
+</style>

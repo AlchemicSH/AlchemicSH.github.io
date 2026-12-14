@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogListing from '../../components/BlogListing.astro';
+import { getPublishedPosts } from '../../utils/blog';
+
+const posts = await getPublishedPosts();
+---
+<BaseLayout title="Blog" description="사이버보안, 개발, 연구 이야기">
+  <BlogListing
+    posts={posts}
+    prompt="$ ls -lt ~/blog"
+    title="Blog"
+    subtitle="사이버보안, 자동차 보안, 연구, 그리고 개발하면서 배운 것들을 기록해요."
+  />
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+// 카테고리별 글 목록
+//   /blog/category/dev/               → Dev 전체
+//   /blog/category/dev/github-pages/  → Dev 안의 GitHub Pages
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogListing from '../../../components/BlogListing.astro';
+import { getCategoryTree } from '../../../utils/blog';
+
+export async function getStaticPaths() {
+  const tree = await getCategoryTree();
+  return tree.flatMap((c) => [
+    { params: { path: c.slug }, props: { name: c.name, label: c.name, posts: c.posts } },
+    ...c.children.map((s) => ({
+      params: { path: `${c.slug}/${s.slug}` },
+      props: { name: s.name, label: `${c.name}/${s.name}`, posts: s.posts },
+    })),
+  ]);
+}
+const { name, label, posts } = Astro.props;
+const { path } = Astro.params;
+---
+<BaseLayout title={`${name} 카테고리`} description={`${label} 카테고리의 글 모음`}>
+  <BlogListing
+    posts={posts}
+    prompt={`$ ls -lt ~/blog/${label}/`}
+    title={name}
+    subtitle={`${label} 카테고리의 글이에요.`}
+    activePath={path}
+  />
+</BaseLayout>

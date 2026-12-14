@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Terminal from '../components/Terminal.astro';
+import ParticleField from '../components/ParticleField.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { ROLES } from '../consts';
+import pubs from '../data/publications.json';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const stats = [
+  { n: pubs.papers.length, label: 'Papers' },
+  { n: pubs.patents.length, label: 'Patents' },
+  { n: pubs.awards.length, label: 'Awards & Certs' },
+  { n: new Date().getFullYear() - 2013, label: 'Years in Security' },
+];
+
+const focus = [
+  { icon: '🚗', title: 'Automotive Security', text: 'ISO/SAE 21434 · UNECE R155 기반 차량 사이버보안 컨설팅과 인증 심사 대응' },
+  { icon: '🛡️', title: 'Moving Target Defense', text: '공격자가 노리는 표적을 계속 바꿔 공격을 어렵게 만드는 능동형 방어 연구' },
+  { icon: '🐞', title: 'Fuzzing & CPS', text: 'UAV(드론) 등 사이버-물리 시스템에서 작은 입력이 큰 결과를 낳는 지점 찾기' },
+];
+---
+<BaseLayout>
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <ParticleField />
+    <div class="container hero-grid">
+      <div class="intro">
+        <p class="mono hello"><span class="ok">$</span> echo "Hello, World!"</p>
+        <h1>
+          안녕하세요,<br />
+          <span class="gradient-text">이세한</span>입니다.
+        </h1>
+        <p class="role mono">
+          &gt; <span id="typed"></span><span class="cursor">▌</span>
+        </p>
+        <p class="lead muted">
+          현재 자동차 사이버보안 규제 컴플라이언스 업무 및 컨설팅을 수행하는 엔지니어입니다.
+          이곳은 제 이력과 사이버보안 이야기를 기록하는 공간입니다.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="/about/">./about_me.sh</a>
+          <a class="btn" href="/blog/">cat blog/*</a>
+        </div>
+      </div>
+      <div class="term-wrap">
+        <Terminal />
+      </div>
+    </div>
+    <a href="#stats" class="scroll-hint mono" aria-label="아래로">scroll ↓</a>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="container stats" id="stats">
+    {stats.map((s) => (
+      <div class="card stat reveal">
+        <span class="num mono" data-count={s.n}>0</span>
+        <span class="muted">{s.label}</span>
+      </div>
+    ))}
+  </section>
+
+  <!-- ========== FOCUS ========== -->
+  <section class="section container">
+    <h2 class="section-title"><span class="num">01.</span> What I do</h2>
+    <div class="grid3">
+      {focus.map((f) => (
+        <div class="card focus reveal tilt">
+          <div class="icon">{f.icon}</div>
+          <h3>{f.title}</h3>
+          <p class="muted">{f.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ========== LATEST POSTS ========== -->
+  <section class="section container">
+    <h2 class="section-title"><span class="num">02.</span> Latest posts</h2>
+    <div class="grid3">
+      {posts.map((p) => <PostCard id={p.id} {...p.data} />)}
+    </div>
+    <p class="more"><a class="btn" href="/blog/">모든 글 보기 →</a></p>
+  </section>
+
+  <script define:vars={{ ROLES }}>
+    // 타이핑 효과: 문구를 한 글자씩 썼다 지웠다 반복
+    const el = document.getElementById('typed');
+    let r = 0, i = 0, del = false;
+    function tick() {
+      const word = ROLES[r];
+      i += del ? -1 : 1;
+      el.textContent = word.slice(0, i);
+      let wait = del ? 35 : 70;
+      if (!del && i === word.length) { del = true; wait = 1600; }
+      else if (del && i === 0) { del = false; r = (r + 1) % ROLES.length; wait = 300; }
+      setTimeout(tick, wait);
+    }
+    tick();
+  </script>
+
+  <script>
+    // 숫자 카운트업 애니메이션
+    const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement; const target = Number(el.dataset.count);
+        const start = performance.now();
+        const step = (t: number) => {
+          const p = Math.min(1, (t - start) / 1200);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step); io.unobserve(el);
+      });
+    }, { threshold: .5 });
+    counters.forEach((c) => io.observe(c));
+
+    // 카드에 마우스를 올리면 살짝 기울어지는 3D 효과
+    document.querySelectorAll<HTMLElement>('.tilt').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave', () => (card.style.transform = ''));
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; min-height: calc(100vh - 64px); display: grid; align-items: center; overflow: hidden; padding: 3rem 0; }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .hello { color: var(--muted); margin: 0 0 .6rem; }
+  .ok { color: var(--accent-3); }
+  h1 { font-size: clamp(2.3rem, 5.5vw, 3.8rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -.02em; }
+  .role { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--accent-2); min-height: 1.8em; margin: 0 0 1rem; }
+  .cursor { animation: blink 1s steps(1) infinite; color: var(--accent); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lead { font-size: 1.08rem; max-width: 34rem; }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  .term-wrap { animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  .scroll-hint {
+    position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 1;
+    color: var(--muted); font-size: .8rem; animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1rem; }
+  .stat { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .stat .num { font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .focus .icon { font-size: 2rem; }
+  .focus h3 { font-family: var(--font-mono); margin: .5rem 0 .3rem; font-size: 1.05rem; }
+  .focus p { margin: 0; font-size: .95rem; }
+  .more { text-align: center; margin-top: 2rem; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .grid3 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

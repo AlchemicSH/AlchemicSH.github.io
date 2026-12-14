@@ -1,0 +1,278 @@
+---
+// 홈 화면의 "진짜처럼 동작하는" 미니 터미널.
+// 명령어를 추가하고 싶으면 아래 <script> 의 commands 객체에 함수 하나만 추가하면 돼요.
+import { getCollection } from 'astro:content';
+import pubs from '../data/publications.json';
+import { SITE, SOCIALS, NAV } from '../consts';
+import { skills } from '../data/cv';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5)
+  .map((p) => ({ title: p.data.title, href: `/blog/${p.id}/`, date: p.data.date.toISOString().slice(0, 10) }));
+
+const termData = {
+  posts,
+  email: SITE.email,
+  socials: SOCIALS,
+  pages: NAV.map((n) => n.label),
+  skills,
+  counts: { papers: pubs.papers.length, patents: pubs.patents.length, awards: pubs.awards.length },
+};
+---
+<div class="terminal" id="terminal">
+  <div class="title-bar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title mono">guest@softtrack: ~</span>
+  </div>
+  <div class="screen mono" id="term-screen">
+    <div id="term-output"></div>
+    <form class="line" id="term-form" autocomplete="off">
+      <label for="term-input"><span class="u">guest@softtrack</span>:<span class="p">~</span>$</label>
+      <input id="term-input" spellcheck="false" aria-label="터미널 명령어 입력" />
+    </form>
+  </div>
+</div>
+<script id="term-data" type="application/json" set:html={JSON.stringify(termData)} />
+
+<style>
+  .terminal {
+    background: var(--term-bg); color: var(--term-text);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 30px 60px -25px rgba(15, 23, 42, .55), 0 0 0 1px rgba(255,255,255,.06);
+    font-size: .88rem;
+  }
+  .title-bar { display: flex; align-items: center; gap: .45rem; padding: .65rem .9rem; background: rgba(255,255,255,.05); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+  .title { margin-left: .6rem; font-size: .78rem; color: #94a3b8; }
+  .screen { height: 340px; overflow-y: auto; padding: 1rem 1.1rem; cursor: text; }
+  .line { display: flex; gap: .5rem; align-items: center; }
+  .line input {
+    flex: 1; background: transparent; border: 0; outline: 0; color: inherit; font: inherit; caret-color: #4ade80;
+  }
+  .u { color: #4ade80; } .p { color: #60a5fa; }
+  #term-output :global(.row) { white-space: pre-wrap; word-break: break-word; margin: 0 0 .2rem; }
+  #term-output :global(.cmd) { color: #cbd5e1; }
+  #term-output :global(.ok) { color: #4ade80; }
+  #term-output :global(.info) { color: #60a5fa; }
+  #term-output :global(.warn) { color: #fbbf24; }
+  #term-output :global(.err) { color: #f87171; }
+  #term-output :global(.dim) { color: #64748b; }
+  #term-output :global(a) { color: #c4b5fd; }
+</style>
+
+<script>
+  type Data = {
+    posts: { title: string; href: string; date: string }[];
+    email: string;
+    socials: { label: string; href: string }[];
+    pages: string[];
+    skills: { group: string; items: string[] }[];
+    counts: { papers: number; patents: number; awards: number };
+  };
+  const D: Data = JSON.parse(document.getElementById('term-data')!.textContent || '{}');
+  const out = document.getElementById('term-output')!;
+  const screen = document.getElementById('term-screen')!;
+  const form = document.getElementById('term-form') as HTMLFormElement;
+  const input = document.getElementById('term-input') as HTMLInputElement;
+  const history: string[] = [];
+  let hIdx = 0;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  function print(html: string, cls = '') {
+    const div = document.createElement('div');
+    div.className = `row ${cls}`; div.innerHTML = html; out.appendChild(div);
+    screen.scrollTop = screen.scrollHeight;
+  }
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  const FILES: Record<string, string> = {
+    'about.txt': 'Se-Han Lee (a.k.a. Code S)\nAutomotive Cybersecurity Engineer @ Fescaro\nISO/SAE 21434 · UNECE R155 · Cybersecurity Research',
+    'contact.txt': `email : ${D.email}\n` + D.socials.map((s) => `${s.label.padEnd(9)}: ${s.href}`).join('\n'),
+    'secret.txt': '🔒 Permission denied.\n...농담이에요 :) 그런데 이 시스템 어딘가에 🚩 플래그가 숨겨져 있어요.\n리눅스에서 "숨김 파일"은 이름이 점(.)으로 시작한답니다.',
+  };
+
+  // ===== 🚩 Mini CTF =====
+  // 숨김 파일: `ls -a` 로만 보여요. 차량 내부 통신(CAN) 기록을 흉내 낸 로그예요.
+  const HIDDEN: Record<string, string> = {
+    '.can_dump.log': [
+      '# candump -l can0   (captured from the SoftTrack test vehicle 🚗)',
+      '# format: (timestamp) interface CAN_ID#DATA(hex)',
+      '# note: one ECU on this bus is chatting in plain ASCII...',
+      '(1733500000.020061) can0 4C1#BB54AAC4B89DC868',
+      '(1733500000.043861) can0 3E9#37D9CC21B2CECE9F',
+      '(1733500000.065119) can0 3E9#3CEB7E57A0EA8766',
+      '(1733500000.083360) can0 19D#1624D01B08646435',
+      '(1733500000.094769) can0 2A0#A006AADD75179D6D',
+      '(1733500000.114665) can0 1F5#5E19FDE90CF9B483',
+      '(1733500000.125471) can0 5C5#464C41477B68336C',
+      '(1733500000.147899) can0 0C9#57A12862E1811B4C',
+      '(1733500000.163002) can0 4C1#15DC934F1CECB1C2',
+      '(1733500000.168781) can0 3E9#866D6245F7C8DB81',
+      '(1733500000.176934) can0 19D#AAC963D551F0A414',
+      '(1733500000.181720) can0 6F1#6E3070335F6E3074',
+      '(1733500000.201319) can0 19D#DF9DA1CEB7739CE1',
+      '(1733500000.220402) can0 19D#C2498D79C52BEB01',
+      '(1733500000.233307) can0 3E9#FBC74713C164E33A',
+      '(1733500000.254649) can0 5C5#6C305F6672306D5F',
+      '(1733500000.266482) can0 2A0#6CB6A88D344E16FE',
+      '(1733500000.278185) can0 1F5#4BEE29FAEA0A5962',
+      '(1733500000.286406) can0 1F5#15E1ECCF9DA00CDA',
+      '(1733500000.299586) can0 19D#3456290799635064',
+      '(1733500000.306356) can0 1F5#CF7D1EDC74D4A8EC',
+      '(1733500000.322656) can0 6F1#5F68337233',
+      '(1733500000.331704) can0 0C9#2245B88BC10E007D',
+      '(1733500000.337244) can0 4C1#3ACB8E924F03D499',
+      '(1733500000.353885) can0 5C5#633064335F737D',
+      '(1733500000.358891) can0 19D#A5061C2D1BBFDFD7',
+      '(1733500000.373218) can0 1F5#06FE5E6125D9602D',
+      '(1733500000.402343) can0 19D#50D57129725FDF0A',
+      '(1733500000.417397) can0 4C1#9C35A4901AFBBBA6',
+    ].join('\n'),
+  };
+  // 정답은 SHA-256 해시로만 저장해요 → 소스를 열어봐도 정답 문자열은 안 보여요.
+  const FLAG_SHA256 = 'efa85d1ac255c20ca1100e96d4d79eab6186271950f7e65f58e2b25c4aba55de';
+  const HINTS = [
+    '힌트 1: 로그에서 ID 별로 줄을 모아 보세요. 다른 ID와 "다르게 생긴" 데이터가 있어요.',
+    '힌트 2: 데이터는 16진수(hex)예요. 2글자씩 끊어서 ASCII 표로 바꿔 보세요. (예: 46 → F)',
+    '힌트 3: 6F1 은 미끼예요 😉 진짜는 5C5. 순서대로 이어 붙이면 FLAG{...} 가 나와요.',
+  ];
+  let hintIdx = 0;
+  async function sha256(text: string) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  const commands: Record<string, (args: string[]) => void | Promise<void>> = {
+    help() {
+      print([
+        '<span class="info">사용 가능한 명령어</span>',
+        '  whoami          나는 누구?',
+        '  ls              파일/페이지 목록',
+        '  cat &lt;file&gt;      파일 읽기 (예: cat about.txt)',
+        '  cd &lt;page&gt;       페이지로 이동 (about, blog, projects)',
+        '  blog            최근 블로그 글',
+        '  skills          기술 스택',
+        '  stats           논문·특허·수상 개수',
+        '  contact         연락처',
+        '  theme           밝게/어둡게 전환',
+        '  search          빠른 검색창 열기 (Ctrl+K)',
+        '  scan            포트 스캔(?) 해보기',
+        '  submit &lt;flag&gt;   🚩 찾은 플래그 제출하기',
+        '  hint            CTF 힌트 보기',
+        '  clear           화면 지우기',
+        '<span class="dim">Tip: Tab 자동완성, ↑/↓ 이전 명령어</span>',
+      ].join('\n'));
+    },
+    whoami() { print(FILES['about.txt'], 'ok'); },
+    ls(args) {
+      const all = args.some((a) => /^-\w*a/.test(a));
+      const hidden = all ? ['.', '..', ...Object.keys(HIDDEN)].map((h) => `<span class="dim">${h}</span>`).join('  ') + '  ' : '';
+      print(hidden + D.pages.filter((p) => p !== 'home').map((p) => `<span class="info">${p}/</span>`).join('  ') + '  ' + Object.keys(FILES).join('  '));
+    },
+    cat([f]) {
+      if (!f) return print('usage: cat &lt;file&gt;', 'warn');
+      if (FILES[f]) print(esc(FILES[f]));
+      else if (HIDDEN[f]) print(esc(HIDDEN[f]), 'dim');
+      else print(`cat: ${esc(f)}: No such file or directory`, 'err');
+    },
+    cd([p]) {
+      const page = (p || '').replace(/[./]/g, '');
+      if (!page || page === '~' || page === 'home') return print('이미 홈이에요 🏠', 'dim');
+      if (!D.pages.includes(page)) return print(`cd: ${esc(p)}: No such directory`, 'err');
+      print(`→ /${page}/ 로 이동 중...`, 'ok');
+      setTimeout(() => (location.href = `/${page}/`), 400);
+    },
+    blog() {
+      if (!D.posts.length) return print('아직 글이 없어요.', 'dim');
+      D.posts.forEach((p) => print(`<span class="dim">${p.date}</span>  <a href="${p.href}">${esc(p.title)}</a>`));
+    },
+    skills() { D.skills.forEach((s) => print(`<span class="info">${s.group}</span>\n  ${s.items.join(' · ')}`)); },
+    stats() {
+      print(`papers  : ${D.counts.papers}\npatents : ${D.counts.patents}\nawards  : ${D.counts.awards}`, 'ok');
+    },
+    contact() { print(FILES['contact.txt'].replace(/(https?:\/\/\S+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')); },
+    theme() { document.getElementById('theme-toggle')?.click(); print(`theme → ${document.documentElement.dataset.theme}`, 'ok'); },
+    search() { (window as any).openPalette?.(); },
+    clear() { out.innerHTML = ''; },
+    date() { print(new Date().toString()); },
+    echo(args) { print(esc(args.join(' '))); },
+    sudo() { print('guest is not in the sudoers file. This incident will be reported. 🚨', 'err'); },
+    history() { print(history.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n')); },
+    async scan() {
+      print('Starting scan on softtrack.co.kr ...', 'info');
+      const ports = [[22, 'ssh', 'filtered'], [80, 'http', 'open'], [443, 'https', 'open'], [1337, 'leet', 'open 😎']];
+      for (const [port, svc, state] of ports) {
+        await sleep(350);
+        print(`${String(port).padEnd(6)}${String(svc).padEnd(8)}${state}`, state === 'filtered' ? 'dim' : 'ok');
+      }
+      await sleep(300);
+      print('Scan complete. (물론 진짜 스캔은 아니에요 — 허가 없는 스캔은 하면 안 돼요!)', 'warn');
+    },
+    async submit(args) {
+      const guess = args.join(' ').trim();
+      if (!guess) return print('usage: submit FLAG{...}', 'warn');
+      if (!crypto?.subtle) return print('이 브라우저에서는 채점할 수 없어요 (https 에서 다시 시도해 주세요).', 'err');
+      print('checking...', 'dim');
+      await sleep(600);
+      if ((await sha256(guess)) === FLAG_SHA256) {
+        print([
+          '╔══════════════════════════════╗',
+          '║   🎉  ACCESS GRANTED  🎉     ║',
+          '╚══════════════════════════════╝',
+          '축하해요! CAN 버스 도청(?)에 성공했어요 🚗💨',
+          `발견한 사실을 ${D.email} 로 알려주시면 고마워요 :)`,
+        ].join('\n'), 'ok');
+        localStorage.setItem('ctf-solved', '1');
+      } else {
+        print('❌ Wrong flag. 다시 도전해 보세요! (막히면 hint)', 'err');
+      }
+    },
+    hint() {
+      print(HINTS[Math.min(hintIdx, HINTS.length - 1)], 'warn');
+      hintIdx++;
+    },
+    exit() { print('There is no escape. 🙃 (농담이에요, 그냥 다른 페이지로 가시면 돼요)', 'dim'); },
+  };
+
+  async function run(raw: string) {
+    const line = raw.trim();
+    print(`<span class="u">guest@softtrack</span>:<span class="p">~</span>$ <span class="cmd">${esc(line)}</span>`);
+    if (!line) return;
+    history.push(line); hIdx = history.length;
+    const [cmd, ...args] = line.split(/\s+/);
+    const fn = commands[cmd.toLowerCase()];
+    if (fn) await fn(args);
+    else print(`command not found: ${esc(cmd)} — <span class="dim">help 를 입력해 보세요</span>`, 'err');
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; run(v); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') { e.preventDefault(); hIdx = Math.max(0, hIdx - 1); input.value = history[hIdx] ?? ''; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] ?? ''; }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      const [c, a] = input.value.split(/\s+/);
+      if (a === undefined) {
+        const m = Object.keys(commands).filter((k) => k.startsWith(c));
+        if (m.length === 1) input.value = m[0] + ' ';
+        else if (m.length > 1) print(m.join('  '), 'dim');
+      } else {
+        const pool = c === 'cat' ? [...Object.keys(FILES), ...(a.startsWith('.') ? Object.keys(HIDDEN) : [])] : c === 'cd' ? D.pages : [];
+        const m = pool.filter((k) => k.startsWith(a));
+        if (m.length === 1) input.value = `${c} ${m[0]}`;
+      }
+    }
+  });
+  screen.addEventListener('click', () => { if (!getSelection()?.toString()) input.focus({ preventScroll: true }); });
+
+  // 처음 열렸을 때 자동으로 몇 줄 타이핑되는 인트로
+  (async () => {
+    const intro = 'whoami';
+    print('<span class="dim">Welcome to SoftTrack shell v2.0 — type `help` to get started.</span>');
+    await sleep(500);
+    for (let i = 1; i <= intro.length; i++) { input.value = intro.slice(0, i); await sleep(90); }
+    await sleep(250); input.value = ''; await run(intro);
+  })();
+</script>
