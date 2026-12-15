@@ -1,6 +1,7 @@
 // sbomgen core: SBOM minimum elements entered in a workbook (.xlsx rows)
 // -> CycloneDX 1.7 / SPDX 2.3 JSON. Field names follow the
 // "2026 Minimum Elements for a Software Bill of Materials" (CISA et al., v2.1).
+// 프로그램 제호: SBOM 최소 구성요소 기반 CycloneDX·SPDX 변환 프로그램
 // Copyright (c) 2026 Se-Han Lee (C0D3_S). All rights reserved.
 //
 // Pure functions only (no DOM, no network), so the same code runs in the

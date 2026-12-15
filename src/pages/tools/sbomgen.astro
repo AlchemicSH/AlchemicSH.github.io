@@ -1,5 +1,6 @@
 ---
 // sbomgen: SBOM workbook (.xlsx) -> CycloneDX 1.7 / SPDX 2.3 JSON
+// 프로그램 제호: SBOM 최소 구성요소 기반 CycloneDX·SPDX 변환 프로그램
 // Copyright (c) 2026 Se-Han Lee (C0D3_S). All rights reserved.
 // 변환 로직은 src/lib/sbomgen/core.ts (순수 TypeScript). 모든 처리는 브라우저 안에서만 일어나고 서버로 전송되지 않아요.
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -207,6 +208,7 @@ const MAPPING: [string, string, string, string][] = [
     </details>
 
     <p class="tool-copyright mono reveal">
+      <span class="kr-title">SBOM 최소 구성요소 기반 CycloneDX·SPDX 변환 프로그램</span><br />
       © 2026 Se-Han Lee (C0D3_S). All rights reserved.<br />
       <span class="muted">You are free to use this tool online. Copying, modifying or redistributing its source code requires the author's written permission.</span>
     </p>
@@ -528,6 +530,7 @@ const MAPPING: [string, string, string, string][] = [
   .legend { margin-top: 1rem; }
   tbody :global(.unk) { font-family: var(--font-mono); font-size: .7rem; padding: .05rem .45rem; border-radius: 999px; border: 1px dashed currentColor; color: var(--warn); }
   @media (max-width: 640px) { .me-grid :global(.me-row) { grid-template-columns: 1.6rem 1fr; } .me-grid :global(.me-d) { grid-column: 2; } }
+  .kr-title { font-weight: 700; color: var(--text); }
   .tool-copyright { margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.8rem; line-height: 1.6; text-align: center; }
   .cols-spec summary { cursor: pointer; font-weight: 700; color: var(--accent); }
   .sheet { margin-top: 1rem; }
