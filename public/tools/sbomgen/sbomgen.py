@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# sbomgen - SBOM Overview (xlsx) -> CycloneDX 1.7 JSON
+# Copyright (c) 2026 Se-Han Lee (C0D3_S). All rights reserved.
+# Copying, modifying or redistributing this file requires the author's written permission.
 import contextlib
 import io
 import json

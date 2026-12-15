@@ -150,6 +150,11 @@ const sheets = [
       ))}
       <p class="muted small">The header row is located by the <code>Component</code> cell. Rows containing “(example)” are flagged as template text in the output.</p>
     </details>
+
+    <p class="tool-copyright mono reveal">
+      © 2026 Se-Han Lee (C0D3_S). All rights reserved.<br />
+      <span class="muted">You are free to use this tool online. Copying, modifying or redistributing its source code requires the author's written permission.</span>
+    </p>
   </section>
 </BaseLayout>
 
@@ -478,6 +483,7 @@ def web_convert(excel_path, out_path, name, ver, merge_path=None):
   .info h3 { margin: .4rem 0; font-size: 1.05rem; }
   .info p { margin: 0; font-size: .9rem; }
   .cols-spec { margin-top: 1.2rem; }
+  .tool-copyright { margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.8rem; line-height: 1.6; text-align: center; }
   .cols-spec summary { cursor: pointer; font-weight: 700; color: var(--accent); }
   .sheet { margin-top: 1rem; }
   .sheet-name { margin: 0 0 .4rem; font-size: .85rem; font-weight: 700; }
