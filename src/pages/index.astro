@@ -1,4 +1,5 @@
 ---
+import { byNewest } from '../utils/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Terminal from '../components/Terminal.astro';
 import ParticleField from '../components/ParticleField.astro';
@@ -8,7 +9,7 @@ import { ROLES } from '../consts';
 import pubs from '../data/publications.json';
 
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort(byNewest);
 const posts = allPosts.slice(0, 3);
 
 const stats = [

@@ -1,4 +1,5 @@
 ---
+import { byNewest } from '../utils/blog';
 // 홈 화면의 "진짜처럼 동작하는" 미니 터미널.
 // 명령어를 추가하고 싶으면 아래 <script> 의 commands 객체에 함수 하나만 추가하면 돼요.
 import { getCollection } from 'astro:content';
@@ -7,7 +8,7 @@ import { SITE, SOCIALS, NAV } from '../consts';
 import { skills } from '../data/cv';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .sort(byNewest)
   .slice(0, 5)
   .map((p) => ({ title: p.data.title, href: `/blog/${p.id}/`, date: p.data.date.toISOString().slice(0, 10) }));
 
