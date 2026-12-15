@@ -9,7 +9,7 @@ tags: [FTZ, HackerSchool]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 재미있게 읽어주세용! <br>
 해커스쿨: [HackerSchool.org](https://www.hackerschool.org/Sub_Html/HS_Community/index.html)
 

@@ -9,7 +9,7 @@ tags: [C, Programming]
 
 <div class="notice warning">
 
-안녕하세요! 🙋‍♂️ Code S 입니다!  
+안녕하세요! 🙋‍♂️ C0D3_S 입니다!  
 본 포스팅에서는 C언어의 기본적인 구조에 대해 설명합니다!
 
 </div>
@@ -17,7 +17,7 @@ tags: [C, Programming]
 ```c
 /*
 	File name: helloworld.c
-	Writter: Code S
+	Writter: C0D3_S
 	Contents: Output Test of the Plain Text("Hello World!")
 */
 
@@ -167,7 +167,7 @@ int main(int argc, char* argv[])
 ```c
 /*
 	File name: helloworld.c
-	Writter: Code S
+	Writter: C0D3_S
 	Contents: Output Test of the Plain Text("Hello World!")
 */
 ```

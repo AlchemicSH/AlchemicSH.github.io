@@ -9,7 +9,7 @@ tags: [VisualStudio, VisualStudio2019, Microsoft]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 Visual Studio 2019 를 처음 설치하고 프로그래밍을 처음 시작해보려고 하는데, 명령 프롬프트(cmd.exe) 창에 "프로세스 ~ 이(가) 종료되었습니다." 라는 문장이 출력되면?! 🤷‍♂️
 
 </div>

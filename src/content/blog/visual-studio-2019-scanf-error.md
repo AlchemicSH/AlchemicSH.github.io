@@ -9,7 +9,7 @@ tags: [VisualStudio, VisualStudio2019, Microsoft]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 Visual Studio 2019 를 이용해서 처음으로 프로그래밍을 연습하는데 (특히 C언어!) scanf() 함수가 컴파일 에러가 나서 빌드를 할 수가 없는 경우에는?! 🤷‍♂️
 
 </div>

@@ -9,7 +9,7 @@ tags: [GitHub, Pages]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 깃허브(GitHub)로 웹호스팅(GitHub Pages)하고 있는데, 코드 블럭(Code Block)에 줄 번호(Line Number) 어떻게 출력할까요???
 
 </div>

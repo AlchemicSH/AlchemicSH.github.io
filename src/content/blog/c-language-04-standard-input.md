@@ -9,7 +9,7 @@ tags: [C, Programming]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 본 포스팅에서는 C 언어의 표준 입력에 대해 알아보도록 하겠습니다!
 
 </div>

@@ -9,7 +9,7 @@ tags: [C, Programming]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 본 포스팅에서는 C 언어의 표준 출력에 대해 알아보도록 하겠습니다!
 
 </div>
@@ -110,7 +110,7 @@ C 언어에서 사용할 수 있는 `특수 문자(Escape Sequence)`는 다음 �
 
 int main(int argc, char* argv[]) {
 	printf("Hello World! \n");
-	printf("\t Hello! \n\t My name is Code S! \n");
+	printf("\t Hello! \n\t My name is C0D3_S! \n");
 	printf("역슬래시: \\ \n");
 	printf("작은따옴표: \' \' \n");
 	printf("큰따옴표: \" \" \n");

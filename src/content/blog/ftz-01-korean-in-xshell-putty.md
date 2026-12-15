@@ -9,7 +9,7 @@ tags: [FTZ, HackerSchool]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 본 포스팅에서는 `XShell` 또는 `Putty`를 사용하면서 <br>
 한글을 읽지 못하는 현상을 해결하는 방법을 알려드립니다!  <br>
 해커스쿨: [HackerSchool.org](https://www.hackerschool.org/Sub_Html/HS_Community/index.html)

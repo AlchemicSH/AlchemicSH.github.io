@@ -9,7 +9,7 @@ tags: [GitHub, Pages, Jekyll, Emoji]
 
 <div class="notice">
 
-안녕하세요! 🙋‍♂️ Code S 입니다! <br>
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
 Jekyll 기반 블로그 (여기서는 Minimal Mistakes) 에서 이모지(Emoji)를 사용하려면??!!
 
 </div>
