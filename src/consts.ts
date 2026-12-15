@@ -46,7 +46,7 @@ export const ADSENSE = {
 // 글 맨 위(frontmatter)에는 이렇게 적어요:  category: Dev  /  subcategory: GitHub Pages
 // 여기 없는 이름을 글에 적어도 메뉴에 자동으로 추가돼요.
 export const CATEGORIES: { name: string; children: string[] }[] = [
-  { name: 'Dev', children: ['Visual Studio 2019', 'GitHub Pages'] },
+  { name: 'Dev', children: ['Visual Studio 2019', 'Visual Studio Code', 'GitHub Pages'] },
   { name: 'Programming', children: ['C', 'C++', 'Python', 'Rust'] },
   { name: 'WarGame', children: ['F.T.Z', 'Webhacking.kr', 'Reversing.kr', 'pwnable.kr'] },
   { name: 'Notice', children: [] },
