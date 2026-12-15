@@ -3,8 +3,8 @@ export const SITE = {
   title: 'SoftTrack Security Blog',
   shortTitle: 'SoftTrack', // 홈이 아닌 페이지 탭 제목 뒤에 붙는 이름
   author: 'Se-Han Lee',
-  handle: 'Code S',
-  description: 'Personal website & cybersecurity blog of Se-Han Lee (Code S), automotive cybersecurity engineer',
+  handle: 'C0D3_S',
+  description: 'Personal website & cybersecurity blog of Se-Han Lee (C0D3_S), automotive cybersecurity engineer',
   email: 'sehanlee141@gmail.com',
 };
 

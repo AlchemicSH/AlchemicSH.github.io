@@ -2,7 +2,7 @@
 
 # ~/softtrack $_
 
-**Personal website & cybersecurity blog of Se-Han Lee (Code S)**
+**Personal website & cybersecurity blog of Se-Han Lee (C0D3_S)**
 
 [![Website](https://img.shields.io/badge/web-www.softtrack.co.kr-7c3aed?style=flat-square)](https://www.softtrack.co.kr)
 [![Built with Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
