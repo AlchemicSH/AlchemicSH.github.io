@@ -110,7 +110,7 @@ C 언어에서 사용할 수 있는 `특수 문자(Escape Sequence)`는 다음 �
 
 int main(int argc, char* argv[]) {
 	printf("Hello World! \n");
-	printf("\t Hello! \n\t My name is C0D3_S! \n");
+	printf("\t Hello! \n\t My name is Code S! \n");
 	printf("역슬래시: \\ \n");
 	printf("작은따옴표: \' \' \n");
 	printf("큰따옴표: \" \" \n");
