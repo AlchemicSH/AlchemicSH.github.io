@@ -7,15 +7,15 @@ import { getCollection } from 'astro:content';
 import { ROLES } from '../consts';
 import pubs from '../data/publications.json';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = allPosts.slice(0, 3);
 
 const stats = [
   { n: pubs.papers.length, label: 'Papers' },
   { n: pubs.patents.length, label: 'Patents' },
   { n: pubs.awards.length, label: 'Awards & Certs' },
-  { n: new Date().getFullYear() - 2013, label: 'Years in Security' },
+  { n: allPosts.length, label: 'Blog Posts' },
 ];
 
 const focus = [
