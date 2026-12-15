@@ -10,9 +10,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14",
     "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/rss": "^4.0.20"
+    "astro": "^7.4.14",
+    "read-excel-file": "^9.3.28"
   }
 }

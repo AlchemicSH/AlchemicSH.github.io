@@ -4,7 +4,7 @@ export const tools = [
     slug: 'sbomgen',
     icon: '📦',
     title: 'sbomgen',
-    summary: 'Convert a component-level SBOM Overview workbook (.xlsx) into a CycloneDX 1.7 JSON SBOM. Runs entirely in your browser.',
-    tags: ['SBOM', 'CycloneDX', 'ISO/SAE 21434'],
+    summary: 'Turn a simple Excel component list into a CycloneDX 1.7 or SPDX 2.3 SBOM, or merge it into a scanner result. Runs entirely in your browser.',
+    tags: ['SBOM', 'CycloneDX', 'SPDX', 'VEX'],
   },
 ];
