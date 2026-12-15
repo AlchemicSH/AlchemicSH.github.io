@@ -28,6 +28,7 @@ fuzzing and IoT security.
 | **Home** | A terminal you can actually type into, live typing intro and a network-particle background |
 | **About** | Interactive CV: experience & education timeline, searchable publications filtered by year and type, patents, awards and news |
 | **Blog** | Posts on security, wargames and development, organized by category and sub-category, with tags, table of contents and RSS |
+| **Tools** | Browser-based security utilities, e.g. **sbomgen** (SBOM Overview workbook → CycloneDX 1.7 JSON). Files never leave your device |
 
 A few things worth trying:
 

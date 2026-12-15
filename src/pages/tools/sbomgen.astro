@@ -1,0 +1,487 @@
+---
+// sbomgen: SBOM Overview 엑셀 → CycloneDX JSON 변환기
+// 변환 로직(파이썬)은 public/tools/sbomgen/sbomgen.py 에 있고,
+// 브라우저 안에서 Pyodide(웹어셈블리 파이썬)로 실행돼요. 파일은 서버로 전송되지 않아요.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const PYODIDE_VERSION = '314.0.8';
+const sheets = [
+  {
+    name: 'SBOM Component Overview',
+    cols: ['Component', 'Package / Product Name', 'Supplier', 'Representative Version', 'License / Confidentiality',
+      'Verification Status', 'Last Verified Date', 'Component Identifier (purl)', 'Component Identifier (cpe)',
+      'Hash Value', 'Hash Algorithm', 'Verified By', 'Notes'],
+  },
+  {
+    name: 'Vulnerability Info (optional)',
+    cols: ['Component', 'Package / Product Name', 'Version', 'Check Source', 'Last Checked Date', 'Checked By',
+      'Vulnerability Found', 'CVE / Advisory ID', 'CWE ID', 'Severity', 'Status', 'Notes'],
+  },
+];
+---
+<BaseLayout title="sbomgen" description="Convert a component-level SBOM Overview workbook into a CycloneDX 1.7 JSON SBOM, right in your browser.">
+  <section class="container section sbg">
+    <a href="/tools/" class="mono back">← cd ../tools</a>
+    <p class="mono muted prompt">$ ./sbomgen --in overview.xlsx --format cyclonedx</p>
+    <h1 class="title"><span class="gradient-text">sbomgen</span> <span class="ver mono">v1.0</span></h1>
+    <p class="lead muted">
+      Converts a component-level <strong>SBOM Overview</strong> workbook into a{' '}
+      <strong>CycloneDX 1.7</strong> SBOM (JSON). Optionally merges it into an existing scanner result such as Black Duck.
+    </p>
+
+    <div class="status card mono" id="statusbar">
+      <span class="dot" id="dot"></span>
+      <span id="status">Preparing the Python runtime…</span>
+      <span class="lock">🔒 Runs 100% in your browser. Files never leave your device.</span>
+    </div>
+
+    <div class="cols">
+      <!-- ===== 입력 ===== -->
+      <div class="card panel">
+        <p class="panel-title mono">// input</p>
+
+        <div class="step">
+          <span class="n mono">1</span>
+          <div class="body">
+            <label class="lbl">SBOM Overview workbook <span class="muted">(.xlsx)</span></label>
+            <label class="drop" id="xlsxDrop">
+              <input type="file" id="xlsxInput" accept=".xlsx,.xlsm" />
+              <span class="drop-icon">📄</span>
+              <span class="drop-text" id="xlsxName">Drop a workbook here or <u>browse</u></span>
+            </label>
+            <a class="mini mono" href="/tools/sbomgen/sbomgen_sample.xlsx" download>↓ sample template</a>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="n mono">2</span>
+          <div class="body two">
+            <div>
+              <label class="lbl" for="pname">Product name</label>
+              <input class="inp mono" type="text" id="pname" placeholder="SGW" autocomplete="off" />
+            </div>
+            <div>
+              <label class="lbl" for="pver">Product version</label>
+              <input class="inp mono" type="text" id="pver" placeholder="1.0" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="n mono">3</span>
+          <div class="body">
+            <label class="lbl" for="oname">Output file name</label>
+            <input class="inp mono" type="text" id="oname" value="Final_Component_SBOM.cdx.json" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="n mono">4</span>
+          <div class="body">
+            <label class="switch">
+              <input type="checkbox" id="mergeChk" />
+              <span class="track"><span class="thumb"></span></span>
+              <span>Merge into an existing CycloneDX JSON <span class="muted">(e.g. a Black Duck scan)</span></span>
+            </label>
+            <label class="drop small" id="jsonDrop" hidden>
+              <input type="file" id="jsonInput" accept=".json" />
+              <span class="drop-icon">🧩</span>
+              <span class="drop-text" id="jsonName">Drop the existing .json here or <u>browse</u></span>
+            </label>
+          </div>
+        </div>
+
+        <p class="err mono" id="formErr" hidden></p>
+        <button class="btn primary run mono" id="run" disabled>▶ Generate SBOM</button>
+        <button class="btn dl mono" id="dl" hidden>↓ Download SBOM</button>
+      </div>
+
+      <!-- ===== 로그 ===== -->
+      <div class="term">
+        <div class="term-bar">
+          <span class="d r"></span><span class="d y"></span><span class="d g"></span>
+          <span class="mono t">sbomgen — log</span>
+        </div>
+        <div class="console mono" id="log"></div>
+      </div>
+    </div>
+
+    <!-- ===== 결과 ===== -->
+    <div class="card manifest" id="manifest" hidden>
+      <p class="panel-title mono">// component manifest</p>
+      <div class="chips mono" id="summary"></div>
+      <div class="tablewrap">
+        <table>
+          <thead class="mono">
+            <tr><th>Component</th><th>Package / Product</th><th>Supplier</th><th>Version</th><th>Verification</th><th>Identifier</th><th>Hash</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 설명 ===== -->
+    <h2 class="section-title how"><span class="num">01.</span> How it works</h2>
+    <div class="grid3">
+      <div class="card info reveal">
+        <div class="icon">📥</div>
+        <h3>Read the workbook</h3>
+        <p class="muted">Finds the <code>SBOM Component Overview</code> sheet (and <code>Vulnerability Info</code> if present) by name and maps columns by their header labels, so column order does not matter.</p>
+      </div>
+      <div class="card info reveal">
+        <div class="icon">🧪</div>
+        <h3>Validate, don't drop</h3>
+        <p class="muted">Hashes, purl / cpe identifiers and severities are checked against the CycloneDX schema. Anything that doesn't fit is kept as a property with a warning instead of silently disappearing.</p>
+      </div>
+      <div class="card info reveal">
+        <div class="icon">🧬</div>
+        <h3>Generate or merge</h3>
+        <p class="muted">Builds a fresh CycloneDX 1.7 BOM, or merges into an existing one: matching components are updated, scanner-only ones are kept, and possible duplicates are flagged for review.</p>
+      </div>
+    </div>
+
+    <details class="card cols-spec reveal">
+      <summary class="mono">Expected sheets &amp; columns</summary>
+      {sheets.map((s) => (
+        <div class="sheet">
+          <p class="mono sheet-name">📑 {s.name}</p>
+          <div class="colchips">{s.cols.map((c) => <code>{c}</code>)}</div>
+        </div>
+      ))}
+      <p class="muted small">The header row is located by the <code>Component</code> cell. Rows containing “(example)” are flagged as template text in the output.</p>
+    </details>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ PYODIDE_VERSION }}>
+  window.__SBOMGEN_PYODIDE__ = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+</script>
+
+<script>
+  // ===== 브라우저 진입 함수 (파이썬) =====
+  const PYWEB = `
+import contextlib, io, json as _json, traceback
+
+def web_convert(excel_path, out_path, name, ver, merge_path=None):
+    # 변환 중 출력되는 로그를 모아서 JSON 문자열로 돌려줌
+    buf = io.StringIO()
+    error = None
+    try:
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            run_conversion(excel_path, out_path, name, ver, merge_path)
+    except SystemExit as exc:
+        error = str(exc)
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        buf.write("\\n" + traceback.format_exc())
+    return _json.dumps({"log": buf.getvalue(), "error": error})
+`;
+
+  const PYODIDE_URL: string = (window as any).__SBOMGEN_PYODIDE__;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const logEl = $('log');
+  let pyodide: any = null;
+  let xlsxFile: File | null = null;
+  let jsonFile: File | null = null;
+  let resultBlob: Blob | null = null;
+  let resultName = '';
+
+  // ----- 로그 -----
+  function line(text: string, cls = '') {
+    const span = document.createElement('span');
+    if (cls) span.className = cls;
+    span.textContent = text + '\n';
+    logEl.appendChild(span);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function printLog(raw: string) {
+    raw.split('\n').forEach((l) => {
+      if (!l.trim()) return;
+      let cls = '';
+      if (l.startsWith('WARNING')) cls = 'warn';
+      else if (l.startsWith('INFO') || l.startsWith('NOTE')) cls = 'info';
+      else if (l.startsWith('Done') || l.startsWith('Merge complete')) cls = 'done';
+      line(l, cls);
+    });
+  }
+  function setStatus(text: string, state: '' | 'ready' | 'fail' = '') {
+    $('status').textContent = text;
+    $('dot').className = 'dot' + (state ? ' ' + state : '');
+  }
+  function formError(msg: string) {
+    const el = $('formErr');
+    el.textContent = msg ? '✖ ' + msg : '';
+    el.hidden = !msg;
+  }
+
+  // ----- 파일 선택 (클릭 + 드래그 앤 드롭) -----
+  function wireDrop(dropId: string, inputId: string, nameId: string, onPick: (f: File) => void) {
+    const drop = $(dropId), input = $<HTMLInputElement>(inputId);
+    const pick = (f?: File | null) => {
+      if (!f) return;
+      onPick(f);
+      $(nameId).textContent = `${f.name}  ·  ${(f.size / 1024).toFixed(1)} KB`;
+      drop.classList.add('has');
+      formError('');
+    };
+    input.addEventListener('change', () => pick(input.files?.[0]));
+    ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); pick((e as DragEvent).dataTransfer?.files[0]); });
+  }
+  wireDrop('xlsxDrop', 'xlsxInput', 'xlsxName', (f) => (xlsxFile = f));
+  wireDrop('jsonDrop', 'jsonInput', 'jsonName', (f) => (jsonFile = f));
+  $<HTMLInputElement>('mergeChk').addEventListener('change', (e) => {
+    $('jsonDrop').hidden = !(e.target as HTMLInputElement).checked;
+  });
+
+  // ----- 파이썬 런타임 준비 -----
+  function loadScript(src: string) {
+    return new Promise<void>((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = () => resolve(); s.onerror = () => reject(new Error('failed to load ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  async function boot() {
+    try {
+      setStatus('Downloading the Python runtime… (first run only, ~10–20s)');
+      await loadScript(PYODIDE_URL + 'pyodide.js');
+      pyodide = await (window as any).loadPyodide({ indexURL: PYODIDE_URL });
+
+      setStatus('Installing the spreadsheet reader (openpyxl)…');
+      await pyodide.loadPackage('micropip');
+      await pyodide.pyimport('micropip').install('openpyxl');
+
+      setStatus('Loading the conversion logic…');
+      const core = await (await fetch('/tools/sbomgen/sbomgen.py')).text();
+      pyodide.runPython(core);
+      pyodide.runPython(PYWEB);
+
+      setStatus('Ready · Python ' + pyodide.runPython('import sys; sys.version.split()[0]'), 'ready');
+      $<HTMLButtonElement>('run').disabled = false;
+    } catch (err) {
+      setStatus('Could not prepare the runtime', 'fail');
+      line('Startup failed: ' + err, 'err');
+      line('The tool needs cdn.jsdelivr.net and pypi.org. If they are blocked on this network, try another network.', 'err');
+    }
+  }
+
+  // ----- 결과 표 -----
+  const esc = (s: unknown) => String(s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]!));
+  function renderManifest(bom: any) {
+    const rows = $('rows');
+    rows.innerHTML = '';
+    const comps: any[] = bom.components || [];
+    const prop = (c: any, n: string) => (c.properties || []).find((p: any) => p.name === n)?.value || '';
+    let confirmed = 0, hashed = 0, ided = 0;
+    comps.forEach((c) => {
+      const status = prop(c, 'verification:status') || 'UNVERIFIED';
+      if (status === 'CONFIRMED') confirmed++;
+      const hasHash = Array.isArray(c.hashes) && c.hashes.length > 0;
+      const ids = [c.purl && 'purl', c.cpe && 'cpe'].filter(Boolean).join(' · ');
+      if (hasHash) hashed++;
+      if (ids) ided++;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="mono">${esc(c.group || '—')}</td>
+        <td>${esc(c.name || '')}</td>
+        <td class="muted">${esc(c.supplier?.name || '—')}</td>
+        <td class="mono">${esc(c.version || '—')}</td>
+        <td><span class="stamp ${esc(status.toLowerCase())}">${esc(status)}</span></td>
+        <td class="mono ${ids ? 'yes' : 'no'}">${ids || '—'}</td>
+        <td class="mono ${hasHash ? 'yes' : 'no'}">${hasHash ? esc(c.hashes[0].alg) : '—'}</td>`;
+      rows.appendChild(tr);
+    });
+    const vulns = (bom.vulnerabilities || []).length;
+    const chip = (n: number, label: string, cls = '') => `<span class="chip ${cls}"><b>${n}</b> ${label}</span>`;
+    $('summary').innerHTML =
+      chip(comps.length, 'components') + chip(confirmed, 'confirmed', 'ok') + chip(ided, 'with identifier') +
+      chip(hashed, 'with hash') + chip(vulns, 'vulnerabilities', vulns ? 'bad' : '');
+    $('manifest').hidden = false;
+  }
+
+  // ----- 실행 -----
+  $('run').addEventListener('click', async () => {
+    const pname = $<HTMLInputElement>('pname').value.trim();
+    const pver = $<HTMLInputElement>('pver').value.trim();
+    const merging = $<HTMLInputElement>('mergeChk').checked;
+    if (!xlsxFile) return formError('Choose the SBOM Overview workbook.');
+    if (!merging && !pname) return formError('Enter the product name.');
+    if (!merging && !pver) return formError('Enter the product version.');
+    if (merging && !jsonFile) return formError('Choose the existing CycloneDX JSON to merge into.');
+    formError('');
+
+    let oname = $<HTMLInputElement>('oname').value.trim() || 'Final_Component_SBOM.cdx.json';
+    if (!oname.toLowerCase().endsWith('.json')) oname += '.json';
+
+    const runBtn = $<HTMLButtonElement>('run');
+    runBtn.disabled = true;
+    runBtn.textContent = '⏳ Converting…';
+    $('dl').hidden = true;
+    $('manifest').hidden = true;
+    logEl.innerHTML = '';
+    line(`$ sbomgen ${xlsxFile.name}${merging ? ' --merge ' + jsonFile!.name : ''}`, 'cmd');
+
+    try {
+      // 파일을 파이썬 가상 파일시스템(메모리)에 씀 — 네트워크 전송 없음
+      pyodide.FS.writeFile('/input.xlsx', new Uint8Array(await xlsxFile.arrayBuffer()));
+      let mergePath = null;
+      if (merging) {
+        pyodide.FS.writeFile('/merge.json', new Uint8Array(await jsonFile!.arrayBuffer()));
+        mergePath = '/merge.json';
+      }
+      const fn = pyodide.globals.get('web_convert');
+      const res = JSON.parse(fn('/input.xlsx', '/out.json', pname, pver, mergePath));
+      fn.destroy();
+      printLog(String(res.log).replaceAll('/out.json', oname));
+
+      if (res.error) {
+        line('FAILED: ' + res.error, 'err');
+        setStatus('Conversion failed', 'fail');
+      } else {
+        const out = pyodide.FS.readFile('/out.json');
+        resultBlob = new Blob([out], { type: 'application/json' });
+        resultName = oname;
+        $('dl').hidden = false;
+        renderManifest(JSON.parse(new TextDecoder().decode(out)));
+        setStatus('Converted · ' + oname, 'ready');
+      }
+    } catch (err) {
+      line('ERROR: ' + err, 'err');
+      setStatus('Conversion failed', 'fail');
+    } finally {
+      runBtn.disabled = false;
+      runBtn.textContent = '▶ Generate SBOM';
+    }
+  });
+
+  $('dl').addEventListener('click', () => {
+    if (!resultBlob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(resultBlob);
+    a.download = resultName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  boot();
+</script>
+
+<style>
+  .back { font-size: .85rem; }
+  .prompt { margin: 1.2rem 0 0; }
+  .title { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: .2rem 0; }
+  .ver { font-size: .35em; color: var(--muted); vertical-align: middle; border: 1px solid var(--border); border-radius: 999px; padding: .1rem .6rem; }
+  .lead { max-width: 760px; }
+
+  .status { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; padding: .8rem 1.1rem; margin: 1.6rem 0; font-size: .85rem; }
+  .status:hover { transform: none; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); flex: none; animation: pulse 1.2s ease-in-out infinite; }
+  .dot.ready { background: var(--accent-3); animation: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-3) 20%, transparent); }
+  .dot.fail { background: #ef4444; animation: none; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .lock { margin-left: auto; color: var(--accent-3); font-size: .8rem; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.2rem; align-items: stretch; }
+  .panel:hover, .manifest:hover, .cols-spec:hover { transform: none; }
+  .panel-title { margin: 0 0 1rem; color: var(--muted); font-size: .8rem; }
+
+  .step { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; margin-bottom: 1.1rem; }
+  .n {
+    width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 700;
+    background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .lbl { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .35rem; }
+  .inp {
+    width: 100%; padding: .6rem .8rem; font-size: .88rem; color: var(--text); background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 10px; transition: border-color .15s, box-shadow .15s;
+  }
+  .inp:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+
+  .drop {
+    display: flex; align-items: center; gap: .8rem; padding: 1.1rem; cursor: pointer; border-radius: 12px;
+    border: 1.5px dashed var(--border); background: var(--surface-2); transition: all .15s; font-size: .88rem;
+  }
+  .drop.small { padding: .8rem 1rem; margin-top: .7rem; }
+  .drop input { display: none; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface-2)); }
+  .drop.has { border-style: solid; border-color: var(--accent-3); }
+  .drop.has .drop-text { font-family: var(--font-mono); font-size: .82rem; word-break: break-all; }
+  .drop-icon { font-size: 1.4rem; }
+  .drop u { color: var(--accent); }
+  .drop[hidden] { display: none; }
+  .mini { display: inline-block; margin-top: .45rem; font-size: .78rem; color: var(--accent-2); }
+
+  .switch { display: flex; align-items: center; gap: .7rem; cursor: pointer; font-size: .88rem; font-weight: 600; }
+  .switch input { display: none; }
+  .track { width: 38px; height: 22px; border-radius: 999px; background: var(--border); position: relative; flex: none; transition: background .2s; }
+  .thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track .thumb { transform: translateX(16px); }
+  .switch .muted { font-weight: 400; }
+
+  .err { color: #ef4444; font-size: .82rem; margin: 0 0 .6rem; }
+  .run, .dl { width: 100%; justify-content: center; padding: .85rem; font-size: .92rem; }
+  .run:disabled { opacity: .5; cursor: not-allowed; transform: none; filter: grayscale(.4); }
+  .dl { margin-top: .6rem; border-color: var(--accent-3); color: var(--accent-3); }
+  .dl[hidden] { display: none; }
+
+  /* 터미널 모양 로그 */
+  .term { background: var(--term-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 420px; }
+  .term-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .term-bar .d { width: 11px; height: 11px; border-radius: 50%; }
+  .r { background: #ff5f56; } .y { background: #ffbd2e; } .g { background: #27c93f; }
+  .term-bar .t { margin-left: .5rem; color: #64748b; font-size: .78rem; }
+  .console { flex: 1; padding: 1rem 1.1rem; color: var(--term-text); font-size: .8rem; line-height: 1.75; white-space: pre-wrap; word-break: break-word; overflow-y: auto; max-height: 520px; }
+  .console:empty::before { content: '$ waiting for a workbook…'; color: #64748b; }
+  .console :global(.cmd) { color: #a78bfa; }
+  .console :global(.warn) { color: #fbbf24; }
+  .console :global(.info) { color: #7dd3fc; }
+  .console :global(.done) { color: #4ade80; }
+  .console :global(.err) { color: #f87171; }
+
+  /* 결과 표 */
+  .manifest { margin-top: 1.2rem; }
+  .manifest[hidden] { display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; font-size: .8rem; }
+  .chips :global(.chip) { padding: .25rem .7rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+  .chips :global(.chip b) { color: var(--accent); }
+  .chips :global(.chip.ok b) { color: var(--accent-3); }
+  .chips :global(.chip.bad b) { color: #ef4444; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th { text-align: left; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: .55rem .7rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  tbody :global(td) { padding: .6rem .7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody :global(tr) { animation: fade .25s ease both; }
+  tbody :global(tr:hover) { background: var(--surface-2); }
+  tbody :global(.mono) { font-family: var(--font-mono); font-size: .8rem; }
+  tbody :global(.yes) { color: var(--accent-3); }
+  tbody :global(.no) { color: var(--muted); opacity: .6; }
+  tbody :global(.stamp) { font-family: var(--font-mono); font-size: .68rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  tbody :global(.stamp.confirmed) { color: var(--accent-3); }
+  tbody :global(.stamp.inferred) { color: var(--warn); }
+  tbody :global(.stamp.unverified) { color: #ef4444; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } }
+
+  /* 설명 */
+  .how { margin-top: 4rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .info .icon { font-size: 1.8rem; }
+  .info h3 { margin: .4rem 0; font-size: 1.05rem; }
+  .info p { margin: 0; font-size: .9rem; }
+  .cols-spec { margin-top: 1.2rem; }
+  .cols-spec summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .sheet { margin-top: 1rem; }
+  .sheet-name { margin: 0 0 .4rem; font-size: .85rem; font-weight: 700; }
+  .colchips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .colchips code { font-size: .75rem; padding: .15rem .5rem; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); }
+  .small { font-size: .82rem; margin: 1rem 0 0; }
+
+  @media (max-width: 900px) {
+    .cols, .grid3 { grid-template-columns: 1fr; }
+    .lock { margin-left: 0; }
+  }
+  @media (max-width: 480px) { .two { grid-template-columns: 1fr; } }
+</style>

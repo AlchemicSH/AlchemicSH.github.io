@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { tools } from '../../data/tools';
+---
+<BaseLayout title="Tools" description="Small security tools that run right in your browser">
+  <section class="container section">
+    <p class="mono muted">$ ls ~/tools</p>
+    <h1 class="title">Tools</h1>
+    <p class="muted">Small security utilities I built for day-to-day work. Everything runs in your browser, so your files stay on your device.</p>
+    <div class="grid">
+      {tools.map((t) => (
+        <a class="card tool reveal" href={`/tools/${t.slug}/`}>
+          <div class="icon">{t.icon}</div>
+          <h2 class="mono">{t.title}</h2>
+          <p class="muted">{t.summary}</p>
+          <div class="tags">{t.tags.map((g) => <span class="tag">{g}</span>)}</div>
+          <span class="go mono">./run ↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .title { font-size: clamp(2rem, 4vw, 2.8rem); margin: .2rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+  .tool { display: flex; flex-direction: column; gap: .5rem; color: var(--text); }
+  .tool:hover { text-decoration: none; }
+  .icon { font-size: 2rem; }
+  h2 { margin: 0; font-size: 1.3rem; color: var(--accent); }
+  p { margin: 0; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .go { align-self: flex-end; font-size: .8rem; color: var(--accent-2); }
+</style>
