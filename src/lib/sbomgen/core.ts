@@ -1,4 +1,6 @@
-// sbomgen core: SBOM workbook (.xlsx rows) -> CycloneDX 1.7 / SPDX 2.3 JSON
+// sbomgen core: SBOM minimum elements entered in a workbook (.xlsx rows)
+// -> CycloneDX 1.7 / SPDX 2.3 JSON. Field names follow the
+// "2026 Minimum Elements for a Software Bill of Materials" (CISA et al., v2.1).
 // Copyright (c) 2026 Se-Han Lee (C0D3_S). All rights reserved.
 //
 // Pure functions only (no DOM, no network), so the same code runs in the
@@ -14,19 +16,25 @@ export interface SheetIn { sheet: string; data: Cell[][] }
 export type Level = 'info' | 'warn' | 'error';
 export interface Msg { level: Level; text: string }
 
+export type Unknown = 'unknown' | 'withheld';
 export interface Product {
-  name: string; version: string; supplier: string; manufacturer: string;
-  description: string; authors: string[]; type: string;
+  name: string; version: string; producer: string; supplier: string;
+  description: string; type: string;
+  /** SBOM metadata (minimum elements) */
+  sbomAuthor: string; sbomVersion: string; generationContext: string;
 }
 export interface Hash { alg: 'SHA-1' | 'SHA-256' | 'SHA-384' | 'SHA-512'; content: string }
 export interface Component {
   row: number; ref: string; name: string; version: string; type: string;
-  supplier: string; author: string; purl: string; cpe: string; hashes: Hash[];
+  producer: string; supplier: string; author: string; purl: string; cpe: string; otherIds: string[]; hashes: Hash[];
   license: string; copyright: string; dependsOn: string[]; scope: string;
   sourceUrl: string; description: string; notes: string;
   /** values that didn't fit the schema: kept, never silently dropped */
   extras: { name: string; value: string }[];
+  /** minimum elements the author explicitly marked as unknown / withheld */
+  unknowns: Partial<Record<UField, Unknown>>;
 }
+export type UField = 'version' | 'producer' | 'identifiers' | 'hash' | 'license';
 export interface Vuln {
   row: number; id: string; components: string[]; severity: string; score?: number;
   vector: string; status: string; justification: string; responses: string[]; detail: string;
@@ -56,10 +64,12 @@ const COMPONENT_COLS: Record<string, string[]> = {
   name: ['name', 'component name', 'package name', 'package'],
   version: ['version', 'component version'],
   type: ['type', 'component type'],
-  supplier: ['supplier', 'vendor', 'supplier name'],
+  producer: ['producer', 'component producer', 'manufacturer', 'vendor'],
+  supplier: ['supplier', 'supplier name', 'distributor'],
   author: ['author', 'authors'],
   purl: ['purl', 'package url'],
   cpe: ['cpe'],
+  otherIds: ['other identifiers', 'other ids', 'other identifier', 'swhid', 'omnibor', 'gitoid'],
   hash: ['hash', 'sha 256', 'sha256', 'checksum', 'hash value'],
   license: ['license', 'licenses', 'license expression', 'spdx license'],
   copyright: ['copyright'],
@@ -83,10 +93,12 @@ const VULN_COLS: Record<string, string[]> = {
 const PRODUCT_KEYS: Record<string, string[]> = {
   name: ['product name', 'name'],
   version: ['product version', 'version'],
+  producer: ['producer', 'product producer', 'manufacturer'],
   supplier: ['supplier'],
-  manufacturer: ['manufacturer'],
   description: ['description'],
-  authors: ['author', 'authors', 'prepared by'],
+  sbomAuthor: ['sbom author', 'author', 'authors', 'prepared by'],
+  sbomVersion: ['sbom version'],
+  generationContext: ['generation context', 'sbom generation context', 'lifecycle', 'lifecycle phase'],
   type: ['type', 'product type'],
 };
 
@@ -146,6 +158,25 @@ export function licenseKind(lic: string): 'id' | 'expression' | 'name' {
   return 'name';
 }
 
+/** "unknown" / "withheld" written in a cell = explicitly identified unknown information */
+export function unknownOf(v: string): Unknown | null {
+  const t = v.trim().toLowerCase();
+  if (/^(unknown|noassertion|n\/a|\?)$/.test(t)) return 'unknown';
+  if (/^(withheld|redacted|confidential)$/.test(t)) return 'withheld';
+  return null;
+}
+
+/** SBOM Generation Context -> CycloneDX lifecycle phase */
+export function lifecyclePhase(v: string): string | null {
+  const t = v.trim().toLowerCase().replace(/[\s_]+/g, '-');
+  const map: Record<string, string> = {
+    'before-build': 'pre-build', 'pre-build': 'pre-build', prebuild: 'pre-build', source: 'pre-build',
+    build: 'build', 'after-build': 'post-build', 'post-build': 'post-build', postbuild: 'post-build', binary: 'post-build',
+    design: 'design', operations: 'operations', runtime: 'operations', discovery: 'discovery', decommission: 'decommission',
+  };
+  return map[t] || null;
+}
+
 const splitList = (s: string) => s.split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
 const enumOf = (s: string) => s.trim().toLowerCase().replace(/[\s-]+/g, '_');
 
@@ -154,15 +185,14 @@ export function parseWorkbook(sheets: SheetIn[], log: Msg[]): Model {
   const say = (level: Level, t: string) => log.push({ level, text: t });
 
   // ---- product (optional "Product" sheet: key in col A, value in col B)
-  const product: Product = { name: '', version: '', supplier: '', manufacturer: '', description: '', authors: [], type: 'application' };
+  const product: Product = { name: '', version: '', producer: '', supplier: '', description: '', type: 'application', sbomAuthor: '', sbomVersion: '', generationContext: '' };
   const ps = pickSheet(sheets, ['product', 'product info', 'product information']);
   if (ps) {
     for (const row of ps.data) {
       const k = findKey(PRODUCT_KEYS, row?.[0]);
       const v = text(row?.[1]);
       if (!k || !v) continue;
-      if (k === 'authors') product.authors = splitList(v);
-      else (product as any)[k] = v;
+      (product as any)[k] = v;
     }
     say('info', `Product sheet: ${product.name || '(no name)'} ${product.version}`.trim());
   }
@@ -193,10 +223,17 @@ export function parseWorkbook(sheets: SheetIn[], log: Msg[]): Model {
     if (!name) { if (row.some((c) => text(c))) blank++; continue; }
     const rowNo = r + 1;
     const c: Component = {
-      row: rowNo, ref: '', name, version: g('version'), type: 'library', supplier: g('supplier'), author: g('author'),
-      purl: '', cpe: '', hashes: [], license: g('license'), copyright: g('copyright'), dependsOn: splitList(g('dependsOn')),
-      scope: '', sourceUrl: g('sourceUrl'), description: g('description'), notes: g('notes'), extras: [],
+      row: rowNo, ref: '', name, version: g('version'), type: 'library', producer: g('producer'), supplier: g('supplier'), author: g('author'),
+      purl: '', cpe: '', otherIds: [], hashes: [], license: g('license'), copyright: g('copyright'), dependsOn: splitList(g('dependsOn')),
+      scope: '', sourceUrl: g('sourceUrl'), description: g('description'), notes: g('notes'), extras: [], unknowns: {},
     };
+    // explicitly identified unknown / withheld information
+    const mark = (f: UField, v: string) => { const u = unknownOf(v); if (u) c.unknowns[f] = u; return !!u; };
+    if (mark('version', c.version)) c.version = '';
+    if (mark('producer', c.producer)) c.producer = '';
+    if (unknownOf(c.supplier)) c.supplier = '';
+    if (mark('license', c.license)) c.license = '';
+    if (!c.producer && c.supplier && !c.unknowns.producer) c.producer = c.supplier; // 2021-style sheets: Supplier only
     const keep = (field: string, value: string, why: string) => {
       c.extras.push({ name: `sbomgen:unparsed:${field}`, value });
       say('warn', `Row ${rowNo} (${name}): ${why} "${value}". Kept as a property.`);
@@ -207,10 +244,12 @@ export function parseWorkbook(sheets: SheetIn[], log: Msg[]): Model {
     else if (type) c.type = type;
 
     const purl = g('purl');
-    if (purl) PURL_RE.test(purl) ? (c.purl = purl) : keep('purl', purl, 'not a valid purl');
+    if (purl && !mark('identifiers', purl)) PURL_RE.test(purl) ? (c.purl = purl) : keep('purl', purl, 'not a valid purl');
     const cpe = g('cpe');
-    if (cpe) CPE23_RE.test(cpe) || CPE22_RE.test(cpe) ? (c.cpe = cpe) : keep('cpe', cpe, 'not a valid CPE');
-    for (const h of splitList(g('hash'))) {
+    if (cpe && !mark('identifiers', cpe)) CPE23_RE.test(cpe) || CPE22_RE.test(cpe) ? (c.cpe = cpe) : keep('cpe', cpe, 'not a valid CPE');
+    c.otherIds = splitList(g('otherIds')).filter((x) => !unknownOf(x));
+    if (c.purl || c.cpe || c.otherIds.length) delete c.unknowns.identifiers;
+    if (!mark('hash', g('hash'))) for (const h of splitList(g('hash'))) {
       const parsed = parseHash(h);
       parsed ? c.hashes.push(parsed) : keep('hash', h, 'not a SHA-1/256/384/512 hex digest');
     }
@@ -218,7 +257,7 @@ export function parseWorkbook(sheets: SheetIn[], log: Msg[]): Model {
     if (scope) SCOPES.includes(scope) ? (c.scope = scope) : keep('scope', g('scope'), 'unknown scope');
     if (c.sourceUrl && !/^[a-z][a-z0-9+.-]*:\/\//i.test(c.sourceUrl)) { keep('sourceUrl', c.sourceUrl, 'not a URL'); c.sourceUrl = ''; }
 
-    if (!c.version) say('warn', `Row ${rowNo} (${name}): no version (NTIA minimum element).`);
+    if (!c.version && !c.unknowns.version) say('warn', `Row ${rowNo} (${name}): Component Version is blank. Write "unknown" or "withheld" if it is not available.`);
 
     const key = `${name.toLowerCase()}@${c.version.toLowerCase()}`;
     if (seen.has(key)) say('warn', `Row ${rowNo}: "${name} ${c.version}" duplicates row ${seen.get(key)}.`);
@@ -233,10 +272,15 @@ export function parseWorkbook(sheets: SheetIn[], log: Msg[]): Model {
   }
   if (!components.length) throw new Error(`Sheet "${cs.sheet}" has no component rows.`);
   say('info', `Components: ${components.length} row(s) read${blank ? `, ${blank} row(s) without a name skipped` : ''}`);
-  const noSupplier = components.filter((c) => !c.supplier).length;
-  if (noSupplier) say('warn', `${noSupplier} component(s) have no supplier (NTIA minimum element).`);
-  const noId = components.filter((c) => !c.purl && !c.cpe).length;
-  if (noId) say('warn', `${noId} component(s) have no purl or CPE, so scanners can't match them to vulnerabilities.`);
+  const blankOf = (f: UField, has: (c: Component) => boolean) => components.filter((c) => !has(c) && !c.unknowns[f]).length;
+  const nProd = blankOf('producer', (c) => !!c.producer);
+  if (nProd) say('warn', `${nProd} component(s) have a blank Component Producer. Write "unknown" if the provenance is unclear.`);
+  const nId = blankOf('identifiers', (c) => !!(c.purl || c.cpe || c.otherIds.length));
+  if (nId) say('warn', `${nId} component(s) have no identifier (purl / CPE / other), so scanners can't match them to vulnerabilities.`);
+  const nLic = blankOf('license', (c) => !!c.license);
+  if (nLic) say('warn', `${nLic} component(s) have a blank Component License. Write "unknown" if it is not known.`);
+  const nHash = blankOf('hash', (c) => c.hashes.length > 0);
+  if (nHash) say('warn', `${nHash} component(s) have a blank Component Hash. Write "unknown" if you don't have the artifact.`);
 
   // resolve "Depends On" names -> refs
   const byName = (n: string) => {
@@ -328,12 +372,21 @@ function cvssMethod(vector: string) {
 
 export function cdxComponent(c: Component) {
   return prune({
-    type: c.type, 'bom-ref': c.ref, supplier: c.supplier ? { name: c.supplier } : undefined,
+    type: c.type, 'bom-ref': c.ref,
+    supplier: (c.supplier || c.producer) ? { name: c.supplier || c.producer } : undefined,
+    manufacturer: c.producer ? { name: c.producer } : undefined,
     authors: c.author ? splitList(c.author).map((name) => ({ name })) : undefined,
     name: c.name, version: c.version, description: c.description, scope: c.scope,
     hashes: c.hashes, licenses: cdxLicenses(c.license), copyright: c.copyright, cpe: c.cpe, purl: c.purl,
+    omniborId: c.otherIds.filter((x) => /^gitoid:/i.test(x)),
+    swhid: c.otherIds.filter((x) => /^swh:/i.test(x)),
     externalReferences: c.sourceUrl ? [{ type: 'distribution', url: c.sourceUrl }] : undefined,
-    properties: [...(c.notes ? [{ name: 'sbomgen:notes', value: c.notes }] : []), ...c.extras],
+    properties: [
+      ...(c.notes ? [{ name: 'sbomgen:notes', value: c.notes }] : []),
+      ...c.otherIds.filter((x) => !/^(gitoid|swh):/i.test(x)).map((value) => ({ name: 'sbomgen:identifier', value })),
+      ...Object.entries(c.unknowns).map(([f, v]) => ({ name: `sbomgen:${v}`, value: f })),
+      ...c.extras,
+    ],
   });
 }
 
@@ -370,26 +423,34 @@ function needProduct(m: Model) {
   if (!m.product.name) throw new Error('Product name is missing. Fill in the Product sheet or type it on the page.');
 }
 
+/** SBOM Version: integer for CycloneDX; anything else is kept as a property */
+const sbomVersionInt = (v: string) => (/^\d+$/.test(v.trim()) && Number(v) >= 1 ? Number(v) : 1);
+
 export function toCycloneDX(m: Model) {
   needProduct(m);
   const root = 'product';
   const p = m.product;
+  const phase = p.generationContext && lifecyclePhase(p.generationContext);
   return {
     bomFormat: 'CycloneDX',
     specVersion: '1.7',
     serialNumber: `urn:uuid:${uuid()}`,
-    version: 1,
+    version: sbomVersionInt(p.sbomVersion),
     metadata: prune({
       timestamp: nowIso(),
+      lifecycles: p.generationContext ? [phase ? { phase } : { name: p.generationContext }] : undefined,
       tools: { components: [toolEntry()] },
-      authors: p.authors.map((name) => ({ name })),
+      authors: p.sbomAuthor ? [{ name: p.sbomAuthor }] : undefined,
       component: {
         type: COMPONENT_TYPES.includes(p.type) ? p.type : 'application', 'bom-ref': root, name: p.name, version: p.version,
-        supplier: p.supplier ? { name: p.supplier } : undefined, manufacturer: p.manufacturer ? { name: p.manufacturer } : undefined,
+        supplier: (p.supplier || p.producer) ? { name: p.supplier || p.producer } : undefined,
+        manufacturer: p.producer ? { name: p.producer } : undefined,
         description: p.description,
       },
-      supplier: p.supplier ? { name: p.supplier } : undefined,
-      manufacturer: p.manufacturer ? { name: p.manufacturer } : undefined,
+      manufacturer: p.producer ? { name: p.producer } : undefined,
+      supplier: (p.supplier || p.producer) ? { name: p.supplier || p.producer } : undefined,
+      properties: p.sbomVersion && sbomVersionInt(p.sbomVersion) !== Number(p.sbomVersion)
+        ? [{ name: 'sbomgen:sbom-version', value: p.sbomVersion }] : undefined,
     }),
     components: m.components.map(cdxComponent),
     dependencies: dependencyGraph(root, m.components),
@@ -423,27 +484,32 @@ export function toSPDX(m: Model, log: Msg[]) {
     if (!extracted.has(lic)) extracted.set(lic, `LicenseRef-${spdxSafe(lic)}`);
     return extracted.get(lic)!;
   };
-  const supplier = (s: string) => (s ? `Organization: ${s}` : 'NOASSERTION');
+  const org = (s: string) => (s ? `Organization: ${s}` : 'NOASSERTION');
 
   const rootId = spdxId('product', `Product-${p.name}`);
   const packages: any[] = [prune({
-    SPDXID: rootId, name: p.name, versionInfo: p.version, supplier: supplier(p.supplier || p.manufacturer),
+    SPDXID: rootId, name: p.name, versionInfo: p.version, supplier: org(p.supplier || p.producer),
+    originator: p.producer ? org(p.producer) : undefined,
     downloadLocation: 'NOASSERTION', filesAnalyzed: false, description: p.description,
     primaryPackagePurpose: SPDX_PURPOSE[p.type] || 'APPLICATION',
   })];
   for (const c of m.components) {
     const id = spdxId(c.ref, `Package-${c.name}-${c.version}`);
     packages.push(prune({
-      SPDXID: id, name: c.name, versionInfo: c.version, supplier: supplier(c.supplier),
-      originator: c.author ? `Organization: ${c.author}` : undefined,
+      SPDXID: id, name: c.name, versionInfo: c.version, supplier: org(c.supplier || c.producer),
+      originator: org(c.producer),
       downloadLocation: c.sourceUrl || 'NOASSERTION', filesAnalyzed: false,
       checksums: c.hashes.map((h) => ({ algorithm: h.alg.replace('-', ''), checksumValue: h.content })),
       licenseConcluded: 'NOASSERTION', licenseDeclared: spdxLicense(c.license),
       copyrightText: c.copyright || 'NOASSERTION', description: c.description,
-      comment: [c.notes, ...c.extras.map((e) => `${e.name}=${e.value}`), c.scope && `scope=${c.scope}`].filter(Boolean).join('\n'),
+      comment: [c.notes, ...c.extras.map((e) => `${e.name}=${e.value}`), c.scope && `scope=${c.scope}`,
+        ...Object.entries(c.unknowns).map(([f, v]) => `${f}: ${v}`)].filter(Boolean).join('\n'),
       externalRefs: [
         ...(c.purl ? [{ referenceCategory: 'PACKAGE-MANAGER', referenceType: 'purl', referenceLocator: c.purl }] : []),
         ...(c.cpe ? [{ referenceCategory: 'SECURITY', referenceType: c.cpe.startsWith('cpe:2.3') ? 'cpe23Type' : 'cpe22Type', referenceLocator: c.cpe }] : []),
+        ...c.otherIds.map((x) => /^swh:/i.test(x) ? { referenceCategory: 'PERSISTENT-ID', referenceType: 'swh', referenceLocator: x }
+          : /^gitoid:/i.test(x) ? { referenceCategory: 'PERSISTENT-ID', referenceType: 'gitoid', referenceLocator: x }
+          : { referenceCategory: 'OTHER', referenceType: 'identifier', referenceLocator: x.replace(/\s+/g, '') }),
       ],
       primaryPackagePurpose: SPDX_PURPOSE[c.type] || 'LIBRARY',
     }));
@@ -464,7 +530,8 @@ export function toSPDX(m: Model, log: Msg[]) {
     documentNamespace: `https://www.softtrack.co.kr/spdxdocs/${encodeURIComponent(name)}-${uuid()}`,
     creationInfo: {
       created: nowIso(),
-      creators: [`Tool: ${TOOL.name}-${TOOL.version}`, ...p.authors.map((a) => `Person: ${a}`)],
+      creators: [`Tool: ${TOOL.name}-${TOOL.version}`, ...(p.sbomAuthor ? [`Organization: ${p.sbomAuthor}`] : [])],
+      comment: [`SBOM version: ${p.sbomVersion || '1'}`, p.generationContext && `SBOM generation context: ${p.generationContext}`].filter(Boolean).join('; '),
     },
     documentDescribes: undefined,
     packages,
@@ -591,4 +658,43 @@ export function mergeCycloneDX(existing: any, m: Model, log: Msg[]) {
     say('info', `Vulnerabilities: ${vu} updated, ${va} added`);
   }
   return bom;
+}
+
+// ---------------------------------------------------------------- minimum elements check
+export type MeStatus = 'ok' | 'partial' | 'missing' | 'auto' | 'na';
+export interface MeRow { group: 'SBOM Metadata' | 'Component Data'; element: string; status: MeStatus; detail: string }
+
+/** Checks the model against the 2026 SBOM Minimum Elements data fields (Appendix A). */
+export function minimumElementsCheck(m: Model, formats: string[]): MeRow[] {
+  const p = m.product;
+  const n = m.components.length;
+  const meta = (element: string, status: MeStatus, detail: string): MeRow => ({ group: 'SBOM Metadata', element, status, detail });
+  const comp = (element: string, f: UField | null, has: (c: Component) => boolean): MeRow => {
+    const filled = m.components.filter(has).length;
+    const unk = f ? m.components.filter((c) => !has(c) && c.unknowns[f]).length : 0;
+    const blank = n - filled - unk;
+    const parts = [`${filled}/${n} filled`, unk && `${unk} marked unknown/withheld`, blank && `${blank} blank`].filter(Boolean);
+    return { group: 'Component Data', element, status: blank === 0 ? 'ok' : filled + unk > 0 ? 'partial' : 'missing', detail: parts.join(' · ') };
+  };
+  const explicitDeps = m.components.filter((c) => c.dependsOn.length).length;
+  return [
+    meta('SBOM Author', p.sbomAuthor ? 'ok' : 'missing', p.sbomAuthor || 'Add "SBOM Author" to the Product sheet'),
+    meta('SBOM Author Signature', 'na', 'Not added by sbomgen. Sign the generated file with your own signing process.'),
+    meta('SBOM Data Format Name', 'auto', formats.join(' + ')),
+    meta('SBOM Data Format Version', 'auto', formats.map((f) => (f === 'CycloneDX' ? '1.7' : '2.3')).join(' + ')),
+    meta('SBOM Generation Context', p.generationContext ? 'ok' : 'missing', p.generationContext || 'Add "Generation Context" (before build / build / after build)'),
+    meta('SBOM Timestamp', 'auto', 'Set to the time of generation'),
+    meta('SBOM Tool Name', 'auto', TOOL.name),
+    meta('SBOM Tool Version', 'auto', TOOL.version),
+    meta('SBOM Version', p.sbomVersion ? 'ok' : 'auto', p.sbomVersion || '1 (first version)'),
+    comp('Component Name', null, (c) => !!c.name),
+    comp('Component Version', 'version', (c) => !!c.version),
+    comp('Component Producer', 'producer', (c) => !!c.producer),
+    comp('Component Identifiers', 'identifiers', (c) => !!(c.purl || c.cpe || c.otherIds.length)),
+    comp('Component Hash Value', 'hash', (c) => c.hashes.length > 0),
+    comp('Component Hash Algorithm', 'hash', (c) => c.hashes.length > 0),
+    comp('Component License', 'license', (c) => !!c.license),
+    { group: 'Component Data', element: 'Component Dependency Relationship', status: 'ok',
+      detail: `${explicitDeps} component(s) with "Depends On"; the rest are attached directly to the product` },
+  ];
 }

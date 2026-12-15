@@ -4,7 +4,7 @@ export const tools = [
     slug: 'sbomgen',
     icon: '📦',
     title: 'sbomgen',
-    summary: 'Turn a simple Excel component list into a CycloneDX 1.7 or SPDX 2.3 SBOM, or merge it into a scanner result. Runs entirely in your browser.',
+    summary: 'Fill in the SBOM minimum elements in Excel and get an official CycloneDX 1.7 or SPDX 2.3 SBOM, with a 2026 Minimum Elements check. Runs entirely in your browser.',
     tags: ['SBOM', 'CycloneDX', 'SPDX', 'VEX'],
   },
 ];

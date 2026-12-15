@@ -5,9 +5,27 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const sheets = [
-  { name: 'Product (optional)', cols: ['Product Name', 'Product Version', 'Type', 'Supplier', 'Manufacturer', 'Description', 'Authors'], note: 'Field names in column A, values in column B.' },
-  { name: 'Components', cols: ['Name *', 'Version', 'Type', 'Supplier', 'Author', 'PURL', 'CPE', 'Hash', 'License', 'Copyright', 'Depends On', 'Scope', 'Source URL', 'Description', 'Notes'], note: 'Only Name is required. Version, Supplier and PURL/CPE are strongly recommended (NTIA minimum elements).' },
-  { name: 'Vulnerabilities (optional)', cols: ['ID *', 'Component *', 'Severity', 'CVSS Score', 'CVSS Vector', 'Status', 'Justification', 'Response', 'Detail'], note: 'VEX-style analysis. Written to CycloneDX only (SPDX 2.3 has no vulnerability section).' },
+  { name: 'Product', cols: ['Product Name ★', 'Product Version ★', 'Producer ★', 'SBOM Author ★', 'SBOM Version ★', 'Generation Context ★', 'Type', 'Supplier', 'Description'], note: 'Field names in column A, values in column B. Name and version can also be typed on this page.' },
+  { name: 'Components', cols: ['Name ★', 'Version ★', 'Producer ★', 'PURL ★', 'CPE ★', 'Other Identifiers ★', 'Hash ★', 'License ★', 'Depends On ★', 'Type', 'Supplier', 'Scope', 'Source URL', 'Copyright', 'Description', 'Notes'], note: 'One row per component, transitive dependencies included. Only Name is strictly required; write "unknown" or "withheld" for a minimum element you cannot fill.' },
+  { name: 'Vulnerabilities (optional)', cols: ['ID', 'Component', 'Severity', 'CVSS Score', 'CVSS Vector', 'Status', 'Justification', 'Response', 'Detail'], note: 'VEX-style analysis. Written to CycloneDX only (SPDX 2.3 has no vulnerability section).' },
+];
+
+// 2026 SBOM Minimum Elements (Appendix A) -> where you enter it -> where it lands
+const MAPPING: [string, string, string, string][] = [
+  ['SBOM Author', 'Product · SBOM Author', 'metadata.authors', 'creationInfo.creators'],
+  ['SBOM Author Signature', 'not handled (sign the file yourself)', '—', '—'],
+  ['SBOM Data Format Name / Version', 'automatic', 'bomFormat · specVersion', 'spdxVersion'],
+  ['SBOM Generation Context', 'Product · Generation Context', 'metadata.lifecycles', 'creationInfo.comment'],
+  ['SBOM Timestamp', 'automatic', 'metadata.timestamp', 'creationInfo.created'],
+  ['SBOM Tool Name / Version', 'automatic', 'metadata.tools', 'creationInfo.creators (Tool:)'],
+  ['SBOM Version', 'Product · SBOM Version', 'version', 'creationInfo.comment'],
+  ['Component Name', 'Components · Name', 'component.name', 'package.name'],
+  ['Component Version', 'Components · Version', 'component.version', 'package.versionInfo'],
+  ['Component Producer', 'Components · Producer', 'component.manufacturer', 'package.originator'],
+  ['Component Identifiers', 'PURL · CPE · Other Identifiers', 'purl · cpe · swhid · omniborId', 'externalRefs'],
+  ['Component Hash Value / Algorithm', 'Components · Hash', 'component.hashes', 'package.checksums'],
+  ['Component License', 'Components · License', 'component.licenses', 'package.licenseDeclared'],
+  ['Component Dependency Relationship', 'Components · Depends On', 'dependencies', 'relationships (DEPENDS_ON)'],
 ];
 ---
 <BaseLayout title="sbomgen" description="Turn a simple Excel component list into a CycloneDX 1.7 or SPDX 2.3 SBOM, or merge it into a scanner result. Runs entirely in your browser.">
@@ -16,10 +34,24 @@ const sheets = [
     <p class="mono muted prompt">$ ./sbomgen --in sbom.xlsx --format cyclonedx,spdx</p>
     <h1 class="title"><span class="gradient-text">sbomgen</span> <span class="ver mono">v1.0</span></h1>
     <p class="lead muted">
-      Turns a simple Excel component list into a standard SBOM:{' '}
-      <strong>CycloneDX 1.7</strong>, <strong>SPDX 2.3</strong>, or both (JSON).
-      It can also merge your list into an existing CycloneDX result from a scanner.
+      Fill in the <strong>SBOM minimum elements</strong> in a familiar spreadsheet, and sbomgen converts them into
+      an official machine-readable SBOM: <strong>CycloneDX 1.7</strong>, <strong>SPDX 2.3</strong>, or both.
     </p>
+
+    <div class="card purpose">
+      <p class="panel-title mono">// why this tool exists</p>
+      <p>
+        Many teams know exactly what goes into their software, but turning that knowledge into a valid SBOM file
+        usually means learning a schema or setting up a scanner. <strong>sbomgen bridges that gap:</strong> you enter
+        the minimum elements an SBOM must contain, and it writes them out in the standard formats for you, checks
+        each value against the spec, and tells you which minimum elements are still missing.
+      </p>
+      <p class="muted small ref">
+        Field names follow the <em>2026 Minimum Elements for a Software Bill of Materials</em> (v2.1, July 2026),
+        published by CISA with international partner agencies including KISA. Already have a scanner result?
+        Merge your sheet into its CycloneDX file instead.
+      </p>
+    </div>
 
     <div class="status card mono" id="statusbar">
       <span class="dot ready" id="dot"></span>
@@ -56,7 +88,7 @@ const sheets = [
               <label class="lbl" for="pver">Product version</label>
               <input class="inp mono" type="text" id="pver" placeholder="1.0.0" autocomplete="off" />
             </div>
-            <p class="hint muted">Filled in from the workbook's Product sheet if it has one.</p>
+            <p class="hint muted">Filled in from the workbook's Product sheet, along with the producer, SBOM author, SBOM version and generation context.</p>
           </div>
         </div>
 
@@ -116,11 +148,17 @@ const sheets = [
       <div class="tablewrap">
         <table>
           <thead class="mono">
-            <tr><th>Name</th><th>Version</th><th>Type</th><th>Supplier</th><th>License</th><th>Identifier</th><th>Hash</th></tr>
+            <tr><th>Name</th><th>Version</th><th>Type</th><th>Producer</th><th>License</th><th>Identifier</th><th>Hash</th></tr>
           </thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
+    </div>
+
+    <div class="card manifest" id="mecheck" hidden>
+      <p class="panel-title mono">// minimum elements check · 2026</p>
+      <div class="me-grid" id="meRows"></div>
+      <p class="muted small legend mono"><span class="ok">✓</span> filled · <span class="auto">⚙</span> filled by sbomgen · <span class="partial">◐</span> some rows blank · <span class="missing">✗</span> missing · <span class="na">–</span> not handled</p>
     </div>
 
     <!-- ===== 설명 ===== -->
@@ -134,13 +172,26 @@ const sheets = [
       <div class="card info reveal">
         <span class="icon">🧪</span>
         <h3>Validate, don't drop</h3>
-        <p class="muted">purl, CPE, hashes, license IDs and VEX values are checked against the standards. Anything that doesn't fit is kept as a property with a warning instead of silently disappearing.</p>
+        <p class="muted">purl, CPE, hashes, license IDs and VEX values are checked against the standards, and blank minimum elements are reported. Anything that doesn't fit is kept as a property with a warning instead of silently disappearing.</p>
       </div>
       <div class="card info reveal">
         <span class="icon">🧬</span>
         <h3>Generate or merge</h3>
         <p class="muted">Writes CycloneDX 1.7 and/or SPDX 2.3 with a dependency graph, or merges into a scanner's CycloneDX: matches are updated, scanner-only components are kept, and possible duplicates are flagged.</p>
       </div>
+    </div>
+
+    <h2 class="section-title how"><span class="num">02.</span> Minimum elements mapping</h2>
+    <p class="muted">Where each data field of the 2026 SBOM Minimum Elements is entered, and where it ends up in each format.</p>
+    <div class="card tablewrap mapcard reveal">
+      <table class="map">
+        <thead class="mono"><tr><th>Minimum element</th><th>You enter it in</th><th>CycloneDX 1.7</th><th>SPDX 2.3</th></tr></thead>
+        <tbody>
+          {MAPPING.map(([el, src, cdx, spdx]) => (
+            <tr><td><strong>{el}</strong></td><td class="muted">{src}</td><td class="mono">{cdx}</td><td class="mono">{spdx}</td></tr>
+          ))}
+        </tbody>
+      </table>
     </div>
 
     <details class="card cols-spec reveal">
@@ -152,7 +203,7 @@ const sheets = [
           <p class="muted small">{s.note}</p>
         </div>
       ))}
-      <p class="muted small">The template's <code>Guide</code> sheet lists the allowed values for Type, Scope, Severity, Status, Justification and Response.</p>
+      <p class="muted small">★ marks a 2026 SBOM minimum element. The template's <code>Guide</code> sheet explains each column and lists the allowed values.</p>
     </details>
 
     <p class="tool-copyright mono reveal">
@@ -164,7 +215,7 @@ const sheets = [
 
 <script>
   import readExcelFile from 'read-excel-file/browser';
-  import { parseWorkbook, toCycloneDX, toSPDX, mergeCycloneDX, licenseKind, type Model, type Msg, type SheetIn } from '../../lib/sbomgen/core';
+  import { parseWorkbook, toCycloneDX, toSPDX, mergeCycloneDX, licenseKind, minimumElementsCheck, type Model, type Msg, type SheetIn } from '../../lib/sbomgen/core';
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const logEl = $('log');
@@ -245,30 +296,46 @@ const sheets = [
     const rows = $('rows');
     rows.innerHTML = '';
     let sup = 0, ided = 0, hashed = 0;
+    const unk = (c: Model['components'][number], f: string) => (c.unknowns as any)[f] ? `<span class="unk">${(c.unknowns as any)[f]}</span>` : '—';
     m.components.forEach((c) => {
-      const ids = [c.purl && 'purl', c.cpe && 'cpe'].filter(Boolean).join(' · ');
-      if (c.supplier) sup++;
+      const ids = [c.purl && 'purl', c.cpe && 'cpe', c.otherIds.length && 'other'].filter(Boolean).join(' · ');
+      if (c.producer) sup++;
       if (ids) ided++;
       if (c.hashes.length) hashed++;
       const lk = c.license ? licenseKind(c.license) : '';
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td>${esc(c.name)}</td>
-        <td class="mono ${c.version ? '' : 'no'}">${esc(c.version || '—')}</td>
+        <td class="mono ${c.version ? '' : 'no'}">${c.version ? esc(c.version) : unk(c, 'version')}</td>
         <td><span class="stamp t-${esc(c.type)}">${esc(c.type)}</span></td>
-        <td class="${c.supplier ? 'muted' : 'no'}">${esc(c.supplier || '—')}</td>
-        <td class="mono ${lk ? (lk === 'name' ? 'warnc' : '') : 'no'}" title="${lk === 'name' ? 'Not an SPDX id: written as a license name' : ''}">${esc(c.license || '—')}</td>
-        <td class="mono ${ids ? 'yes' : 'no'}">${ids || '—'}</td>
-        <td class="mono ${c.hashes.length ? 'yes' : 'no'}">${c.hashes.length ? esc(c.hashes.map((h) => h.alg).join(', ')) : '—'}</td>`;
+        <td class="${c.producer ? 'muted' : 'no'}">${c.producer ? esc(c.producer) : unk(c, 'producer')}</td>
+        <td class="mono ${lk ? (lk === 'name' ? 'warnc' : '') : 'no'}" title="${lk === 'name' ? 'Not an SPDX id: written as a license name' : ''}">${c.license ? esc(c.license) : unk(c, 'license')}</td>
+        <td class="mono ${ids ? 'yes' : 'no'}">${ids || unk(c, 'identifiers')}</td>
+        <td class="mono ${c.hashes.length ? 'yes' : 'no'}">${c.hashes.length ? esc(c.hashes.map((h) => h.alg).join(', ')) : unk(c, 'hash')}</td>`;
       rows.appendChild(tr);
     });
     const chip = (n: number, label: string, cls = '') => `<span class="chip ${cls}"><b>${n}</b> ${label}</span>`;
     const total = m.components.length;
     $('summary').innerHTML =
-      chip(total, 'components') + chip(sup, 'with supplier', sup === total ? 'ok' : '') +
+      chip(total, 'components') + chip(sup, 'with producer', sup === total ? 'ok' : '') +
       chip(ided, 'with purl/cpe', ided === total ? 'ok' : '') + chip(hashed, 'with hash') +
       chip(m.vulns.length, 'vulnerabilities', m.vulns.length ? 'bad' : '') + chip(warnings, 'warnings', warnings ? 'warn' : 'ok');
     $('manifest').hidden = false;
+  }
+
+  const ME_ICON: Record<string, string> = { ok: '✓', auto: '⚙', partial: '◐', missing: '✗', na: '–' };
+  function renderCheck(m: Model, formats: string[]) {
+    const rows = minimumElementsCheck(m, formats);
+    let html = '';
+    let group = '';
+    for (const r of rows) {
+      if (r.group !== group) { group = r.group; html += `<p class="me-group mono">${esc(group)}</p>`; }
+      html += `<div class="me-row ${r.status}"><span class="me-ic mono">${ME_ICON[r.status]}</span><span class="me-el">${esc(r.element)}</span><span class="me-d muted">${esc(r.detail)}</span></div>`;
+    }
+    $('meRows').innerHTML = html;
+    $('mecheck').hidden = false;
+    const gaps = rows.filter((r) => r.status === 'missing' || r.status === 'partial').length;
+    line(gaps ? `Minimum elements: ${gaps} element(s) incomplete (see the check below)` : 'Minimum elements: all data fields covered', gaps ? 'warn' : 'done');
   }
 
   function addDownload(label: string, name: string, data: unknown) {
@@ -293,6 +360,7 @@ const sheets = [
     $('dls').querySelectorAll('a').forEach((a) => URL.revokeObjectURL((a as HTMLAnchorElement).href));
     $('dls').innerHTML = '';
     $('manifest').hidden = true;
+    $('mecheck').hidden = true;
     logEl.innerHTML = '';
     const f = fmt();
     line(`$ sbomgen ${xlsxFile.name} --format ${f === 'both' ? 'cyclonedx,spdx' : f === 'cdx' ? 'cyclonedx' : 'spdx'}${merging ? ' --merge ' + jsonFile!.name : ''}`, 'cmd');
@@ -323,6 +391,7 @@ const sheets = [
       const warns = log.filter((l) => l.level === 'warn').length;
       line(`${m.components.length} component(s), ${m.vulns.length} vulnerabilit${m.vulns.length === 1 ? 'y' : 'ies'}, ${warns} warning(s)`, warns ? 'warn' : 'done');
       renderManifest(m, warns);
+      renderCheck(m, outs.map((o) => (o[0].startsWith('SPDX') ? 'SPDX' : 'CycloneDX')));
       setStatus('Generated · ' + outs.map((o) => o[1]).join(', '));
     } catch (err) {
       printMsgs(log);
@@ -433,6 +502,32 @@ const sheets = [
   .info h3 { margin: .4rem 0; font-size: 1.05rem; }
   .info p { margin: 0; font-size: .9rem; }
   .cols-spec { margin-top: 1.2rem; }
+  .purpose { margin: 0 0 1.4rem; }
+  .purpose:hover, .mapcard:hover { transform: none; }
+  .purpose p { margin: 0 0 .6rem; font-size: .95rem; line-height: 1.7; }
+  .purpose .ref { margin: 0; }
+  .mapcard { padding: 0; margin-top: 1rem; }
+  table.map td { padding: .55rem .8rem; border-bottom: 1px solid var(--border); font-size: .84rem; vertical-align: top; }
+  table.map td.mono { font-family: var(--font-mono); font-size: .76rem; color: var(--accent-2); }
+  table.map th { padding: .7rem .8rem; }
+  table.map tr:last-child td { border-bottom: 0; }
+  #mecheck[hidden] { display: none; }
+  .me-grid { display: grid; grid-template-columns: 1fr; gap: .15rem; }
+  .me-grid :global(.me-group) { margin: .8rem 0 .3rem; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .me-grid :global(.me-group:first-child) { margin-top: 0; }
+  .me-grid :global(.me-row) { display: grid; grid-template-columns: 1.6rem minmax(12rem, 18rem) 1fr; gap: .6rem; align-items: baseline; padding: .35rem .5rem; border-radius: 8px; font-size: .86rem; }
+  .me-grid :global(.me-row:hover) { background: var(--surface-2); }
+  .me-grid :global(.me-ic) { font-weight: 700; text-align: center; }
+  .me-grid :global(.me-el) { font-weight: 600; }
+  .me-grid :global(.me-d) { font-size: .8rem; }
+  .me-grid :global(.ok .me-ic), .legend .ok { color: var(--accent-3); }
+  .me-grid :global(.auto .me-ic), .legend .auto { color: var(--accent-2); }
+  .me-grid :global(.partial .me-ic), .legend .partial { color: var(--warn); }
+  .me-grid :global(.missing .me-ic), .legend .missing { color: #ef4444; }
+  .me-grid :global(.na .me-ic), .legend .na { color: var(--muted); }
+  .legend { margin-top: 1rem; }
+  tbody :global(.unk) { font-family: var(--font-mono); font-size: .7rem; padding: .05rem .45rem; border-radius: 999px; border: 1px dashed currentColor; color: var(--warn); }
+  @media (max-width: 640px) { .me-grid :global(.me-row) { grid-template-columns: 1.6rem 1fr; } .me-grid :global(.me-d) { grid-column: 2; } }
   .tool-copyright { margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.8rem; line-height: 1.6; text-align: center; }
   .cols-spec summary { cursor: pointer; font-weight: 700; color: var(--accent); }
   .sheet { margin-top: 1rem; }
