@@ -14,14 +14,14 @@ const items = [
     href: `/blog/${p.id}/`,
     hint: [p.data.category, p.data.subcategory, ...p.data.tags].filter(Boolean).join(' · '),
   })),
-  { type: 'action', title: 'toggle theme (밝게/어둡게)', href: '#theme', hint: 'action' },
+  { type: 'action', title: 'toggle theme (light / dark)', href: '#theme', hint: 'action' },
 ];
 ---
 <div class="palette-backdrop" id="palette" hidden>
-  <div class="palette" role="dialog" aria-label="빠른 검색">
+  <div class="palette" role="dialog" aria-label="Quick search">
     <div class="input-row mono">
       <span class="ps">❯</span>
-      <input id="palette-input" type="text" placeholder="페이지나 글 제목을 입력해 보세요…" autocomplete="off" />
+      <input id="palette-input" type="text" placeholder="Type a page or post title…" autocomplete="off" />
       <kbd>esc</kbd>
     </div>
     <ul id="palette-list" class="list"></ul>
@@ -68,7 +68,7 @@ const items = [
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
   function render() {
-    if (!results.length) { list.innerHTML = '<li class="empty">결과가 없어요 ¯\\_(ツ)_/¯</li>'; return; }
+    if (!results.length) { list.innerHTML = '<li class="empty">No results ¯\\_(ツ)_/¯</li>'; return; }
     list.innerHTML = results.map((r, i) =>
       `<li data-i="${i}" class="${i === sel ? 'sel' : ''}"><span>${esc(r.title)}</span><span class="type">${r.type} · ${esc(r.hint)}</span></li>`
     ).join('');

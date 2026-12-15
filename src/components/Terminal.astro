@@ -29,7 +29,7 @@ const termData = {
     <div id="term-output"></div>
     <form class="line" id="term-form" autocomplete="off">
       <label for="term-input"><span class="u">guest@softtrack</span>:<span class="p">~</span>$</label>
-      <input id="term-input" spellcheck="false" aria-label="터미널 명령어 입력" />
+      <input id="term-input" spellcheck="false" aria-label="Terminal command input" />
     </form>
   </div>
 </div>
@@ -90,7 +90,7 @@ const termData = {
   const FILES: Record<string, string> = {
     'about.txt': 'Se-Han Lee (a.k.a. Code S)\nAutomotive Cybersecurity Engineer @ Fescaro\nISO/SAE 21434 · UNECE R155 · Cybersecurity Research',
     'contact.txt': `email : ${D.email}\n` + D.socials.map((s) => `${s.label.padEnd(9)}: ${s.href}`).join('\n'),
-    'secret.txt': '🔒 Permission denied.\n...농담이에요 :) 그런데 이 시스템 어딘가에 🚩 플래그가 숨겨져 있어요.\n리눅스에서 "숨김 파일"은 이름이 점(.)으로 시작한답니다.',
+    'secret.txt': '🔒 Permission denied.\n...just kidding :) But there IS a 🚩 flag hidden somewhere on this system.\nOn Linux, "hidden files" start with a dot (.).',
   };
 
   // ===== 🚩 Mini CTF =====
@@ -134,9 +134,9 @@ const termData = {
   // 정답은 SHA-256 해시로만 저장해요 → 소스를 열어봐도 정답 문자열은 안 보여요.
   const FLAG_SHA256 = 'efa85d1ac255c20ca1100e96d4d79eab6186271950f7e65f58e2b25c4aba55de';
   const HINTS = [
-    '힌트 1: 로그에서 ID 별로 줄을 모아 보세요. 다른 ID와 "다르게 생긴" 데이터가 있어요.',
-    '힌트 2: 데이터는 16진수(hex)예요. 2글자씩 끊어서 ASCII 표로 바꿔 보세요. (예: 46 → F)',
-    '힌트 3: 6F1 은 미끼예요 😉 진짜는 5C5. 순서대로 이어 붙이면 FLAG{...} 가 나와요.',
+    'Hint 1: Group the log lines by ID. One ID carries data that looks "different" from the rest.',
+    'Hint 2: The data is hex. Split it into pairs and convert them with an ASCII table (e.g. 46 → F).',
+    'Hint 3: 6F1 is a decoy 😉 The real one is 5C5. Join the bytes in order and you get FLAG{...}.',
   ];
   let hintIdx = 0;
   async function sha256(text: string) {
@@ -147,22 +147,22 @@ const termData = {
   const commands: Record<string, (args: string[]) => void | Promise<void>> = {
     help() {
       print([
-        '<span class="info">사용 가능한 명령어</span>',
-        '  whoami          나는 누구?',
-        '  ls              파일/페이지 목록',
-        '  cat &lt;file&gt;      파일 읽기 (예: cat about.txt)',
-        '  cd &lt;page&gt;       페이지로 이동 (about, blog, projects)',
-        '  blog            최근 블로그 글',
-        '  skills          기술 스택',
-        '  stats           논문·특허·수상 개수',
-        '  contact         연락처',
-        '  theme           밝게/어둡게 전환',
-        '  search          빠른 검색창 열기 (Ctrl+K)',
-        '  scan            포트 스캔(?) 해보기',
-        '  submit &lt;flag&gt;   🚩 찾은 플래그 제출하기',
-        '  hint            CTF 힌트 보기',
-        '  clear           화면 지우기',
-        '<span class="dim">Tip: Tab 자동완성, ↑/↓ 이전 명령어</span>',
+        '<span class="info">Available commands</span>',
+        '  whoami          who am I?',
+        '  ls              list files / pages',
+        '  cat &lt;file&gt;      read a file (e.g. cat about.txt)',
+        '  cd &lt;page&gt;       go to a page (about, blog, projects)',
+        '  blog            latest blog posts',
+        '  skills          tech stack',
+        '  stats           papers / patents / awards count',
+        '  contact         contact info',
+        '  theme           toggle light / dark',
+        '  search          open quick search (Ctrl+K)',
+        '  scan            run a "port scan"',
+        '  submit &lt;flag&gt;   🚩 submit a flag you found',
+        '  hint            get a CTF hint',
+        '  clear           clear the screen',
+        '<span class="dim">Tip: Tab to autocomplete, ↑/↓ for history</span>',
       ].join('\n'));
     },
     whoami() { print(FILES['about.txt'], 'ok'); },
@@ -179,13 +179,13 @@ const termData = {
     },
     cd([p]) {
       const page = (p || '').replace(/[./]/g, '');
-      if (!page || page === '~' || page === 'home') return print('이미 홈이에요 🏠', 'dim');
+      if (!page || page === '~' || page === 'home') return print('You are already home 🏠', 'dim');
       if (!D.pages.includes(page)) return print(`cd: ${esc(p)}: No such directory`, 'err');
-      print(`→ /${page}/ 로 이동 중...`, 'ok');
+      print(`→ moving to /${page}/ ...`, 'ok');
       setTimeout(() => (location.href = `/${page}/`), 400);
     },
     blog() {
-      if (!D.posts.length) return print('아직 글이 없어요.', 'dim');
+      if (!D.posts.length) return print('No posts yet.', 'dim');
       D.posts.forEach((p) => print(`<span class="dim">${p.date}</span>  <a href="${p.href}">${esc(p.title)}</a>`));
     },
     skills() { D.skills.forEach((s) => print(`<span class="info">${s.group}</span>\n  ${s.items.join(' · ')}`)); },
@@ -208,12 +208,12 @@ const termData = {
         print(`${String(port).padEnd(6)}${String(svc).padEnd(8)}${state}`, state === 'filtered' ? 'dim' : 'ok');
       }
       await sleep(300);
-      print('Scan complete. (물론 진짜 스캔은 아니에요 — 허가 없는 스캔은 하면 안 돼요!)', 'warn');
+      print('Scan complete. (Not a real scan, of course. Never scan without permission!)', 'warn');
     },
     async submit(args) {
       const guess = args.join(' ').trim();
       if (!guess) return print('usage: submit FLAG{...}', 'warn');
-      if (!crypto?.subtle) return print('이 브라우저에서는 채점할 수 없어요 (https 에서 다시 시도해 주세요).', 'err');
+      if (!crypto?.subtle) return print('This browser cannot check flags (please try again over https).', 'err');
       print('checking...', 'dim');
       await sleep(600);
       if ((await sha256(guess)) === FLAG_SHA256) {
@@ -221,19 +221,19 @@ const termData = {
           '╔══════════════════════════════╗',
           '║   🎉  ACCESS GRANTED  🎉     ║',
           '╚══════════════════════════════╝',
-          '축하해요! CAN 버스 도청(?)에 성공했어요 🚗💨',
-          `발견한 사실을 ${D.email} 로 알려주시면 고마워요 :)`,
+          'Congrats! You sniffed the CAN bus 🚗💨',
+          `Drop me a line at ${D.email} and tell me how you solved it :)`,
         ].join('\n'), 'ok');
         localStorage.setItem('ctf-solved', '1');
       } else {
-        print('❌ Wrong flag. 다시 도전해 보세요! (막히면 hint)', 'err');
+        print('❌ Wrong flag. Try again! (stuck? type hint)', 'err');
       }
     },
     hint() {
       print(HINTS[Math.min(hintIdx, HINTS.length - 1)], 'warn');
       hintIdx++;
     },
-    exit() { print('There is no escape. 🙃 (농담이에요, 그냥 다른 페이지로 가시면 돼요)', 'dim'); },
+    exit() { print('There is no escape. 🙃 (just kidding, feel free to visit another page)', 'dim'); },
   };
 
   async function run(raw: string) {
@@ -244,7 +244,7 @@ const termData = {
     const [cmd, ...args] = line.split(/\s+/);
     const fn = commands[cmd.toLowerCase()];
     if (fn) await fn(args);
-    else print(`command not found: ${esc(cmd)} — <span class="dim">help 를 입력해 보세요</span>`, 'err');
+    else print(`command not found: ${esc(cmd)} — <span class="dim">try typing help</span>`, 'err');
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; run(v); });

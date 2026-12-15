@@ -19,9 +19,9 @@ const stats = [
 ];
 
 const focus = [
-  { icon: '🚗', title: 'Automotive Security', text: 'ISO/SAE 21434 · UNECE R155 기반 차량 사이버보안 컨설팅과 인증 심사 대응' },
-  { icon: '🛡️', title: 'Moving Target Defense', text: '공격자가 노리는 표적을 계속 바꿔 공격을 어렵게 만드는 능동형 방어 연구' },
-  { icon: '🐞', title: 'Fuzzing & CPS', text: 'UAV(드론) 등 사이버-물리 시스템에서 작은 입력이 큰 결과를 낳는 지점 찾기' },
+  { icon: '🚗', title: 'Automotive Cybersecurity', text: 'Vehicle cybersecurity consulting and certification audit readiness based on ISO/SAE 21434 and UNECE R155.' },
+  { icon: '🛡️', title: 'Moving Target Defense', text: 'Research on proactive defense that keeps shifting the attack surface, making attacks harder to plan and execute.' },
+  { icon: '🐞', title: 'Fuzzing & CPS', text: 'Finding the points where a small input leads to big consequences in cyber-physical systems such as UAVs.' },
 ];
 ---
 <BaseLayout>
@@ -32,15 +32,15 @@ const focus = [
       <div class="intro">
         <p class="mono hello"><span class="ok">$</span> echo "Hello, World!"</p>
         <h1>
-          안녕하세요,<br />
-          <span class="gradient-text">이세한</span>입니다.
+          Hi there,<br />
+          I'm <span class="gradient-text">Se-Han Lee</span>.
         </h1>
         <p class="role mono">
           &gt; <span id="typed"></span><span class="cursor">▌</span>
         </p>
         <p class="lead muted">
-          현재 자동차 사이버보안 규제 컴플라이언스 업무 및 컨설팅을 수행하는 엔지니어입니다.
-          이곳은 제 이력과 사이버보안 이야기를 기록하는 공간입니다.
+          An engineer working on regulatory compliance and consulting in automotive cybersecurity.
+          This is where I keep my career story and write about cybersecurity.
         </p>
         <div class="cta">
           <a class="btn primary" href="/about/">./about_me.sh</a>
@@ -51,7 +51,7 @@ const focus = [
         <Terminal />
       </div>
     </div>
-    <a href="#stats" class="scroll-hint mono" aria-label="아래로">scroll ↓</a>
+    <a href="#stats" class="scroll-hint mono" aria-label="Scroll down">scroll ↓</a>
   </section>
 
   <!-- ========== STATS ========== -->
@@ -84,7 +84,7 @@ const focus = [
     <div class="grid3">
       {posts.map((p) => <PostCard id={p.id} {...p.data} />)}
     </div>
-    <p class="more"><a class="btn" href="/blog/">모든 글 보기 →</a></p>
+    <p class="more"><a class="btn" href="/blog/">View all posts →</a></p>
   </section>
 
   <script define:vars={{ ROLES }}>

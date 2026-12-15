@@ -20,7 +20,7 @@ export const about = {
 };
 
 export const skills = [
-  { group: 'Automotive Security', items: ['ISO/SAE 21434', 'UNECE R155/R156', 'TARA', 'HEAVENS', 'CSMS Audit Readiness'] },
+  { group: 'Automotive Cybersecurity', items: ['ISO/SAE 21434', 'UNECE R155/R156', 'TARA', 'HEAVENS', 'CSMS Audit Readiness'] },
   { group: 'Research', items: ['Moving Target Defense', 'Fuzzing (CPS / UAV)', 'IoT Security', 'Cyber Range / IaC', 'Anti-Tampering'] },
   { group: 'Dev & Tools', items: ['C', 'Python', 'JavaScript', 'Linux', 'Data Visualization'] },
 ];

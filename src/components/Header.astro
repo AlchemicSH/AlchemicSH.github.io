@@ -5,7 +5,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="logo mono" aria-label="홈으로">
+    <a href="/" class="logo mono" aria-label="Home">
       <span class="prompt">~/softtrack</span><span class="dollar">$</span><span class="caret">_</span>
     </a>
 
@@ -16,13 +16,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </nav>
 
     <div class="actions">
-      <button class="icon-btn mono" id="open-palette" title="빠른 검색 (Ctrl+K)">
+      <button class="icon-btn mono" id="open-palette" title="Quick search (Ctrl+K)">
         <span class="hide-sm">search</span> <kbd>Ctrl K</kbd>
       </button>
-      <button class="icon-btn" id="theme-toggle" title="밝게 / 어둡게" aria-label="테마 전환">
+      <button class="icon-btn" id="theme-toggle" title="Light / Dark" aria-label="Toggle theme">
         <span class="sun">☀️</span><span class="moon">🌙</span>
       </button>
-      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="메뉴 열기">☰</button>
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu">☰</button>
     </div>
   </div>
 </header>
