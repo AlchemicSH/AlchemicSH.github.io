@@ -243,10 +243,10 @@ def web_convert(excel_path, out_path, name, ver, merge_path=None):
       document.head.appendChild(s);
     });
   }
-  async function boot() {
+  async function boot(attempt = 1) {
     try {
       setStatus('Downloading the Python runtime… (first run only, ~10–20s)');
-      await loadScript(PYODIDE_URL + 'pyodide.js');
+      if (!(window as any).loadPyodide) await loadScript(PYODIDE_URL + 'pyodide.js');
       pyodide = await (window as any).loadPyodide({ indexURL: PYODIDE_URL });
 
       setStatus('Installing the spreadsheet reader (openpyxl)…');
@@ -261,6 +261,12 @@ def web_convert(excel_path, out_path, name, ver, merge_path=None):
       setStatus('Ready · Python ' + pyodide.runPython('import sys; sys.version.split()[0]'), 'ready');
       $<HTMLButtonElement>('run').disabled = false;
     } catch (err) {
+      // CDN이 가끔 한 번씩 삐끗하므로 자동으로 몇 번 다시 시도
+      if (attempt < 3) {
+        setStatus(`Runtime download hiccup, retrying (${attempt + 1}/3)…`);
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+        return boot(attempt + 1);
+      }
       setStatus('Could not prepare the runtime', 'fail');
       line('Startup failed: ' + err, 'err');
       line('The tool needs cdn.jsdelivr.net and pypi.org. If they are blocked on this network, try another network.', 'err');
