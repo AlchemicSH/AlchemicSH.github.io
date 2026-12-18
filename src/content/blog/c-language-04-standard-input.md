@@ -107,7 +107,7 @@ int main(int argc, char* argv[]) {
 ```c
 #include <stdio.h>
 
-int main(int agrc, char* argv[]) {
+int main(int argc, char* argv[]) {
 	int a, b, c;
 	float d, e;
 	double f, g;
