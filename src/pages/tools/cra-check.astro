@@ -1,0 +1,458 @@
+---
+// cra-check: EU Cyber Resilience Act (Regulation (EU) 2024/2847) product scope, class and conformity assessment helper
+// Copyright (c) 2026 Se-Han Lee (C0D3_S). All rights reserved.
+// 모든 판정은 브라우저 안에서만 돌아가고, 답변은 이 브라우저(localStorage)에만 저장돼요. 서버로 보내는 것 없음.
+// 한국어/English 전환 버튼 있음 (기본 English, 고른 언어는 기억).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="CRA Product Check" description="Answer a few questions to see whether your product falls under the EU Cyber Resilience Act, which class it belongs to, and which conformity assessment it needs. Runs entirely in your browser.">
+  <section class="container section cra" id="cra">
+    <a href="/tools/" class="mono back">← cd ../tools</a>
+    <p class="mono muted prompt">$ ./cra-check --regulation "(EU) 2024/2847"</p>
+    <div class="htop">
+      <h1 class="title"><span class="gradient-text" id="ttl">CRA product check</span> <span class="ver">v1.0</span></h1>
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="ko" lang="ko">한국어</button>
+      </div>
+    </div>
+    <p class="lead muted intro" id="intro"></p>
+    <div class="dates" id="dates"></div>
+    <nav class="steps" id="steps"></nav>
+    <div class="grid">
+      <div class="panel" id="panel" aria-live="polite"></div>
+      <aside id="aside"></aside>
+    </div>
+    <div class="foot" id="foot"></div>
+    <p class="tool-copyright mono">
+      © 2026 Se-Han Lee (C0D3_S). All rights reserved.<br />
+      <span class="muted">You are free to use this tool online. Copying, modifying or redistributing its source code requires the author's written permission.</span>
+    </p>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+</BaseLayout>
+
+<script>
+{
+const ROOT=document.getElementById('cra');
+if(ROOT){
+const LKEY='cra-judge-lang';
+let LG='en';try{const l=localStorage.getItem(LKEY);if(l==='en'||l==='ko')LG=l}catch(e){}
+const t=(ko,en)=>LG==='en'?en:ko;
+const STEPS=()=>[
+ {id:'scope',n:1,t:t('적용 대상','Scope')},
+ {id:'rdps',n:2,t:'RDPS'},
+ {id:'core',n:3,t:t('핵심 기능','Core functionality')},
+ {id:'conformity',n:4,t:t('적합성 평가','Conformity assessment')},
+ {id:'result',n:5,t:t('결과 요약','Summary')}];
+const STEP_IDS=['scope','rdps','core','conformity','result'];
+const SCOPE_Q=()=>[
+ {k:'prod',t:t('무엇을 EU에 내놓나요?','What do you place on the EU market?'),ref:t('제3조 1호','Art. 3(1)'),
+  help:t('CRA는 "디지털 요소가 있는 제품", 즉 하드웨어나 소프트웨어 제품을 대상으로 합니다. 따로 파는 부품(SW 라이브러리, 통신 모듈 등)도 제품입니다.','The CRA covers "products with digital elements": hardware or software products. Components placed on the market separately (software libraries, communication modules, etc.) are products too.'),
+  o:[['hw',t('하드웨어 제품 (안에 SW, 펌웨어 포함)','Hardware product (with embedded software or firmware)'),t('예: 농기계, 가전, 라우터, 산업용 컨트롤러','e.g. agricultural machinery, home appliances, routers, industrial controllers')],
+     ['sw',t('소프트웨어 제품','Software product'),t('예: 설치형 프로그램, 모바일 앱, 펌웨어 단독 판매','e.g. installable programs, mobile apps, firmware sold on its own')],
+     ['comp',t('따로 판매하는 HW 또는 SW 부품','Hardware or software component sold separately'),t('예: 통신 모듈, MCU, 상용 SW 라이브러리','e.g. communication modules, MCUs, commercial software libraries')],
+     ['saas',t('순수 온라인 서비스만 제공 (SaaS, 웹사이트)','Pure online service only (SaaS, website)'),t('설치형 제품 없이 서버에서만 돌아가는 서비스','A service that runs only on servers, with no installable product')]]},
+ {k:'conn',t:t('장치나 네트워크와 데이터 연결이 있나요?','Does it have a data connection to a device or network?'),ref:t('제2조 1항, 제3조 8~10호','Art. 2(1), Art. 3(8)-(10)'),
+  help:t('직접이든 간접이든, 논리(소프트웨어 인터페이스)든 물리(전선, 무선, 광, USB)든 데이터를 주고받을 수 있으면 "예"입니다. 다른 시스템을 거쳐 연결되는 간접 연결도 포함됩니다. 의도된 용도뿐 아니라 합리적으로 예견 가능한 사용까지 봅니다. 그래서 텔레매틱스 같은 외부 통신을 빼더라도 제어기 간 CAN, 진단 단자, SW 재프로그래밍 경로, 양산품에 남은 디버그 포트가 있으면 "예"입니다. 단순 전기 신호(ON/OFF)만 오가고 정보로 부호화된 데이터가 없으면 해당되지 않습니다.',
+   'Answer "Yes" if it can exchange data, directly or indirectly, through a logical (software interface) or physical (wire, radio, optical, USB) connection. Indirect connections through another system count. Both the intended purpose and reasonably foreseeable use are considered, so even without external communication such as telematics, CAN between ECUs, a diagnostic port, a software reprogramming path or a debug port left on production units means "Yes". Plain electrical signals (on/off) that carry no digitally encoded information do not count.'),
+  o:[['y',t('예, 연결이 있다','Yes, it has a connection'),t('예: CAN, 이더넷, Wi-Fi, 블루투스, 셀룰러, USB, 진단 포트','e.g. CAN, Ethernet, Wi-Fi, Bluetooth, cellular, USB, diagnostic port')],
+     ['n',t('아니오, 어떤 데이터 연결도 없다','No data connection of any kind'),t('완전히 독립적으로 동작하고 데이터 포트도 없음','Works fully standalone, with no data port')]]},
+ {k:'mkt',t:t('EU 시장에 상업 활동으로 공급하나요?','Is it supplied on the EU market in the course of a commercial activity?'),ref:t('제3조 21~22호, 전문 15~20','Art. 3(21)-(22), Recitals 15-20'),
+  help:t('돈을 받고 팔거나, 무료라도 다른 서비스로 수익을 내거나, 보안 목적 외로 개인정보 처리를 조건으로 걸거나, 비용을 넘는 기부를 받으면 "상업 활동"입니다.','Selling it, monetising it through other services even if it is free, requiring personal data processing for purposes other than security, or accepting donations that exceed your costs all count as "commercial activity".'),
+  o:[['y',t('예, EU에서 판매하거나 수익화한다','Yes, we sell or monetise it in the EU'),''],
+     ['n',t('아니오, EU에는 출시하지 않는다','No, we do not place it on the EU market'),''],
+     ['oss',t('무료 오픈소스로 공개하고 수익화하지 않는다','Free and open-source, not monetised'),t('수익 목적 없는 기부만 받는 경우 포함. 개발, 제공 비용을 넘는 기부를 받으면 상업 활동 (전문 15)','Includes accepting donations without a profit motive. Donations exceeding development and provision costs make it commercial (Recital 15)')],
+     ['test',t('시험용 미완성 SW를 기간 한정으로 제공한다','Unfinished software offered for testing for a limited time'),t('"CRA 미준수, 시험 목적" 표시 필요 (제4조 3항)','Needs a visible sign: does not comply with the CRA, testing only (Art. 4(3))')],
+     ['fair',t('전시회나 시연에서 보여주기만 한다','Shown only at trade fairs or demonstrations'),t('"CRA 미준수, 판매 불가" 표시 필요 (제4조 2항)','Needs a visible sign: does not comply with the CRA, not for sale (Art. 4(2))')]]},
+ {k:'excl',t:t('아래 법이 따로 적용되는 제품인가요?','Is it covered by one of these other EU laws?'),ref:t('제2조 2~7항, 위임규정 2025/1535','Art. 2(2)-(7), Delegated Reg. 2025/1535'),
+  help:t('다른 EU 법이 사이버보안을 이미 다루는 제품은 CRA에서 빠집니다. 참고로 농업용 트랙터는 자동차 일반안전규정(2019/2144)이 아니라 농림차량 규정(167/2013) 대상이라 이 예외에 해당하지 않습니다.','Products whose cybersecurity is already covered by another EU law are excluded from the CRA. Note that agricultural tractors fall under the agricultural and forestry vehicle regulation (167/2013), not the General Safety Regulation (2019/2144), so this exclusion does not apply to them.'),
+  o:[['none',t('해당 없음','None of these'),''],
+     ['mdr',t('의료기기 (Regulation (EU) 2017/745)','Medical devices (Regulation (EU) 2017/745)'),''],
+     ['ivdr',t('체외진단 의료기기 (Regulation (EU) 2017/746)','In vitro diagnostic medical devices (Regulation (EU) 2017/746)'),''],
+     ['veh',t('자동차, 트레일러와 그 시스템, 부품 (Regulation (EU) 2019/2144)','Motor vehicles, trailers and their systems and components (Regulation (EU) 2019/2144)'),t('승용차, 승합, 화물차, 트레일러(M, N, O 차급)와 그 차량 전용으로 설계된 부품만. 범용 부품은 해당 없음','Only M, N and O category vehicles and components designed specifically for them. General-purpose components are not excluded')],
+     ['lcat',t('이륜, 삼륜차 등 L 카테고리 차량과 전용 부품 (Regulation (EU) No 168/2013)','L-category vehicles (two- and three-wheelers, quadricycles) and their dedicated components (Regulation (EU) No 168/2013)'),t('위임규정 (EU) 2025/1535로 제외 (제2조 5항). 단, 페달로 주행하도록 설계된 L1e 차량은 제외 대상 아님','Excluded by Delegated Regulation (EU) 2025/1535 (Art. 2(5)). L1e vehicles designed to pedal are not excluded')],
+     ['avi',t('항공 인증 제품 (Regulation (EU) 2018/1139)','Products certified under aviation Regulation (EU) 2018/1139'),''],
+     ['mar',t('선박 장비 (Directive 2014/90/EU)','Marine equipment (Directive 2014/90/EU)'),''],
+     ['spare',t('같은 사양의 교체용 예비 부품','Identical spare parts'),t('기존 부품을 교체하려고 같은 사양으로 만든 것만 (제2조 6항). 위원회 가이던스는 수리 목적이고 보안 특성(암호, 접근 제어 등)이 같아야 한다고 봄','Only parts made to the same specifications to replace an existing component (Art. 2(6)). The Commission guidance adds that they must be supplied for repair and keep the same security characteristics (cryptography, access control, etc.)')],
+     ['def',t('국방, 국가안보 전용 또는 기밀정보 처리용','Exclusively for national security or defence, or designed to process classified information'),t('제2조 7항','Art. 2(7)')]]},
+ {k:'time',t:t('2027년 12월 11일 이후에도 EU에 출시하는 제품이 있나요?','Will any units be placed on the EU market on or after 11 December 2027?'),ref:t('제69조, 제3조 21호','Art. 69, Art. 3(21)'),
+  help:t('CRA에서 "출시"는 모델 단위가 아니라 제품 한 대(한 개) 단위입니다. 2027년 12월 11일 전에 이미 EU 시장에 내놓은 개별 제품은, 그 뒤 "실질적 변경"을 하지 않으면 CRA 요구사항을 적용받지 않습니다. 하지만 같은 모델이라도 그 날 이후에 출시하는 제품은 모두 적용됩니다(위원회 가이던스 11항). 이때 꼭 다시 설계해야 하는 것은 아니지만, 위험평가로 적용할 요구사항을 정하고 지켜야 합니다(가이던스 33항). 취약점, 사고 신고 의무(제14조)는 이미 출시된 제품에도 적용됩니다.',
+   'Under the CRA, "placing on the market" refers to each individual unit, not to a model. Units already placed on the EU market before 11 December 2027 are not subject to the CRA requirements unless they undergo a "substantial modification" afterwards. But every unit placed on the market from that date on is covered, even of an older model (Commission guidance para. 11). Such units need not necessarily be redesigned, but a risk assessment must determine and implement the applicable requirements (guidance para. 33). The reporting obligations for vulnerabilities and incidents (Art. 14) also apply to units already on the market.'),
+  o:[['new',t('예, 그 날 이후에도 출시하는 제품이 있다','Yes, units will be placed on the market from that date on'),t('같은 모델을 계속 생산, 판매하는 경우 포함 (예: 2026년 출시 모델을 2028년에도 출고)','Includes continuing to produce and sell the same model (e.g. a 2026 model still shipped in 2028)')],
+     ['old',t('아니오, 그 날 전에 출시를 마친 제품만 해당한다','No, all units were placed on the market before that date'),t('그 뒤 새로 출시하는 제품도, 실질적 변경도 없음','No new units placed afterwards and no substantial modification')]]}
+];
+const RDPS_Q=()=>[
+ ['a',t('제품과 떨어진 곳(서버, 클라우드, 다른 기기)에서 데이터를 처리하나요?','Is data processed at a distance from the product (server, cloud, another device)?')],
+ ['b',t('그 소프트웨어를 제조사가 직접 설계, 개발했거나 제조사 책임 아래(위탁 포함) 만들었나요?','Was that software designed and developed by the manufacturer, or under its responsibility (including outsourcing)?')],
+ ['c',t('그게 없으면 제품 기능 중 하나라도 못 하게 되나요?','Would its absence prevent the product from performing any one of its functions?')]];
+const CATS=[
+ {g:'I',id:'I1',ko:'신원 관리 시스템, 특권 접근 관리 SW와 HW (인증, 출입 통제 리더기, 생체 인식 리더기 포함)',en:'Identity management systems and privileged access management software and hardware, including authentication and access control readers, including biometric readers',d:'인증이나 권한 부여 기능을 주로 제공하고 계정, 자격 증명의 등록부터 폐기까지 관리하는 제품. 예: SSO, OTP, 다중 인증(MFA) SW, 하드웨어 인증 장치, 출입 카드 리더기.',de:'Products whose main function is authentication or authorisation and that manage accounts and credentials from enrolment to revocation. e.g. SSO, OTP, multi-factor authentication software, hardware authenticators, access card readers.'},
+ {g:'I',id:'I2',ko:'독립형, 내장형 브라우저',en:'Standalone and embedded browsers',d:'웹 콘텐츠에 접속해 보여 주고 상호작용하게 하는 SW. 다른 앱에 넣으라고 파는 내장 브라우저, AI 에이전트 브라우저 포함.',de:'Software for accessing, displaying and interacting with web content, including embedded browsers sold for integration into other apps and AI agent browsers.'},
+ {g:'I',id:'I3',ko:'비밀번호 관리자',en:'Password managers',d:'비밀번호를 기기나 원격 서버에 저장하고 생성, 공유, 자동 입력하는 제품. 브라우저 확장, 기업용, 하드웨어형 포함.',de:'Products that store passwords on the device or a remote server and generate, share or autofill them, including browser extensions, enterprise and hardware password managers.'},
+ {g:'I',id:'I4',ko:'악성 SW 탐지, 제거, 격리 SW',en:'Software that searches for, removes, or quarantines malicious software',d:'흔히 백신, 안티멀웨어라고 부르는 SW. 실시간 탐지, 루트킷 탐지, 복구 디스크 포함.',de:'Commonly called antivirus or anti-malware software, including real-time detection, rootkit detection and rescue disks.'},
+ {g:'I',id:'I5',ko:'VPN 기능 제품',en:'Products with digital elements with the function of virtual private network (VPN)',d:'암호화된 논리 터널을 만드는 제품. VPN 클라이언트, 서버, 게이트웨이.',de:'Products that create encrypted logical tunnels: VPN clients, servers and gateways.'},
+ {g:'I',id:'I6',ko:'네트워크 관리 시스템',en:'Network management systems',d:'서버, 라우터, 스위치, 단말 등 연결된 네트워크 요소를 감시하고 설정을 제어하는 제품. SDN 컨트롤러 포함.',de:'Products that monitor connected network elements such as servers, routers, switches and endpoints and control their configuration, including SDN controllers.'},
+ {g:'I',id:'I7',ko:'SIEM (보안 정보 및 이벤트 관리)',en:'Security information and event management (SIEM) systems',d:'여러 곳의 데이터를 모아 분석, 상관 분석해서 위협 탐지나 포렌식에 쓸 정보로 보여주는 제품.',de:'Products that collect, analyse and correlate data from many sources and present it as actionable information for threat detection or forensics.'},
+ {g:'I',id:'I8',ko:'부트 매니저',en:'Boot managers',d:'전원을 켠 뒤 하드웨어를 초기화하고 OS로 제어를 넘기는 SW. UEFI 펌웨어, 단일, 다단계 부트로더.',de:'Software that initialises hardware after power-on and hands control to the operating system: UEFI firmware, single- and multi-stage bootloaders.'},
+ {g:'I',id:'I9',ko:'PKI, 디지털 인증서 발급 SW',en:'Public key infrastructure and digital certificate issuance software',d:'인증서 생성, 발급, 갱신, 폐기와 관련 암호 키를 관리하는 제품. 키 관리 시스템, OCSP 응답기 포함.',de:'Products that generate, issue, renew and revoke certificates and manage the related keys, including key management systems and OCSP responders.'},
+ {g:'I',id:'I10',ko:'물리, 가상 네트워크 인터페이스',en:'Physical and virtual network interfaces',d:'기기를 네트워크에 직접 연결하는 인터페이스 카드, 컨트롤러, 어댑터. Wi-Fi, 이더넷, USB, 블루투스, Zigbee, 필드버스, 가상 NIC 포함.',de:'Interface cards, controllers and adapters that connect a device directly to a network: Wi-Fi, Ethernet, USB, Bluetooth, Zigbee, fieldbus and virtual NICs.'},
+ {g:'I',id:'I11',ko:'운영체제',en:'Operating systems',d:'하드웨어를 추상화하고 SW 실행을 제어하는 SW. 실시간 OS(RTOS), 범용, 특수 목적 OS 포함.',de:'Software that abstracts the hardware and controls the execution of software, including real-time (RTOS), general-purpose and special-purpose operating systems.'},
+ {g:'I',id:'I12',ko:'라우터, 인터넷 연결용 모뎀, 스위치',en:'Routers, modems intended for the connection to the internet, and switches',d:'네트워크 사이 경로를 정하는 라우터, IP 통신용 모뎀(광, DSL, 케이블, 위성, 셀룰러), 관리 기능이 있는 스위치와 무선 AP.',de:'Routers that route traffic between networks, modems for IP communication (fibre, DSL, cable, satellite, cellular), managed switches and wireless access points.'},
+ {g:'I',id:'I13',ko:'보안 기능이 있는 마이크로프로세서',en:'Microprocessors with security-related functionalities',d:'암호화, 인증, 키 저장, 난수 생성, TEE 같은 보안 기능으로 칩 바깥의 다른 제품, 네트워크를 보호하는 프로세서.',de:'Processors whose security functions, such as encryption, authentication, key storage, random number generation or a TEE, protect other products or networks outside the chip.'},
+ {g:'I',id:'I14',ko:'보안 기능이 있는 마이크로컨트롤러',en:'Microcontrollers with security-related functionalities',d:'메모리를 내장한 MCU로, 암호화, 키 저장, 보안 부팅 지원 같은 보안 기능을 바깥 대상 보호용으로 제공하는 것.',de:'MCUs with embedded memory that provide security functions such as encryption, key storage or secure boot support to protect external targets.'},
+ {g:'I',id:'I15',ko:'보안 기능이 있는 ASIC, FPGA',en:'Application specific integrated circuits (ASIC) and field-programmable gate arrays (FPGA) with security-related functionalities',d:'특정 용도 맞춤 칩(ASIC)이나 재프로그래밍 가능한 칩(FPGA) 중 위와 같은 보안 기능을 제공하는 것.',de:'Custom chips (ASIC) or reprogrammable chips (FPGA) that provide security functions like those above.'},
+ {g:'I',id:'I16',ko:'스마트홈 범용 가상 비서',en:'Smart home general purpose virtual assistants',d:'말이나 글로 요청을 받아 다른 서비스 접근이나 집 안 기기 제어를 해 주는 제품. AI 스피커 등.',de:'Products that take spoken or written requests to access other services or control devices in the home, such as smart speakers.'},
+ {g:'I',id:'I17',ko:'보안 기능이 있는 스마트홈 제품',en:'Smart home products with security functionalities, including smart door locks, security cameras, baby monitoring systems and alarm systems',d:'원격으로 제어되는 가정용 물리 보안 제품. 스마트 도어락, 보안 카메라, 베이비 모니터, 경보 시스템.',de:'Remotely controlled home physical security products: smart door locks, security cameras, baby monitors and alarm systems.'},
+ {g:'I',id:'I18',ko:'인터넷 연결 장난감 (대화, 촬영, 위치 추적 기능)',en:'Internet connected toys covered by Directive 2009/48/EC that have social interactive features (e.g. speaking or filming) or that have location tracking features',d:'완구 지침 대상 장난감 중 인터넷으로 통신하며 마이크, 카메라 등 상호작용 기능이나 위치 추적 기능이 있는 것.',de:'Toys covered by the Toy Safety Directive that communicate over the internet and have interactive features (microphone, camera, etc.) or location tracking.'},
+ {g:'I',id:'I19',ko:'건강 모니터링 웨어러블, 아동용 웨어러블',en:'Personal wearable products to be worn or placed on a human body that have a health monitoring (such as tracking) purpose and to which Regulation (EU) 2017/745 or (EU) 2017/746 do not apply, or personal wearable products that are intended for the use by and for children',d:'의료기기가 아닌 건강 측정용 웨어러블(스마트워치, 피트니스 밴드 등)과 14세 미만 아동용 웨어러블.',de:'Non-medical wearables that monitor health (smartwatches, fitness bands, etc.) and wearables for children under 14.'},
+ {g:'II',id:'II1',ko:'하이퍼바이저, 컨테이너 런타임',en:'Hypervisors and container runtime systems that support virtualised execution of operating systems and similar environments',d:'가상 머신을 만들고 관리하는 하이퍼바이저(타입 1, 2, 하이브리드)와 컨테이너 실행, 생애주기를 관리하는 런타임.',de:'Hypervisors that create and manage virtual machines (type 1, type 2, hybrid) and runtimes that execute containers and manage their lifecycle.'},
+ {g:'II',id:'II2',ko:'방화벽, 침입 탐지 및 방지 시스템',en:'Firewalls, intrusion detection and prevention systems',d:'네트워크 방화벽, 웹 방화벽, 안티스팸 게이트웨이, 네트워크형, 호스트형 IDS와 IPS.',de:'Network firewalls, web application firewalls, anti-spam gateways, and network- and host-based IDS and IPS.'},
+ {g:'II',id:'II3',ko:'변조 방지 마이크로프로세서',en:'Tamper-resistant microprocessors',d:'보안 기능 마이크로프로세서 중 변조 탐지, 저항, 대응 기능이 있고 공통평가기준 AVA_VAN 2~3 수준 보호를 목표로 설계된 것.',de:'Microprocessors with security functions that detect, resist and respond to tampering, designed to provide protection at Common Criteria AVA_VAN level 2 or 3.'},
+ {g:'II',id:'II4',ko:'변조 방지 마이크로컨트롤러',en:'Tamper-resistant microcontrollers',d:'보안 기능 MCU 중 변조 탐지, 저항, 대응 기능이 있고 AVA_VAN 2~3 수준 보호를 목표로 설계된 것.',de:'Microcontrollers with security functions that detect, resist and respond to tampering, designed to provide protection at AVA_VAN level 2 or 3.'},
+ {g:'IV',id:'IV1',ko:'보안 박스가 있는 하드웨어 장치',en:'Hardware Devices with Security Boxes',d:'물리 공격에 대비한 변조 방지 외함 안에서 민감 데이터나 암호 연산을 다루는 장치. 결제 단말기, HSM, 운행기록계(타코그래프).',de:'Devices that handle sensitive data or cryptographic operations inside a tamper-resistant enclosure against physical attacks: payment terminals, HSMs, tachographs.'},
+ {g:'IV',id:'IV2',ko:'스마트 미터 게이트웨이, 고급 보안용 장치',en:'Smart meter gateways within smart metering systems and other devices for advanced security purposes, including for secure cryptoprocessing',d:'스마트 계량 시스템과 외부(전력사 등) 사이 통신을 제어하고 암호화, 방화벽 기능을 하는 게이트웨이와 보안 암호 처리 장치.',de:'Gateways that control communication between a smart metering system and external parties (e.g. utilities) with encryption and firewall functions, and secure cryptoprocessing devices.'},
+ {g:'IV',id:'IV3',ko:'스마트카드, 유사 장치 (보안 요소 포함)',en:'Smartcards or similar devices, including secure elements',d:'AVA_VAN.4 이상 보호를 목표로 한 보안 요소(SE). TPM, eUICC, 결제 카드, 신분증, 운행기록계 카드 등.',de:'Secure elements designed for protection at AVA_VAN.4 or higher: TPMs, eUICCs, payment cards, ID cards, tachograph cards, etc.'}];
+const catName=x=>LG==='en'?x.en:x.ko;
+const GRP=()=>({I:{t:t('중요 제품 Class I','Important product, Class I'),c:'l1',ref:t('부속서 III','Annex III')},II:{t:t('중요 제품 Class II','Important product, Class II'),c:'l2',ref:t('부속서 III','Annex III')},IV:{t:t('핵심 제품','Critical product'),c:'l3',ref:t('부속서 IV','Annex IV')}});
+const MODS=()=>[
+ {id:'A',t:t('모듈 A, 내부 통제 (자체 평가)','Module A, internal control procedure (self-assessment)'),d:t('제조사가 스스로 필수 요구사항 충족을 평가하고 기술문서를 만든 뒤 EU 적합성 선언서를 쓰고 CE 마킹을 붙입니다. 인증기관이 끼지 않습니다.','The manufacturer itself assesses conformity with the essential requirements, draws up the technical documentation, signs the EU declaration of conformity and affixes the CE marking. No notified body is involved.'),lv:15,lt:t('인증기관 관여 없음','No notified body')},
+ {id:'BC',t:t('모듈 B + C, EU 형식 검사 + 생산 내부 통제','Module B + C, EU-type examination followed by conformity to EU-type based on internal production control'),d:t('인증기관이 제품 설계와 취약점 처리 절차를 시험, 검토해 EU 형식 검사 인증서를 내주고, 생산은 그 형식대로 제조사가 관리합니다.','A notified body examines the product design and vulnerability handling processes and issues an EU-type examination certificate; the manufacturer then ensures production conforms to that type.'),lv:60,lt:t('제품 단위로 인증기관 심사','Notified body examines each product type')},
+ {id:'H',t:t('모듈 H, 완전 품질 보증','Module H, conformity assessment based on full quality assurance'),d:t('인증기관이 제조사의 설계, 개발, 생산, 취약점 처리 품질 시스템 전체를 승인하고 계속 감독합니다. 여러 제품을 꾸준히 내는 회사에 맞습니다.','A notified body approves and continuously supervises the manufacturer\'s whole quality system for design, development, production and vulnerability handling. Suits companies that release many products.'),lv:75,lt:t('회사 시스템 전체를 인증기관이 감독','Notified body supervises the whole company system')},
+ {id:'EUCC',t:t('EU 사이버보안 인증 (EUCC 등)','European cybersecurity certification (EUCC, etc.)'),d:t('사이버보안법(2019/881)에 따른 EU 인증 체계로 인증받습니다. Class II와 핵심 제품은 보증 수준 "substantial" 이상이어야 합니다.','Certification under an EU scheme adopted pursuant to the Cybersecurity Act (2019/881). Class II and critical products need assurance level "substantial" or higher.'),lv:90,lt:t('인증 체계에 따른 제3자 평가','Third-party evaluation under the scheme')}];
+const KEY='cra-judge-v1';
+let S;
+const blank=()=>({scope:{},rdps:[{name:'',a:null,b:null,c:null}],core:{cat:null,role:null},conf:{hs:null,foss:null}});
+const load=d=>{S=d&&d.scope?d:null;if(!S){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}}if(!S||!S.scope)S=blank()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+function scopeVerdict(){
+ const s=S.scope;
+ if(s.prod==='saas')return{v:'no',h:t('CRA 제품이 아닙니다','Not a CRA product'),p:t('설치형 제품 없이 서버에서만 제공하는 서비스는 CRA 제품이 아닙니다(NIS2 지침 대상일 수 있음). 단, 다른 제품의 기능에 꼭 필요한 서버라면 그 제품의 RDPS로 함께 다뤄집니다. 2단계를 확인하세요.','A service provided only from servers, with no installable product, is not a CRA product (it may fall under the NIS2 Directive). But if the server is necessary for the functions of another product, it is covered as that product\'s RDPS. See step 2.')};
+ if(s.conn==='n')return{v:'no',h:t('CRA 대상이 아닙니다','Out of CRA scope'),p:t('데이터 연결이 전혀 없는 제품은 CRA 적용 범위 밖입니다(제2조 1항). 향후 연결 기능을 추가하면 다시 판정하세요.','A product with no data connection at all is outside the CRA scope (Art. 2(1)). Assess again if you add connectivity later.')};
+ if(s.mkt==='n')return{v:'no',h:t('CRA 대상이 아닙니다','Out of CRA scope'),p:t('EU 시장에 공급하지 않으면 CRA 의무가 없습니다. EU 수출 계획이 생기면 다시 판정하세요.','No CRA obligations apply if the product is not supplied on the EU market. Assess again if you plan to export to the EU.')};
+ if(s.mkt==='oss')return{v:'no',h:t('제조사 의무는 없습니다','No manufacturer obligations'),p:t('수익화하지 않는 무료 오픈소스는 "시장 출시"로 보지 않습니다(전문 18). 다만 법인이 상업용으로 쓰일 오픈소스를 지속 지원한다면 "오픈소스 스튜어드" 가벼운 의무(제24조)가 생길 수 있습니다.','Providing free and open-source software that is not monetised is not considered a commercial activity, so it is not made available on the market (Recital 18). However, a legal person that systematically supports open source intended for commercial use may have the lighter obligations of an "open-source software steward" (Art. 24).')};
+ if(s.mkt==='test')return{v:'warn',h:t('조건부로 미준수 상태 제공 가능','Non-compliant supply allowed under conditions'),p:t('시험 목적으로 기간을 한정하고 "CRA 미준수, 시험용" 표시를 하면 제공할 수 있습니다(제4조 3항). 다른 법의 안전 부품이면 이 예외가 안 됩니다(제4조 4항). 정식 출시 전에는 다시 판정하세요.','It may be made available for a limited testing period with a visible sign that it does not comply with the CRA and is for testing only (Art. 4(3)). This does not apply to safety components under other EU laws (Art. 4(4)). Assess again before the actual launch.')};
+ if(s.mkt==='fair')return{v:'warn',h:t('전시, 시연은 가능','Display and demonstration allowed'),p:t('"CRA 미준수, 판매 불가" 표시를 붙이면 전시회나 시연에서 보여줄 수 있습니다(제4조 2항). 판매하려면 CRA를 지켜야 합니다.','It may be shown at trade fairs or demonstrations with a visible sign that it does not comply with the CRA and is not for sale (Art. 4(2)). To sell it, it must comply with the CRA.')};
+ if(s.excl&&s.excl!=='none'){const o=SCOPE_Q()[3].o.find(x=>x[0]===s.excl);return{v:'no',h:t('CRA 적용이 제외됩니다','Excluded from the CRA'),p:t(esc(o[1])+'은(는) 해당 법이 사이버보안을 다루므로 CRA가 적용되지 않습니다(제2조). 단, 같은 회사의 다른 제품(예: 별도 판매 앱, 액세서리)은 따로 판정해야 합니다.','Products in the category "'+esc(o[1])+'" are excluded from the CRA because that legislation already covers their cybersecurity (Art. 2). Other products of the same company (e.g. separately sold apps or accessories) must be assessed separately.')}}
+ const need=['prod','conn','mkt','excl','time'];
+ if(need.some(k=>!s[k]))return{v:'wait',h:t('질문에 모두 답하면 판정 결과가 나옵니다','Answer all questions to see the result'),p:''};
+ if(s.time==='old')return{v:'warn',h:t('신고 의무만 적용됩니다','Only the reporting obligations apply'),p:t('2027.12.11 전에 이미 출시된 개별 제품은 실질적 변경이 없으면 CRA 요구사항을 적용받지 않지만, 악용된 취약점과 심각한 사고 신고 의무(제14조)는 2026.09.11부터 적용됩니다(제69조 3항). 같은 모델이라도 그 날 이후 새로 출시하는 제품은 CRA 요구사항을 모두 지켜야 하니, 추가 출시나 실질적 변경 계획이 생기면 다시 판정하세요.','Units placed on the market before 11 December 2027 are not subject to the CRA requirements unless substantially modified, but the obligation to report actively exploited vulnerabilities and severe incidents (Art. 14) applies from 11 September 2026 (Art. 69(3)). Any new unit placed on the market after that date, even of the same model, must meet all CRA requirements, so assess again if you plan further units or a substantial modification.')};
+ return{v:'ok',h:t('CRA 적용 대상입니다','In scope of the CRA'),p:t('필수 사이버보안 요구사항(부속서 I) 충족, 기술문서, 적합성 평가, EU 적합성 선언, CE 마킹, 취약점 처리와 신고 의무가 생깁니다. 다음 단계에서 RDPS와 등급을 확인하세요.','You must meet the essential cybersecurity requirements (Annex I) and handle technical documentation, conformity assessment, the EU declaration of conformity, CE marking, vulnerability handling and reporting. Check RDPS and the product class in the next steps.')};
+}
+const inScope=()=>['ok','warn'].includes(scopeVerdict().v)&&S.scope.time!=='old'&&!['test','fair'].includes(S.scope.mkt);
+function rdpsOne(r){
+ if(r.a===false||r.b===false||r.c===false)return 'no';
+ return(r.a&&r.b&&r.c)?'ok':'wait';
+}
+function coreClass(){
+ const c=S.core;
+ if(!c.cat)return null;
+ if(c.cat==='none')return 'D';
+ if(c.role===null)return 'pending';
+ if(c.role==='part')return 'D';
+ return CATS.find(x=>x.id===c.cat).g;
+}
+const CLS=()=>({D:{t:t('기본(일반) 제품','Default product'),c:'l0'},I:{t:t('중요 제품 Class I','Important product, Class I'),c:'l1'},II:{t:t('중요 제품 Class II','Important product, Class II'),c:'l2'},IV:{t:t('핵심 제품','Critical product'),c:'l3'}});
+function allowed(){
+ const k=coreClass(),c=S.conf;
+ if(!k||k==='pending')return null;
+ if(k==='D')return{m:['A','BC','H','EUCC'],why:t('기본 제품은 4가지 중 아무 절차나 쓸 수 있습니다. 대부분 모듈 A(자체 평가)를 씁니다(제32조 1항).','A default product may use any of the four procedures. Most use Module A (self-assessment) (Art. 32(1)).')};
+ if((k==='I'||k==='II')&&c.foss==='y')return{m:['A','BC','H','EUCC'],why:t('무료 오픈소스 제품이 중요 제품이면, 출시할 때 기술문서를 공개하는 조건으로 모듈 A를 포함한 모든 절차를 쓸 수 있습니다(제32조 5항).','An important product that is free and open-source may use any procedure, including Module A, provided the technical documentation is made public when it is placed on the market (Art. 32(5)).')};
+ if(k==='I'){
+  if(c.hs==='y')return{m:['A','BC','H','EUCC'],why:t('Class I이라도 조화 표준, 공통 사양 또는 EUCC(substantial 이상)를 필수 요구사항 전체에 적용하면 모듈 A(자체 평가)를 쓸 수 있습니다(제32조 2항의 반대 해석).','Even for Class I, Module A (self-assessment) is available if harmonised standards, common specifications or EUCC (at least "substantial") are applied to all essential requirements (Art. 32(2), read a contrario).')};
+  if(c.hs===null)return{m:[],why:t('아래 질문에 답하면 쓸 수 있는 절차가 나옵니다.','Answer the question below to see the available procedures.')};
+  return{m:['BC','H'],why:t('조화 표준 등을 적용하지 않거나 일부만 적용하면, 또는 그런 표준이 아직 없으면 모듈 B+C 또는 모듈 H로 인증기관 평가를 받아야 합니다(제32조 2항).','If harmonised standards etc. are not applied, are applied only in part, or do not exist yet, a notified body assessment under Module B+C or Module H is required (Art. 32(2)).')};
+ }
+ if(k==='II')return{m:['BC','H','EUCC'],why:t('Class II는 자체 평가(모듈 A)를 쓸 수 없고 모듈 B+C, 모듈 H, 또는 EUCC(substantial 이상) 중 하나를 써야 합니다(제32조 3항).','Class II cannot use self-assessment (Module A); it must use Module B+C, Module H, or EUCC at least "substantial" (Art. 32(3)).')};
+ if(k==='IV')return{m:['BC','H','EUCC'],why:t('핵심 제품은 위원회가 위임법(제8조 1항)으로 EU 인증을 의무화하면 그 인증을 받아야 합니다. 위임법이 없으면 Class II와 같은 절차(모듈 B+C, H, EUCC substantial 이상)를 따릅니다(제32조 4항). 2026년 12월 기준 EU 집행위 이행 현황 페이지에 이 의무화 위임법 채택 소식은 없으니 출시 전 다시 확인하세요.','If the Commission makes European certification mandatory by delegated act (Art. 8(1)), critical products must obtain it. Without such an act, they follow the Class II procedures (Module B+C, H, or EUCC at least "substantial") (Art. 32(4)). As of December 2026 no such delegated act has been reported as adopted, so check again before launch.')};
+}
+function q(qq,val,key){
+ return `<div class="q"><h3>${qq.t}<span class="ref">${qq.ref}</span></h3><p class="help">${qq.help}</p><div class="opts${qq.o.length<=2?' row2':''}">${qq.o.map(o=>`<button class="opt${val===o[0]?' sel':''}" data-set="${key}" data-v="${o[0]}" aria-pressed="${val===o[0]}"><span class="dot"></span><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></button>`).join('')}</div></div>`;
+}
+function vbox(v){
+ const cls={ok:'v-ok',no:'v-no',warn:'v-warn',wait:'v-wait',hot:'v-hot'}[v.v];
+ return `<div class="verdict ${cls}"><h3>${v.h}</h3>${v.p?`<p>${v.p}</p>`:''}</div>`;
+}
+function nav(i){
+ const st=STEPS(),prev=st[i-1],next=st[i+1];
+ return `<div class="nav">${i<4?`<button class="btn" data-act="clr" style="border-style:dashed">${t('이 단계 답 지우기','Clear this step')}</button>`:''}${prev?`<a class="btn" href="#${prev.id}">${t('이전','Back')}: ${prev.t}</a>`:'<span></span>'}${next?`<a class="btn pri" href="#${next.id}">${t('다음','Next')}: ${next.t}</a>`:`<button class="btn" data-act="reset">${t('처음부터 다시','Start over')}</button>`}</div>`;
+}
+const VIEWS={
+ scope(){
+  const s=S.scope;
+  let h=`<h2>${t('1. CRA 적용 대상인가요?','1. Is the product in scope of the CRA?')}</h2><p class="lead">${t('제품이 CRA 범위에 드는지부터 봅니다. 하나라도 범위 밖 답이 나오면 그 자리에서 결과가 바뀝니다. 고른 답을 한 번 더 누르면 선택이 풀립니다.','First check whether the product falls within the CRA. Any out-of-scope answer changes the result right away. Click a selected answer again to clear it.')}</p>`;
+  h+=SCOPE_Q().map(x=>q(x,s[x.k],'scope.'+x.k)).join('');
+  return h+vbox(scopeVerdict())+nav(0);
+ },
+ rdps(){
+  let h=`<h2>${t('2. 원격 데이터 처리(RDPS)가 있나요?','2. Does it have remote data processing (RDPS)?')}</h2><p class="lead">${t('RDPS는 제품과 떨어진 곳에서 데이터를 처리하는 부분(서버, 클라우드 등)입니다. 아래 세 조건을 모두 만족하면 제품의 일부로 보고, 제품과 똑같이 CRA 요구사항을 지켜야 합니다(제3조 2호). 제품에 딸린 서버, 앱 백엔드를 하나씩 넣어 판정해 보세요.','A remote data processing solution (RDPS) is the part that processes data away from the product (servers, cloud, etc.). If all three conditions below are met, it is part of the product and must meet the CRA requirements just like the product (Art. 3(2)). Add each server or app back end that belongs to the product and assess it.')}</p>`;
+  h+=`<div class="ex"><div class="y"><b>${t('RDPS에 해당하는 예','Examples of RDPS')}</b>${t('제조사 클라우드로 기기를 원격 제어하는 기능(전문 12), 모바일 앱이 제조사가 만든 API나 DB에 접속해야 동작하는 경우(전문 11), 원격 진단, 텔레매틱스 서버, 업데이트 자동 배포(OTA)나 단말 인증, 사용자 등록, 설정을 처리하는 서버처럼 제품 기능에 꼭 필요한 제조사 서버(위원회 가이던스 190항)','Remote control of a device through the manufacturer\'s cloud (Recital 12), a mobile app that needs an API or database provided by the manufacturer (Recital 11), and manufacturer servers needed for product functions such as remote diagnostics, telematics, automated update distribution (OTA), device authentication, user onboarding or configuration (Commission guidance para. 190)')}</div><div class="n"><b>${t('RDPS가 아닌 예','Not RDPS')}</b>${t('제품 기능과 상관없는 회사 홈페이지, 제조사 책임 밖에서 만든 일반 클라우드 서비스(전문 12), 사내 HR, 급여, CRM, CI/CD 같은 내부 시스템, 보안 업데이트를 엣지 서버(CDN)로 퍼뜨려 두는 배포 인프라, 침투 시험 같은 보안 시험 시스템(위원회 가이던스 182항), 통계나 제품 개발용으로 데이터만 모으는 서버','A company website that does not support product functions, general cloud services developed outside the manufacturer\'s responsibility (Recital 12), internal systems such as HR, payroll, CRM and CI/CD pipelines, distribution of security updates to edge locations (CDN), security testing systems such as penetration testing (Commission guidance para. 182), and servers that only collect data for statistics or product development')}</div></div>`;
+  h+=S.rdps.map((r,i)=>{
+   const v=rdpsOne(r);
+   const tag=v==='ok'?`<span class="tag t-ok">${t('RDPS 해당','RDPS')}</span>`:v==='no'?`<span class="tag t-no">${t('RDPS 아님','Not RDPS')}</span>`:`<span class="tag t-wait">${t('판정 전','Pending')}</span>`;
+   return `<div class="item"><div class="top"><input type="text" id="rd-name-${i}" data-name="${i}" placeholder="${t('이름 (예: 원격 제어 서버, 스마트폰 앱 백엔드)','Name (e.g. remote control server, smartphone app back end)')}" value="${esc(r.name)}" aria-label="${t('원격 처리 이름','Remote processing name')}">${tag}${S.rdps.length>1?`<button class="btn sm" data-del="${i}">${t('삭제','Delete')}</button>`:''}</div>${RDPS_Q().map(([k,qt])=>`<div class="qq"><p>${qt}</p><div class="row2"><button class="opt${r[k]===true?' sel':''}" data-rd="${i}" data-k="${k}" data-v="1"><span class="dot"></span><span>${t('예','Yes')}</span></button><button class="opt${r[k]===false?' sel':''}" data-rd="${i}" data-k="${k}" data-v="0"><span class="dot"></span><span>${t('아니오','No')}</span></button></div></div>`).join('')}</div>`;
+  }).join('');
+  h+=`<button class="btn" data-act="addrd">${t('+ 원격 처리 하나 더 판정','+ Assess another remote processing')}</button>`;
+  const n=S.rdps.filter(r=>rdpsOne(r)==='ok').length;
+  h+=`<div style="height:14px"></div>`+vbox(n?{v:'ok',h:t(`RDPS ${n}개를 제품 범위에 포함해야 합니다`,`${n} RDPS must be included in the product scope`),p:t('이 서버, 클라우드도 위험평가, 취약점 처리, 기술문서 작성 대상입니다. 단, 제조사 전체 IT 시스템 보안까지 요구하는 것은 아닙니다(전문 11).','These servers and cloud services are covered by the risk assessment, vulnerability handling and technical documentation. This does not extend to the security of the manufacturer\'s IT systems as a whole (Recital 11).')}:S.rdps.every(r=>rdpsOne(r)==='no')?{v:'no',h:t('제품에 포함할 RDPS가 없습니다','No RDPS to include in the product'),p:t('세 조건 중 하나라도 "아니오"면 RDPS가 아닙니다. 판정 근거는 기술문서에 남겨 두세요.','If any of the three conditions is "No", it is not RDPS. Record the reasoning in the technical documentation.')}:{v:'wait',h:t('세 질문에 모두 답하면 판정이 나옵니다','Answer all three questions to see the result'),p:''});
+  return h+nav(1);
+ },
+ core(){
+  const c=S.core,f=(S.cf||'').trim().toLowerCase(),G=GRP(),K=CLS();
+  let h=`<h2>${t('3. 핵심 기능이 중요 제품, 핵심 제품에 해당하나요?','3. Is its core functionality that of an important or critical product?')}</h2><p class="lead">${t('제품의 "핵심 기능", 즉 제품을 사는 주된 이유가 되는 기능이 아래 목록에 있으면 등급이 올라가고 평가가 엄격해집니다(제7조, 제8조). 해당 범주를 누르면 위원회 시행규칙 2025/2392의 기술 설명 요약이 보입니다.','If the product\'s "core functionality", the main reason people buy it, is in the list below, its class goes up and the assessment becomes stricter (Art. 7, Art. 8). Click a category to see a summary of its technical description in Implementing Regulation 2025/2392.')}</p>`;
+  h+=`<div class="ex"><div class="n"><b>${t('부품으로 넣은 것은 따지지 않음','Integrated components do not count')}</b>${t('뉴스 앱에 내장 브라우저를 넣어도 뉴스 앱이 브라우저 등급이 되지는 않습니다(제7조 1항, 시행규칙 전문 3).','Integrating an embedded browser into a news app does not make the news app a browser (Art. 7(1), IR Recital 3).')}</div><div class="n"><b>${t('기능이 있다고 다 해당되지 않음','Having a function is not enough')}</b>${t('스마트폰은 OS와 비밀번호 관리자를 품고 있지만 핵심 기능이 아니라서 해당 안 됩니다(시행규칙 전문 5).','A smartphone contains an operating system and a password manager, but those are not its core functionality (IR Recital 5).')}</div><div class="y"><b>${t('부가 기능이 있어도 핵심은 그대로','Extra functions do not change the core')}</b>${t('OS에 계산기가 들어 있어도, 라우터에 방화벽이 들어 있어도 각각 OS, 라우터입니다(시행규칙 전문 4).','An operating system with a calculator is still an operating system, and a router with a firewall is still a router (IR Recital 4).')}</div></div>`;
+  h+=`<button class="opt${c.cat==='none'?' sel':''}" data-cat="none" style="margin-bottom:14px"><span class="dot"></span><span><b>${t('해당하는 범주가 없다','None of these categories')}</b><small>${t('대부분의 제품(예: 농기계, 일반 가전, 산업 장비)은 여기에 해당합니다.','Most products (e.g. agricultural machinery, ordinary appliances, industrial equipment) belong here.')}</small></span></button>`;
+  h+=`<input type="search" id="cat-filter" placeholder="${t('범주 찾기 (예: 모뎀, 부트, MCU)','Find a category (e.g. modem, boot, MCU)')}" value="${esc(S.cf||'')}" aria-label="${t('범주 찾기','Find a category')}"><div class="cats">`;
+  for(const g of ['I','II','IV']){
+   const list=CATS.filter(x=>x.g===g&&(!f||(x.ko+x.en+x.d+x.de).toLowerCase().includes(f)));
+   if(!list.length)continue;
+   h+=`<h3 class="grp"><span class="lvl ${G[g].c}">${g==='IV'?'Critical':'Class '+g}</span>${G[g].t}<span class="ref">${G[g].ref}</span></h3>`;
+   h+=list.map(x=>`<button class="cat${c.cat===x.id?' sel':''}" data-cat="${x.id}" aria-pressed="${c.cat===x.id}"><b>${catName(x)}</b>${LG==='en'?'':`<span class="en">${x.en}</span>`}<span class="d">${LG==='en'?x.de:x.d}</span></button>`).join('');
+  }
+  h+=`</div>`;
+  if(c.cat&&c.cat!=='none'){
+   h+=`<div style="height:14px"></div>`+q({t:t('그 기능이 제품 전체의 주된 목적인가요?','Is that function the main purpose of the product as a whole?'),ref:t('제7조 1항','Art. 7(1)'),help:t('제품 홍보 자료, 사용 설명서, 기술문서에서 이 제품을 무엇이라고 소개하는지 보면 판단이 쉽습니다.','Look at how the product is described in its marketing material, instructions for use and technical documentation.'),o:[['core',t('예, 그게 이 제품의 핵심 기능이다','Yes, that is the core functionality of this product'),t('예: 라우터 제조사가 파는 라우터, MCU 제조사가 파는 보안 MCU','e.g. a router sold by a router maker, a secure MCU sold by an MCU maker')],['part',t('아니오, 더 큰 제품 안에 부품으로 들어 있을 뿐이다','No, it is only a component inside a larger product'),t('예: 트랙터 안의 통신 모듈, 기기 안의 RTOS','e.g. a communication module in a tractor, an RTOS in a device')]]},c.role,'core.role');
+  }
+  const k=coreClass();
+  const v=!k||k==='pending'?{v:'wait',h:t('범주를 고르면 등급이 나옵니다','Pick a category to see the class'),p:''}:k==='D'?{v:'ok',h:t('기본(일반) 제품입니다','Default product'),p:c.cat&&c.cat!=='none'?t('해당 기능이 부품으로만 들어 있으므로 제품 전체는 기본 등급입니다. 그래도 제품 전체가 필수 요구사항을 충족해야 하므로, 들어간 부품의 보안도 함께 평가하세요(시행규칙 전문 3).','The function is only present as a component, so the product as a whole is a default product. The whole product must still meet the essential requirements, so assess the security of the integrated components too (IR Recital 3).'):t('부속서 III, IV 범주에 해당하지 않으므로 기본 등급입니다. 적합성 평가는 자체 평가(모듈 A)로 할 수 있습니다.','It is not in any Annex III or IV category, so it is a default product. Conformity can be assessed by self-assessment (Module A).')}:{v:'hot',h:t(K[k].t+'입니다',K[k].t),p:t('제품 자체의 핵심 기능이 '+esc(catName(CATS.find(x=>x.id===c.cat)))+'에 해당합니다. 다음 단계에서 쓸 수 있는 적합성 평가 절차를 확인하세요.','The core functionality of the product itself matches "'+esc(catName(CATS.find(x=>x.id===c.cat)))+'". Check the available conformity assessment procedures in the next step.')};
+  return h+`<div style="height:14px"></div>`+vbox(v)+nav(2);
+ },
+ conformity(){
+  const k=coreClass(),c=S.conf,K=CLS();
+  let h=`<h2>${t('4. 어떤 적합성 평가를 따라야 하나요?','4. Which conformity assessment applies?')}</h2><p class="lead">${t('CRA는 4가지 평가 절차를 정해 두고, 제품 등급에 따라 쓸 수 있는 것이 달라집니다(제32조, 부속서 VIII). 막대는 인증기관(제3자)이 얼마나 깊이 관여하는지를 나타냅니다.','The CRA sets four procedures, and which ones you may use depends on the product class (Art. 32, Annex VIII). The bar shows how deeply a notified body (third party) is involved.')}</p>`;
+  if(!k||k==='pending')return h+vbox({v:'wait',h:t('먼저 3단계에서 등급을 정해 주세요','First determine the class in step 3'),p:''})+nav(3);
+  h+=`<div class="q"><h3>${t('판정된 등급','Determined class')} <span class="lvl ${K[k].c}">${K[k].t}</span></h3></div>`;
+  if(k==='I'||k==='II')h+=q({t:t('무료 오픈소스 제품인가요?','Is it free and open-source software?'),ref:t('제32조 5항','Art. 32(5)'),help:t('무료 오픈소스(FOSS) 제품이면서 출시할 때 기술문서를 공개하면 자체 평가도 쓸 수 있습니다.','If the product is free and open-source software (FOSS) and its technical documentation is made public when placed on the market, self-assessment is also allowed.'),o:[['y',t('예, 무료 오픈소스이고 기술문서를 공개한다','Yes, it is FOSS and we publish the technical documentation'),''],['n',t('아니오','No'),'']]},c.foss,'conf.foss');
+  if(k==='I'&&c.foss!=='y')h+=q({t:t('조화 표준을 필수 요구사항 전체에 적용하나요?','Do you apply harmonised standards to all essential requirements?'),ref:t('제32조 2항, 제27조','Art. 32(2), Art. 27'),help:t('EU 관보(OJ)에 게재된 CRA 조화 표준, 위원회 공통 사양, 또는 EUCC(substantial 이상) 중 하나를 부속서 I 요구사항 전부에 적용하는지 묻습니다. 일부만 적용하거나 아직 표준이 없으면 "아니오"입니다. 2026년 12월 기준 EU 관보에 실린 CRA 조화 표준은 아직 없어서, 지금은 대부분 "아니오"가 되어 인증기관 평가를 받아야 합니다. 출시 시점에 관보 게재 여부를 다시 확인하세요.','This asks whether CRA harmonised standards published in the Official Journal, Commission common specifications, or EUCC (at least "substantial") are applied to all Annex I requirements. If only partly applied, or no such standard exists yet, answer "No". As of December 2026 no CRA harmonised standard has been cited in the Official Journal, so for now the answer is mostly "No" and a notified body assessment is required. Check the Official Journal again at launch.'),o:[['y',t('예, 전부 적용한다','Yes, applied in full'),''],['n',t('아니오, 일부만 적용하거나 적용할 표준이 없다','No, applied in part or no standard available'),'']]},c.hs,'conf.hs');
+  const a=allowed(),M=MODS();
+  h+=`<div class="mods">${M.map(m=>{const ok=a.m.includes(m.id);return `<div class="mod ${a.m.length?(ok?'yes':'nope'):''}"><div><h4>${ok?'✓ ':''}${m.t}</h4><p>${m.d}</p></div><div><div class="meter"><span style="width:${m.lv}%"></span></div><small>${m.lt}</small></div></div>`}).join('')}</div>`;
+  h+=`<div style="height:14px"></div>`+vbox(a.m.length?{v:a.m.includes('A')?'ok':'hot',h:a.m.includes('A')?t('자체 평가(모듈 A)로 진행할 수 있습니다','Self-assessment (Module A) is allowed'):t('인증기관(제3자) 평가가 필요합니다','A notified body (third-party) assessment is required'),p:a.why}:{v:'wait',h:t('질문에 답하면 결과가 나옵니다','Answer the question to see the result'),p:a.why});
+  return h+nav(3);
+ },
+ result(){
+  const sv=scopeVerdict(),k=coreClass(),a=allowed(),K=CLS(),M=MODS();
+  const rd=S.rdps.filter(r=>rdpsOne(r)==='ok');
+  const na=t('해당 없음 (CRA 대상 아님)','Not applicable (out of CRA scope)'),pend=t('판정 미완료','Not yet determined');
+  const rows=[
+   [t('적용 대상','Scope'),sv.v==='ok'?sv.h+t('. 부속서 I 요구사항, 기술문서, 적합성 평가, EU 적합성 선언, CE 마킹, 취약점 처리와 신고 의무 적용','. Annex I requirements, technical documentation, conformity assessment, EU declaration of conformity, CE marking, vulnerability handling and reporting apply'):sv.h+(sv.p?'. '+sv.p:'')],
+   ['RDPS',!inScope()?na:rd.length?rd.map(r=>esc(r.name||t('이름 없음','Unnamed'))).join(', ')+t(' ('+rd.length+'개, 제품 범위에 포함)',' ('+rd.length+', included in the product scope)'):S.rdps.some(r=>rdpsOne(r)==='wait')?pend:t('제품에 포함할 RDPS 없음','No RDPS to include')],
+   [t('등급','Class'),!inScope()?t('해당 없음','Not applicable'):!k||k==='pending'?pend:K[k].t+(S.core.cat&&S.core.cat!=='none'?' ('+t('범주','category')+': '+esc(catName(CATS.find(x=>x.id===S.core.cat)))+(S.core.role==='part'?t(', 부품으로만 포함',', integrated as a component only'):'')+')':'')],
+   [t('적합성 평가','Conformity assessment'),!inScope()?t('해당 없음','Not applicable'):!a||!a.m.length?pend:a.m.map(id=>M.find(m=>m.id===id).t).join(' / ')+'. '+a.why]];
+  let h=`<h2>${t('판정 결과 요약','Summary of results')}</h2><p class="lead">${t('아래 내용을 복사해서 기술문서의 "CRA 적용 범위 판정" 근거로 쓰거나 팀과 공유하세요.','Copy the summary below to use as the basis for the CRA scope determination in your technical documentation, or share it with your team.')}</p>`;
+  h+=`<div class="sum">${rows.map(r=>`<div class="r"><div class="k">${r[0]}</div><div>${r[1]}</div></div>`).join('')}</div>`;
+  h+=`<div class="nav"><button class="btn pri" data-act="copy">${t('결과 복사','Copy result')}</button></div>`;
+  if(inScope())h+=`<h2 style="margin-top:30px;font-size:24px">${t('대상 제품이 공통으로 해야 할 일','What every in-scope product must do')}</h2><ul class="oblig">${t(
+   `<li><b>위험평가</b>를 하고 그 결과로 부속서 I 1부 보안 요구사항을 설계에 반영 (제13조 2~3항)</li>
+   <li><b>취약점 처리 절차</b>(부속서 I 2부): SBOM 작성, 취약점 신고 창구, 무료 보안 업데이트, 공개 정책</li>
+   <li><b>지원 기간</b>을 정하고 최소 5년(사용 기간이 더 짧으면 그만큼) 동안 보안 업데이트 제공 (제13조 8항)</li>
+   <li><b>기술문서</b> 작성, EU 적합성 선언서와 함께 출시 후 10년 또는 지원 기간 중 더 긴 기간 동안 보관 (제31조, 부속서 VII, 제13조 13항)</li>
+   <li><b>EU 적합성 선언서</b> 작성과 <b>CE 마킹</b> (제28조, 제30조)</li>
+   <li>악용된 취약점, 심각한 사고를 <b>24시간 안에 조기 경보</b>, 72시간 안에 통지, 최종 보고서는 취약점이면 시정 조치 후 14일, 사고면 통지 후 1개월 안에 제출 (제14조, 2026.09.11부터)</li>
+   <li>사용자에게 <b>보안 정보와 사용 설명</b> 제공 (부속서 II)</li>
+   <li>오픈소스 등 외부 부품을 넣을 때 <b>실사(due diligence)</b> (제13조 5항)</li>`,
+   `<li>Carry out a <b>cybersecurity risk assessment</b> and reflect the Annex I Part I requirements in the design (Art. 13(2)-(3))</li>
+   <li><b>Vulnerability handling</b> (Annex I Part II): SBOM, a contact point for reporting vulnerabilities, free security updates, a disclosure policy</li>
+   <li>Set a <b>support period</b> of at least 5 years (or the expected use time if shorter) and provide security updates during it (Art. 13(8))</li>
+   <li>Draw up the <b>technical documentation</b> and keep it, with the EU declaration of conformity, for 10 years after placing on the market or for the support period, whichever is longer (Art. 31, Annex VII, Art. 13(13))</li>
+   <li>Draw up the <b>EU declaration of conformity</b> and affix the <b>CE marking</b> (Art. 28, Art. 30)</li>
+   <li>Report actively exploited vulnerabilities and severe incidents with an <b>early warning within 24 hours</b>, a notification within 72 hours, and a final report within 14 days after a corrective measure (vulnerabilities) or one month after the notification (incidents) (Art. 14, from 11 September 2026)</li>
+   <li>Provide users with <b>security information and instructions</b> (Annex II)</li>
+   <li>Exercise <b>due diligence</b> when integrating third-party components, including open source (Art. 13(5))</li>`)}</ul>`;
+  return h+nav(4);
+ }
+};
+
+let cur='scope';
+function chrome(){
+ document.documentElement.lang=LG;
+ $('ttl').textContent=t('CRA 제품 판정 도우미','CRA product check');
+ $('intro').textContent=t('질문 몇 개에 답하면, 내 제품이 EU 사이버 복원력법(CRA) 대상인지, 어떤 등급인지, 어떤 적합성 평가를 받아야 하는지 근거 조항과 함께 알려 드립니다.','Answer a few questions to find out whether your product falls under the EU Cyber Resilience Act (CRA), which class it belongs to, and which conformity assessment it needs, with the legal basis for each answer.');
+ $('dates').innerHTML=[['2026.06.11',t('적합성 평가 기관(인증기관) 지정 규정 시행 (제4장)','Rules on notification of conformity assessment bodies apply (Chapter IV)'),''],['2026.09.11',t('취약점, 사고 신고 의무 시행 (제14조)','Vulnerability and incident reporting obligations apply (Art. 14)'),'hot'],['2027.12.11',t('CRA 전면 적용 (제71조)','CRA applies in full (Art. 71)'),'']].map(d=>`<div><b class="${d[2]}">${d[0]}</b><span>${d[1]}</span></div>`).join('');
+ $('steps').setAttribute('aria-label',t('판정 단계','Assessment steps'));
+ for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===LG);
+ $('foot').innerHTML=`<p>${t('근거','Sources')}: <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847 (CRA)</a>, <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/2392/oj">${t('Implementing Regulation (EU) 2025/2392 (중요, 핵심 제품 기술 설명)','Implementing Regulation (EU) 2025/2392 (technical descriptions of important and critical products)')}</a>, <a href="https://eur-lex.europa.eu/eli/C/2026/6013/oj">${t('EU 집행위원회 CRA 적용 가이던스 C/2026/6013 (2026.07.27 채택, 2026.11.17 관보 게재)','Commission guidance on the application of Regulation (EU) 2024/2847 (Cyber Resilience Act), C/2026/6013 (adopted 27 July 2026, published in the Official Journal 17 November 2026)')}</a>, <a href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">${t('EU 집행위원회 CRA 이행 현황','European Commission CRA implementation page')}</a>.</p><p>${t('이 도구는 이해를 돕기 위한 참고용이며 법률 자문이 아닙니다. 최종 판단은 원문과 최신 위원회 가이던스, 필요하면 전문가 검토로 확인하세요. 입력 내용은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.','This tool is for orientation only and is not legal advice. Confirm the final decision against the legal text, the latest Commission guidance and, where needed, expert review. Your answers are stored only in this browser and are not sent anywhere.')}</p>`;
+}
+function render(){
+ const st=STEPS();
+ const done={scope:!!(scopeVerdict().v!=='wait'),rdps:S.rdps.every(r=>rdpsOne(r)!=='wait'),core:!!(coreClass()&&coreClass()!=='pending'),conformity:!!(allowed()&&allowed().m.length),result:false};
+ $('steps').innerHTML=st.map(s=>`<a href="#${s.id}" class="${s.id===cur?'on':''} ${done[s.id]&&s.id!==cur?'done':''}" ${s.id===cur?'aria-current="step"':''}><i>${done[s.id]&&s.id!==cur?'✓':s.n}</i>${s.t}</a>`).join('');
+ const fx=document.activeElement&&document.activeElement.id;
+ const sp=fx==='cat-filter'||fx&&fx.startsWith('rd-name')?[document.activeElement.selectionStart]:null;
+ $('panel').innerHTML=VIEWS[cur]();
+ if(fx&&sp){const e=$(fx);if(e){e.focus();try{e.setSelectionRange(sp[0],sp[0])}catch(_){}}}
+ const sv=scopeVerdict(),k=coreClass(),K=CLS();
+ $('aside').innerHTML=`<div class="box"><h3>${t('지금까지의 판정','Results so far')}</h3><ul>
+  <li>${t('적용 대상','Scope')}: <b>${sv.v==='wait'?t('판정 전','Pending'):sv.h}</b></li>
+  <li>RDPS: <b>${S.rdps.filter(r=>rdpsOne(r)==='ok').length}${t('개','')}</b></li>
+  <li>${t('등급','Class')}: <b>${!k||k==='pending'?t('판정 전','Pending'):K[k].t}</b></li>
+  <li>${t('평가','Assessment')}: <b>${(()=>{const a=allowed();return !a||!a.m.length?t('판정 전','Pending'):a.m.includes('A')?t('자체 평가 가능','Self-assessment allowed'):t('인증기관 평가 필요','Notified body required')})()}</b></li></ul></div>
+  <div class="box"><h3>${t('용어 쉽게 보기','Key terms')}</h3><ul>${t(
+  `<li><b>디지털 요소가 있는 제품</b>: 데이터를 주고받는 HW, SW 제품과 그 원격 처리 부분</li>
+  <li><b>RDPS</b>: 제품 기능에 꼭 필요한, 제조사가 만든 원격 데이터 처리(서버, 클라우드)</li>
+  <li><b>핵심 기능</b>: 제품을 사는 주된 이유가 되는 기능</li>
+  <li><b>조화 표준</b>: EU 관보에 실린 표준. 지키면 요구사항 충족으로 추정됨</li>
+  <li><b>인증기관</b>: EU 회원국이 지정한 제3자 적합성 평가 기관(Notified Body)</li>`,
+  `<li><b>Product with digital elements</b>: a hardware or software product that exchanges data, and its remote data processing</li>
+  <li><b>RDPS</b>: remote data processing (server, cloud) built by or for the manufacturer that the product needs to perform its functions</li>
+  <li><b>Core functionality</b>: the main function, the reason people buy the product</li>
+  <li><b>Harmonised standard</b>: a standard cited in the EU Official Journal; following it gives a presumption of conformity</li>
+  <li><b>Notified body</b>: a third-party conformity assessment body designated by an EU Member State</li>`)}</ul></div>`;
+}
+let booted=false;
+function route(){const h=location.hash.slice(1);cur=STEP_IDS.includes(h)?h:'scope';render();if(booted){const s=$('steps');if(s)window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-90})}booted=true}
+function setPath(path,v){const [a,b]=path.split('.');S[a][b]=S[a][b]===v?null:v;save();render()}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+
+ROOT.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lang){LG=b.dataset.lang;try{localStorage.setItem(LKEY,LG)}catch(_){}chrome();render();return}
+ if(b.dataset.set)return setPath(b.dataset.set,b.dataset.v);
+ if(b.dataset.rd!==undefined){const r=S.rdps[+b.dataset.rd],v=b.dataset.v==='1';r[b.dataset.k]=r[b.dataset.k]===v?null:v;save();return render()}
+ if(b.dataset.del!==undefined){S.rdps.splice(+b.dataset.del,1);save();return render()}
+ if(b.dataset.cat){S.core.cat=S.core.cat===b.dataset.cat?null:b.dataset.cat;S.core.role=null;S.conf={hs:null,foss:null};save();return render()}
+ const act=b.dataset.act;
+ if(act==='clr'){const k=cur;if(k==='scope')S.scope={};if(k==='rdps')S.rdps=[{name:'',a:null,b:null,c:null}];if(k==='core'){S.core={cat:null,role:null};S.conf={hs:null,foss:null};S.cf=''}if(k==='conformity')S.conf={hs:null,foss:null};save();render();toast(t('이 단계 답을 지웠어요','Answers for this step cleared'))}
+ if(act==='addrd'){S.rdps.push({name:'',a:null,b:null,c:null});save();render()}
+ if(act==='reset'){S=blank();save();location.hash='#scope';render()}
+ if(act==='copy'){const tx=[...document.querySelectorAll('.sum .r')].map(r=>r.children[0].textContent+': '+r.children[1].textContent).join('\n');
+  navigator.clipboard.writeText(t('[CRA 판정 결과]','[CRA assessment result]')+'\n'+tx).then(()=>toast(t('복사했어요','Copied'))).catch(()=>toast(t('복사가 막혀 있어요. 직접 선택해서 복사해 주세요','Copying is blocked. Please select and copy the text manually.')))}
+});
+ROOT.addEventListener('input',e=>{
+ const x=e.target;
+ if(x.dataset.name!==undefined){S.rdps[+x.dataset.name].name=x.value;save()}
+ if(x.id==='cat-filter'){S.cf=x.value;render()}
+});
+ROOT.addEventListener('change',e=>{if(e.target.dataset.name!==undefined)render()});
+addEventListener('hashchange',route);
+load(null);chrome();route();
+}
+}
+</script>
+
+<style is:global>
+  .cra {
+    --pink: var(--accent);
+    --pinkSoft: color-mix(in srgb, var(--accent) 11%, transparent);
+    --ok: #15803d; --okSoft: color-mix(in srgb, #16a34a 11%, transparent);
+    --no: var(--muted); --noSoft: var(--surface-2);
+    --warn: #b45309; --warnSoft: color-mix(in srgb, #ea580c 11%, transparent);
+    --card: var(--surface); --line: var(--border); --ink: var(--text);
+  }
+  :root[data-theme='dark'] .cra { --ok: #4ade80; --warn: #fbbf24; }
+  .cra *, .cra *::before, .cra *::after { box-sizing: border-box; min-width: 0; }
+  .cra { word-break: keep-all; overflow-wrap: break-word; }
+  .cra h2, .cra h3, .cra h4 { line-height: 1.25; margin: 0; }
+  .cra button { font: inherit; color: inherit; }
+  .cra :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+  /* top: title, language, key dates, step tabs */
+  .cra .back { font-size: .85rem; }
+  .cra .prompt { margin: 1.2rem 0 0; }
+  .cra .htop { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+  .cra .title { font-size: clamp(2rem, 4.6vw, 3rem); margin: .2rem 0; letter-spacing: -.02em; }
+  .cra .ver { font-size: .35em; color: var(--muted); vertical-align: middle; border: 1px solid var(--border); border-radius: 999px; padding: .1rem .6rem; font-family: var(--font-mono); }
+  .cra .intro { max-width: 760px; margin: .4rem 0 0; }
+  .cra .lang { display: flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; background: var(--surface); flex: none; margin-bottom: .4rem; }
+  .cra .lang button { min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-weight: 600; font-size: .85rem; }
+  .cra .lang button[aria-pressed='true'] { background: var(--accent); color: #fff; }
+  .cra .purpose { margin-top: 1.6rem; }
+  .cra .purpose:hover, .cra .card.static:hover { transform: none; }
+  .cra .panel-title { margin: 0 0 .8rem; color: var(--muted); font-size: .8rem; }
+  .cra .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .8rem; margin-top: 1.2rem; }
+  .cra .dates div { padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .cra .dates b { display: block; font-family: var(--font-mono); font-size: 1.1rem; }
+  .cra .dates b.hot { color: var(--accent); }
+  .cra .dates span { font-size: .85rem; color: var(--muted); }
+  .cra .steps { display: flex; gap: 6px; overflow-x: auto; margin-top: 1.6rem; padding-bottom: 2px; border-bottom: 1px solid var(--border); scroll-snap-type: x mandatory; }
+  .cra .steps a { flex: none; scroll-snap-align: start; text-decoration: none; padding: .7rem 1rem; border-radius: 10px 10px 0 0; color: var(--muted); min-height: 44px; display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: .92rem; }
+  .cra .steps a:hover { color: var(--text); background: var(--surface-2); }
+  .cra .steps a i { font-style: normal; font-family: var(--font-mono); font-weight: 700; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: .8rem; }
+  .cra .steps a.on { color: var(--text); background: var(--surface); box-shadow: inset 0 -3px 0 var(--accent); }
+  .cra .steps a.on i { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .cra .steps a.done i { background: var(--accent-3); border-color: var(--accent-3); color: #fff; }
+
+  /* body */
+  .cra .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 1.5rem; align-items: start; margin-top: 1.6rem; }
+  @media (max-width: 900px) { .cra .grid { grid-template-columns: minmax(0, 1fr); } }
+  .cra .panel h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.01em; }
+  .cra .lead { color: var(--muted); margin: .5rem 0 1.3rem; max-width: 70ch; }
+  .cra .q { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem 1rem; margin-bottom: .9rem; }
+  .cra .q h3 { font-size: 1.08rem; font-weight: 700; }
+  .cra .q .help { color: var(--muted); font-size: .92rem; margin: .4rem 0 .8rem; }
+  .cra .ref { display: inline-block; font-family: var(--font-mono); font-size: .72rem; padding: 2px 8px; border-radius: 6px; background: var(--noSoft); border: 1px solid var(--border); color: var(--muted); margin-left: 6px; vertical-align: 2px; font-weight: 500; }
+  .cra .opts { display: grid; gap: 8px; }
+  .cra .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; min-height: 44px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: transparent; cursor: pointer; transition: border-color .15s, background .15s; }
+  .cra .opt:hover { border-color: var(--accent); }
+  .cra .opt .dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); margin-top: 2px; }
+  .cra .opt.sel { border-color: var(--pink); background: var(--pinkSoft); }
+  .cra .opt.sel .dot { border: 6px solid var(--pink); }
+  .cra .opt small { display: block; color: var(--muted); font-size: .85rem; }
+  .cra .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+  .cra .verdict { border-radius: 14px; padding: 1.1rem; margin-top: .4rem; border: 2px solid; }
+  .cra .verdict h3 { font-size: 1.2rem; font-weight: 800; }
+  .cra .verdict p { margin: .4rem 0 0; }
+  .cra .v-ok { background: var(--okSoft); border-color: var(--ok); } .cra .v-ok h3 { color: var(--ok); }
+  .cra .v-no { background: var(--noSoft); border-color: var(--no); }
+  .cra .v-warn { background: var(--warnSoft); border-color: var(--warn); } .cra .v-warn h3 { color: var(--warn); }
+  .cra .v-hot { background: var(--pinkSoft); border-color: var(--pink); } .cra .v-hot h3 { color: var(--pink); }
+  .cra .v-wait { background: transparent; border-style: dashed; border-color: var(--line); color: var(--muted); }
+  .cra aside { position: sticky; top: 90px; }
+  @media (max-width: 900px) { .cra aside { position: static; } }
+  .cra aside .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; margin-bottom: .9rem; }
+  .cra aside h3 { font-size: .95rem; margin-bottom: .5rem; font-family: var(--font-mono); color: var(--muted); }
+  .cra aside ul { margin: 0; padding-left: 18px; } .cra aside li { margin: 4px 0; font-size: .9rem; }
+  .cra .ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin: 4px 0 16px; }
+  .cra .ex div { border-radius: 12px; padding: .9rem; font-size: .92rem; }
+  .cra .ex .y { background: var(--okSoft); } .cra .ex .n { background: var(--noSoft); }
+  .cra .ex b { display: block; margin-bottom: 4px; }
+  .cra .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 1.4rem; flex-wrap: wrap; }
+  .cra .btn { min-height: 44px; padding: 10px 20px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 700; font-size: .92rem; text-decoration: none; display: inline-flex; align-items: center; }
+  .cra .btn.pri { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: none; }
+  .cra .btn.pri:hover { color: #fff; filter: brightness(1.08); }
+  .cra .btn.sm { min-height: 36px; padding: 6px 12px; font-size: .85rem; font-weight: 600; }
+  .cra input[type=text], .cra input[type=search] { font: inherit; font-size: 1rem; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); }
+  .cra input[type=text]:focus, .cra input[type=search]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+  .cra .item { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 1rem; margin-bottom: .9rem; }
+  .cra .item .top { display: flex; gap: 10px; align-items: center; margin-bottom: .8rem; }
+  .cra .item .qq { margin: .8rem 0 0; }
+  .cra .item .qq p { margin: 0 0 6px; font-weight: 600; }
+  .cra .tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: .8rem; font-weight: 700; border: 0; }
+  .cra .tag:hover { border-color: transparent; }
+  .cra .t-ok { background: var(--okSoft); color: var(--ok); } .cra .t-no { background: var(--noSoft); color: var(--no); } .cra .t-wait { border: 1px dashed var(--line); color: var(--muted); }
+  .cra .cats h3.grp { font-size: 1rem; margin: 1.1rem 0 .5rem; display: flex; gap: 8px; align-items: center; }
+  .cra .cat { display: block; width: 100%; text-align: left; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; margin-bottom: 6px; min-height: 44px; }
+  .cra .cat:hover { border-color: var(--accent); }
+  .cra .cat.sel { border-color: var(--pink); background: var(--pinkSoft); }
+  .cra .cat b { font-weight: 700; }
+  .cra .cat .en { display: block; font-size: .8rem; color: var(--muted); }
+  .cra .cat .d { display: none; font-size: .88rem; margin-top: 6px; color: var(--ink); }
+  .cra .cat.sel .d, .cra .cat:focus-visible .d { display: block; }
+  .cra .lvl { font-family: var(--font-mono); font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; color: #fff; }
+  .cra .l1 { background: #0e7490; } .cra .l2 { background: #a0306a; } .cra .l3 { background: #be123c; } .cra .l0 { background: #64748b; }
+  .cra .mods { display: grid; gap: 10px; }
+  .cra .mod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 140px); gap: 14px; align-items: center; padding: .9rem 1rem; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); }
+  .cra .mod.yes { border-color: var(--ok); }
+  .cra .mod.nope { opacity: .5; }
+  .cra .mod h4 { margin: 0; font-size: 1.02rem; }
+  .cra .mod p { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+  .cra .meter { height: 10px; border-radius: 99px; background: var(--noSoft); border: 1px solid var(--border); overflow: hidden; }
+  .cra .meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .cra .meter + small { font-size: .75rem; color: var(--muted); }
+  .cra .sum { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .cra .sum div.r { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 12px; padding: .9rem 1.1rem; border-top: 1px solid var(--line); }
+  .cra .sum div.r:first-child { border-top: 0; }
+  .cra .sum .k { color: var(--muted); font-weight: 600; }
+  @media (max-width: 600px) { .cra .sum div.r { grid-template-columns: minmax(0, 1fr); gap: 2px; } .cra .mod { grid-template-columns: minmax(0, 1fr); } }
+  .cra .oblig { columns: 2 280px; gap: 24px; padding-left: 18px; }
+  .cra .oblig li { break-inside: avoid; margin-bottom: 8px; }
+  .cra .foot { margin-top: 2.5rem; padding: 1.1rem 1.2rem; font-size: .85rem; color: var(--muted); border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+  .cra .foot p { margin: .3rem 0; }
+  .cra .foot a { color: var(--accent); }
+  .cra .tool-copyright { margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: .8rem; line-height: 1.6; text-align: center; }
+  .cra .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; }
+  .cra .toast.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .cra * { transition: none !important; } }
+
+</style>

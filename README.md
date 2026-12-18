@@ -28,7 +28,7 @@ fuzzing and IoT security.
 | **Home** | A terminal you can actually type into, live typing intro and a network-particle background |
 | **About** | Interactive CV: experience & education timeline, searchable publications filtered by year and type, patents, awards and news |
 | **Blog** | Posts on security, wargames and development, organized by category and sub-category, with tags, table of contents and RSS |
-| **Tools** | Browser-based security utilities, e.g. **sbomgen** (SBOM minimum elements in Excel → CycloneDX 1.7 / SPDX 2.3 JSON). Files never leave your device |
+| **Tools** | Browser-based security utilities, e.g. **sbomgen** (SBOM minimum elements in Excel → CycloneDX 1.7 / SPDX 2.3 JSON) and **CRA Product Check** (EU Cyber Resilience Act scope, class and conformity assessment). Everything runs in your browser |
 
 A few things worth trying:
 
