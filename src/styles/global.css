@@ -62,6 +62,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 img { max-width: 100%; height: auto; }
 code, kbd, pre { font-family: var(--font-mono); }
+/* 코드 글꼴의 합자(>= 가 ≥ 로 보이는 것 등)를 꺼서 입력할 문자 그대로 보이게 */
+code, kbd, pre, pre * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 ::selection { background: var(--accent); color: #fff; }
 
 .container { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
