@@ -1,5 +1,6 @@
 ---
 // cra-check: EU Cyber Resilience Act (Regulation (EU) 2024/2847) product scope, class and conformity assessment helper
+// 프로그램 제호: CRA 대상 제품 및 적합성 평가 판정 시스템
 // Copyright (c) 2026 Se-Han Lee (C0D3_S). All rights reserved.
 // 모든 판정은 브라우저 안에서만 돌아가고, 답변은 이 브라우저(localStorage)에만 저장돼요. 서버로 보내는 것 없음.
 // 한국어/English 전환 버튼 있음 (기본 English, 고른 언어는 기억).
@@ -25,6 +26,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
     <div class="foot" id="foot"></div>
     <p class="tool-copyright mono">
+      <span class="kr-title">CRA 대상 제품 및 적합성 평가 판정 시스템</span><br />
       © 2026 Se-Han Lee (C0D3_S). All rights reserved.<br />
       <span class="muted">You are free to use this tool online. Copying, modifying or redistributing its source code requires the author's written permission.</span>
     </p>
@@ -450,6 +452,7 @@ load(null);chrome();route();
   .cra .foot { margin-top: 2.5rem; padding: 1.1rem 1.2rem; font-size: .85rem; color: var(--muted); border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
   .cra .foot p { margin: .3rem 0; }
   .cra .foot a { color: var(--accent); }
+  .cra .kr-title { font-weight: 700; color: var(--text); }
   .cra .tool-copyright { margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: .8rem; line-height: 1.6; text-align: center; }
   .cra .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; }
   .cra .toast.on { opacity: 1; }
