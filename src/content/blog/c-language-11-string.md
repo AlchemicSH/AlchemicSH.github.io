@@ -292,9 +292,9 @@ int main(int argc, char* argv[]) {
 
 🔐 **보안 한 스푼!** <br>
 C 언어에는 원래 한 줄을 입력받는 `gets()`라는 함수가 있었습니다. 그런데 이 함수는 `fgets()`와 달리 **배열의 크기를 전혀 모릅니다.** 그래서 사용자가 배열보다 긴 문장을 입력하면, 그대로 배열 밖까지 덮어써버립니다. 10편에서 배운 `버퍼 오버플로우(Buffer Overflow)`가 그냥 일어나는 것이죠. <br><br>
-그리고 1988년, 바로 이 `gets()`가 인터넷 역사상 최초의 대규모 웜(Worm) 사건으로 이어집니다. 일명 **모리스 웜(Morris Worm)** 입니다. 이 웜은 여러 가지 침투 방법을 사용했는데, 그중 하나가 바로 당시 유닉스 서버의 `finger` 서비스가 `gets()`로 입력을 받는다는 점을 노린 것이었습니다. 일부러 아주 긴 문자열을 보내서 배열 밖의 메모리를 덮어쓰고, 그 자리에 **자기가 원하는 명령을 심어서 실행**시켜버린 것이죠! 😱 <br><br>
-그 결과 당시 인터넷에 연결된 컴퓨터 약 6만 대 중 6천 대 정도(약 10%)가 감염되어 느려지거나 멈춰버렸다고 해요. 이 사건을 계기로 미국에는 컴퓨터 보안 사고에 대응하는 조직인 `CERT`가 만들어지기도 했습니다. <br><br>
-결국 `gets()`는 너무 위험해서 2011년 C 언어 표준(`C11`)에서 **아예 삭제**되었습니다. 표준에서 함수를 통째로 지워버린 건 정말 드문 일이에요! <br>
+그리고 1988년, 바로 이 `gets()`가 인터넷 역사상 최초의 대규모 웜(Worm) 사건으로 이어집니다. 일명 **모리스 웜(Morris Worm)** 입니다 [1]. 이 웜은 여러 가지 침투 방법을 사용했는데, 그중 하나가 바로 당시 유닉스 서버의 `finger` 서비스가 `gets()`로 입력을 받는다는 점을 노린 것이었습니다. 일부러 아주 긴 문자열을 보내서 배열 밖의 메모리를 덮어쓰고, 그 자리에 **자기가 원하는 명령을 심어서 실행**시켜버린 것이죠 [2]! 😱 <br><br>
+그 결과 당시 인터넷에 연결된 컴퓨터 약 6만 대 중 6천 대 정도(약 10%)가 감염되어 느려지거나 멈춰버렸다고 해요 [1]. 이 사건을 계기로 미국에는 컴퓨터 보안 사고에 대응하는 조직인 `CERT`가 만들어지기도 했습니다 [3]. <br><br>
+결국 `gets()`는 너무 위험해서 2011년 C 언어 표준(`C11`)에서 **아예 삭제**되었습니다 [4]. 표준에서 함수를 통째로 지워버린 건 정말 드문 일이에요! <br>
 👉 그러니까 여러분은 절대 `gets()`를 쓰지 말고, 크기를 알려주는 `fgets()`나 `%19s`처럼 최대 글자 수를 정한 `scanf()`를 사용하세요! 🔐
 
 </div>
@@ -320,3 +320,14 @@ C 언어에는 원래 한 줄을 입력받는 `gets()`라는 함수가 있었습
 다음 포스팅에서는 나만의 기능을 만드는 `함수(Function)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x06. References
+
+<div class="references">
+
+[1] Lawrence Livermore National Laboratory, "The 1988 Morris worm, the internet's first cyberattack," *LLNL Science and Technology*. [Online]. Available: https://st.llnl.gov/news/look-back/1988-morris-worm-internets-first-cyberattack<br>
+[2] E. H. Spafford, "The Internet Worm Program: An Analysis," Purdue University, Tech. Rep. CSD-TR-823, 1988. [Online]. Available: https://spaf.cerias.purdue.edu/tech-reps/823.pdf<br>
+[3] Carnegie Mellon University SEI, "Fostering Growth in Professional Cyber Incident Management," *SEI History of Innovation*. [Online]. Available: https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/<br>
+[4] cppreference.com, "gets, gets_s." [Online]. Available: https://en.cppreference.com/w/c/io/gets
+
+</div>

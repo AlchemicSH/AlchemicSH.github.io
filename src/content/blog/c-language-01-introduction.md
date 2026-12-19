@@ -34,7 +34,7 @@ int main(int argc, char* argv[]) {
 
 처음에 `C언어`는 `UNIX` 라는 운영체제(Operating System)와 호환되는 다양한 프로그램을 개발하기 위해 사용되었습니다.  
 
-그리고 `C언어`를 토대로 다양한 프로그래밍 언어(예를 들어 `C++`, `Java` 등등)가 발전하면서 다양한 프로그램들이 만들어지게됩니다.
+그리고 `C언어`를 토대로 다양한 프로그래밍 언어(예를 들어 `C++`, `Java` 등등)가 발전하면서 다양한 프로그램들이 만들어지게 됩니다.
 
 ## 0x02. History of C Programming Language
 
@@ -42,11 +42,11 @@ int main(int argc, char* argv[]) {
 
 대표적으로 `포트란(Fortran)`, `코볼(COBOL)`이라는 언어가 존재했지만, 일반적으로 사용하기에는 매우 어려운 상황이었습니다.  
 
-그러다가 1958년에 `ALGOL(Algorithmic Language)`라고 하는 언어가 등장을 하게 됩니다. 이 언어는 알고리즘의 연구개발, 수치 계산과 논리 연산에 이용하기 위한 목적으로 만들어졌으며 알골(Algol)계 컴퓨터에서 동작을 하였습니다.  
+그러다가 1958년에 `ALGOL(Algorithmic Language)`라고 하는 언어가 등장을 하게 됩니다. 이 언어는 알고리즘의 연구개발, 수치 계산과 논리 연산에 이용하기 위한 목적으로 만들어졌습니다.  
 
 1960년에는 `ALGOL 60`이 등장했고, 이 언어로부터 `C언어`의 역사가 시작된다고 보면 됩니다.  
 
-이 `ALGOL 60`이라는 언어에서 `CPL(Combined Programming Language)`이라는 언어가 탄생을 했고, 또 다시 1967년에 `BCPL(Basic CPL)`이라는 언어를 개발했습니다. 그리고 이 언어가 미국으로 가더니 `켄 톰슨(Ken Thompson)`이라는 벨 연구소의 한 프로그래머에 의해 `B언어 (B Language)`로 탄생하게 됩니다!  
+이 `ALGOL 60`이라는 언어에서 `CPL(Combined Programming Language)`이라는 언어가 탄생을 했고, 또 다시 1967년에 `BCPL(Basic CPL)`이라는 언어가 개발되었습니다. 그리고 이 언어가 미국으로 가더니 `켄 톰슨(Ken Thompson)`이라는 벨 연구소의 한 프로그래머에 의해 `B언어 (B Language)`로 탄생하게 됩니다!  
 (아이고 복잡해라...😵)  
 
 흠흠..  
@@ -56,7 +56,7 @@ int main(int argc, char* argv[]) {
 
 `C언어`의 대략적인 탄생 순서에 대해 살펴보면 다음과 같은 순서가 되겠습니다!
 
-<p align="cneter"><img src="https://lh3.googleusercontent.com/d/1yVm506BP0jshtrxqxHo_AQ71tp3mat7N" alt="History_of_C"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1yVm506BP0jshtrxqxHo_AQ71tp3mat7N" alt="History_of_C"></p>
 
 ## 0x03. C, The most powerful Programming Language in the world!
 
@@ -65,10 +65,10 @@ int main(int argc, char* argv[]) {
 그러면 `C언어`는 어디에 사용되는 것일까요? 바로 핵심적인 응용 프로그램에는 다 쓰이게 됩니다!  
 
 1. `C언어`는 임베디드 시스템(Embedded System)에 자주 사용됩니다.
-2. 시스템 애플리케이션을 개발하거나 운용체제 내의 응용 프로그램을 개발하는데 사용됩니다.
+2. 시스템 애플리케이션을 개발하거나 운영체제 내의 응용 프로그램을 개발하는데 사용됩니다.
 3. 현재 우리가 많이 사용하고 있는 웹 브라우저인 `구글 크롬(Google Chrome)`의 바탕이 되는 `Chromium`은 `C언어`에서 발전한 `C++`로 주로 개발되었습니다.
 4. 데이터베이스 질의 언어인 `SQL`을 사용하는 가장 유명한 데이터베이스 프로그램 중 하나인 `MySQL` 또한 `C`와 `C++`로 개발되었습니다.
-5. 스티브 잡스가 설립한 `애플(Apple)` 회사에서 개발한 운영체제인 `MAC OS X`도 `C언어`를 기반으로 만들어졌습니다.
+5. 스티브 잡스가 설립한 `애플(Apple)` 회사에서 개발한 운영체제인 `macOS`(예전 이름 `Mac OS X`)도 핵심 부분(커널)이 주로 `C언어`로 만들어졌습니다.
 6. 기타 등등
 
 이렇게 수 많은 애플리케이션, 수 많은 운영체제가 `C언어`를 통해 개발되었습니다. 결국 `C언어`는 `프로그래밍 언어의 어머니`라고 보아도 무방할 정도로 그 영향력이 어마어마 합니다!  
@@ -95,13 +95,13 @@ int main(int argc, char* argv[]) {
 
 먼저, 컴파일러를 준비해야 하는데... 엄청 다양한 컴파일러들이 존재합니다.  
 
-예를 들어, `gcc/g++`, `Visual C/C++`, `Turbo C/C++`, `Eclipse CDT` 등등..  
+예를 들어, `gcc/g++`, `Visual C/C++`, `Clang`, `Turbo C/C++` 등등..  
 
 많은 종류가 있지만, 본 포스팅에서는 `Visual C/C++`을 이용하는 방법을 알려드리도록 하겠습니다!
 
 ### 0x04 - 1. Using Visual Studio
 
-`Visual Studio`는 `마이크로소프트(Microsoft)`에서 만들어졌으며, 프로그램 소스코드(Source Code)를 작성할 수 있는 `에디터(Editor)`와 작성한 소스코드를 프로그램으로 만들어주는 `컴파일러(Compiler)` 등이 묶여있는 `통합 개발 환경(IDE, Integrated Development Environment)` 소프트웨어 입니다.  
+`Visual Studio`는 `마이크로소프트(Microsoft)`에서 만들어졌으며, 프로그램 소스코드(Source Code)를 작성할 수 있는 `에디터(Editor)`와 작성한 소스코드를 프로그램으로 만들어주는 `컴파일러(Compiler)` 등이 묶여있는 `통합 개발 환경(IDE, Integrated Development Environment)` 소프트웨어입니다.  
 
 이 `IDE`에 포함된 `컴파일러`가 바로 `Visual C/C++`입니다!  
 
@@ -126,7 +126,7 @@ int main(int argc, char* argv[]) {
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1HtloQvNxqZQtGCyELDkLiqxgNFeqKZ-M" alt="visual_studio_2019_04" width="600px" height="500px"></p>
 
-5️⃣ `[새 항목 추가]`라는 창이 하나 뜨게 되면, `C++ 파일(.cpp)`를 선택하고 파일 이름의 형태는 `[파일 이름.c]`로 한 뒤, `[추가(A)]`를 클릭합니다!
+5️⃣ `[새 항목 추가]`라는 창이 하나 뜨게 되면, `C++ 파일(.cpp)`을 선택하고 파일 이름의 형태는 `[파일 이름.c]`로 한 뒤, `[추가(A)]`를 클릭합니다!
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/15688036XiXzfDnIadAE0SS1JKoUYZ2hc" alt="visual_studio_2019_05" width="550px" height="450px"></p>
 
@@ -147,14 +147,33 @@ int main(int argc, char* argv[]) {
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1Oa-5Sz2n4YEW6HExPE56t0oR9olWGh2p" alt="visual_studio_2019_07" width="800px" height="700px"></p>
 
+<div class="notice warning">
+
+🔐 **보안 한 스푼!** <br>
+이번 시리즈에서는 매 편마다 그 편에서 배운 내용과 관련된 **실제 보안 이야기**를 하나씩 소개하려고 합니다. 그 첫 번째 이야기입니다! <br><br>
+C 언어가 강력한 이유는 컴퓨터의 메모리를 **직접** 다룰 수 있기 때문입니다. 그런데 힘이 센 만큼, 실수했을 때의 대가도 큽니다. 마이크로소프트(Microsoft)의 보안 대응 센터(MSRC)는 2019년, 자사 제품에서 매년 `CVE` 번호가 붙는 보안 취약점의 **약 70%** 가 메모리 안전성(Memory Safety) 문제라고 발표했습니다 [1]. 이런 문제는 메모리를 직접 다루는 C와 C++ 코드에서 주로 생깁니다. <br><br>
+(`CVE`는 전 세계에서 발견된 보안 취약점마다 하나씩 붙이는 **고유 번호**예요 [2]. 앞으로 이 시리즈에서 자주 보게 될 거예요!) <br>
+👉 그래서 C 언어를 배울 때는 "돌아가는 코드"뿐만 아니라 **"안전한 코드"** 를 쓰는 습관이 정말 중요합니다. 앞으로 함께 하나씩 배워봐요! 🔐
+
+</div>
+
 ## 0x05. Conclusion
 
 여기까지 따라오셔서 소스 코드가 잘 실행이 되는 화면을 보셨다면 축하드립니다!! (짝짝짝!) 👏
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1z5moRSebMC4YTjYE1z616mrn-_sNGrlW" alt="Hand Clap_2" width="300px" height="300px"></p>
 
-`C언어 프로그래밍`을 하기 위해 무조건 `Visual Studio`만 사용할 필요는 없습니다. 이외에 다른 `IDE` 프로그램이 많이 존재하고 있으니 (예를 들어 `Eclipse`, `Turbo` 등등) 자신에게 맞는 `IDE` 또는 `Editor`를 이용해서 소스 코드를 작성하시면 됩니다!
+`C언어 프로그래밍`을 하기 위해 무조건 `Visual Studio`만 사용할 필요는 없습니다. 이외에 다른 `IDE` 프로그램이 많이 존재하고 있으니 (예를 들어 `Visual Studio Code`, `Eclipse`, `Code::Blocks` 등등) 자신에게 맞는 `IDE` 또는 `Editor`를 이용해서 소스 코드를 작성하시면 됩니다!
 
 그러면 다음 포스팅부터는 본격적으로 `C언어`에 대해 배우도록 하겠습니다!  ω༼'͡•-͡•༽ω 
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1FvZWACMJPtul93yOZ8zrpy-QxxAUbYB3" alt="see_you_next_time" width="300px" height="300px"></p>
+
+## 0x06. References
+
+<div class="references">
+
+[1] MSRC Team, "A proactive approach to more secure code," *Microsoft Security Response Center Blog*, Jul. 16, 2019. [Online]. Available: https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/<br>
+[2] The MITRE Corporation, "Overview," *CVE Program*. [Online]. Available: https://www.cve.org/About/Overview
+
+</div>

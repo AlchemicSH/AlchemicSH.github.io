@@ -311,8 +311,8 @@ int main(int argc, char* argv[]) {
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-잘못된 주소에 접근하는 실수가 **전 세계를 멈춰 세운** 사건이 있습니다. 2024년 7월 19일, 보안 회사 `크라우드스트라이크(CrowdStrike)`의 보안 프로그램 업데이트 하나 때문에 전 세계 약 850만 대의 Windows 컴퓨터가 파란 화면(BSOD)을 띄우며 멈춰버렸습니다. 공항의 비행기가 멈추고, 은행과 병원, 방송국까지 마비되었죠. 😱 <br><br>
-회사가 발표한 원인 분석에 따르면, 새로 배포된 설정 파일은 **21개**의 값을 사용하도록 되어 있었는데, 실제 프로그램은 **20개**의 값만 넘겨주고 있었습니다. 그래서 프로그램이 존재하지도 않는 21번째 값을 읽으려다 **허용되지 않은 메모리 영역**에 접근해버린 것입니다. 10편의 `score[5]`처럼 범위를 벗어난 접근이었던 것이죠! <br><br>
+잘못된 주소에 접근하는 실수가 **전 세계를 멈춰 세운** 사건이 있습니다. 2024년 7월 19일, 보안 회사 `크라우드스트라이크(CrowdStrike)`의 보안 프로그램 업데이트 하나 때문에 전 세계 약 850만 대의 Windows 컴퓨터가 파란 화면(BSOD)을 띄우며 멈춰버렸습니다 [1]. 공항의 비행기가 멈추고, 은행과 병원, 방송국까지 마비되었죠. 😱 <br><br>
+회사가 발표한 원인 분석에 따르면, 새로 배포된 설정 파일은 **21개**의 값을 사용하도록 되어 있었는데, 실제 프로그램은 **20개**의 값만 넘겨주고 있었습니다. 그래서 프로그램이 존재하지도 않는 21번째 값을 읽으려다 **허용되지 않은 메모리 영역**에 접근해버린 것입니다 [2]. 10편의 `score[5]`처럼 범위를 벗어난 접근이었던 것이죠! <br><br>
 게다가 이 프로그램은 Windows의 가장 깊은 곳(커널, Kernel)에서 동작하고 있었습니다. 일반 프로그램이라면 그 프로그램 하나만 꺼지고 끝났을 텐데, 커널에서 잘못된 메모리 접근이 일어나면 운영체제 전체가 멈출 수밖에 없습니다. 심지어 컴퓨터를 다시 켜도 같은 일이 반복되어서 복구에 며칠이 걸린 곳도 많았어요. <br>
 👉 포인터를 사용하기 전에는 **"이 주소가 정말 유효한가?"**, 배열에 접근하기 전에는 **"이 번호가 정말 범위 안에 있는가?"** 를 꼭 확인하세요. 포인터는 강력한 만큼, 단 한 번의 실수가 수백만 대의 컴퓨터를 멈출 수도 있습니다! 🔐
 
@@ -337,3 +337,12 @@ int main(int argc, char* argv[]) {
 다음 포스팅에서는 오늘 맛만 본 포인터와 배열의 관계를 더 깊이 파헤쳐보는 `포인터와 배열(Pointer and Array)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x06. References
+
+<div class="references">
+
+[1] D. Weston, "Helping our customers through the CrowdStrike outage," *Official Microsoft Blog*, Jul. 20, 2024. [Online]. Available: https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/<br>
+[2] CrowdStrike, "External Technical Root Cause Analysis — Channel File 291," Aug. 6, 2024. [Online]. Available: https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf
+
+</div>

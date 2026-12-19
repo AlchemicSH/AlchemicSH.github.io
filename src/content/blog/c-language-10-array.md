@@ -144,7 +144,7 @@ c 배열의 칸 개수: 3 개
 - 그래서 `{ 0 }`이라고 쓰면 배열 전체를 깔끔하게 `0`으로 초기화할 수 있습니다. (05편 보안 한 스푼 기억나시죠? 쓰레기 값 방지! 👍)
 - `c[]`처럼 크기를 비워두면, 컴파일러가 초기화 값의 개수를 세서 크기를 정해줍니다.
 
-예제의 마지막 세 줄도 눈여겨보세요! `sizeof(배열)`은 배열 **전체**의 크기(`int` 4바이트 × 3칸 = 12바이트)이고, 이걸 칸 하나의 크기로 나누면 **칸의 개수**를 구할 수 있습니다. 06편에서 배운 `sizeof()`가 여기서도 유용하게 쓰이네요! 😆  
+예제의 마지막 세 줄도 눈여겨보세요! `sizeof(배열)`은 배열 **전체**의 크기(`int` 4바이트 × 3칸 = 12바이트)이고, 이걸 칸 하나의 크기로 나누면 **칸의 개수**를 구할 수 있습니다. 05편과 06편에서 배운 `sizeof()`가 여기서도 유용하게 쓰이네요! 😆  
 
 ## 0x03. Array and Loop
 
@@ -305,9 +305,9 @@ C 언어는 "그 번호가 배열 안에 있는지"를 **전혀 검사하지 않
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-배열 범위를 넘어서 **읽거나 쓰는** 것은 C 언어에서 가장 유명하고 가장 위험한 보안 취약점의 원인입니다. 넘어서 쓰는 것을 `버퍼 오버플로우(Buffer Overflow)`, 넘어서 읽는 것을 `버퍼 오버리드(Buffer Over-read)`라고 해요. <br><br>
-대표적인 사례가 2014년에 전 세계를 뒤흔든 **하트블리드(Heartbleed)** 취약점(`CVE-2014-0160`)입니다. 인터넷 보안 연결(HTTPS)에 널리 쓰이는 `OpenSSL`에는 "나 아직 연결되어 있어!" 를 확인하는 `하트비트(Heartbeat)` 기능이 있었습니다. 클라이언트가 "`bird`(4글자)를 그대로 돌려줘!" 라고 보내면, 서버가 `bird`를 돌려주는 단순한 기능이죠. <br><br>
-그런데 공격자가 "`bird`(**500글자**)를 그대로 돌려줘!" 라고 거짓말을 하면 어떻게 될까요? 서버는 실제 데이터가 4글자인지 확인하지 않고, 그 뒤에 이어진 메모리까지 500글자를 그대로 읽어서 보내줬습니다. 오늘 배운 `score[5]`처럼 **배열 밖의 메모리를 읽어버린** 것이죠! 😨 그 안에는 다른 사용자의 비밀번호, 개인정보, 심지어 서버의 비밀 키까지 들어있을 수 있었습니다. 한 번에 최대 64KB씩, 반복해서 요청하면 계속 빼낼 수 있었고요. <br>
+배열 범위를 넘어서 **읽거나 쓰는** 것은 C 언어에서 가장 유명하고 가장 위험한 보안 취약점의 원인입니다. 넘어서 쓰는 것을 `버퍼 오버플로우(Buffer Overflow)`, 넘어서 읽는 것을 `버퍼 오버리드(Buffer Over-read)`라고 해요 [1][2]. <br><br>
+대표적인 사례가 2014년에 전 세계를 뒤흔든 **하트블리드(Heartbleed)** 취약점(`CVE-2014-0160`)입니다 [3]. 인터넷 보안 연결(HTTPS)에 널리 쓰이는 `OpenSSL`에는 "나 아직 연결되어 있어!" 를 확인하는 `하트비트(Heartbeat)` 기능이 있었습니다. 클라이언트가 "`bird`(4글자)를 그대로 돌려줘!" 라고 보내면, 서버가 `bird`를 돌려주는 단순한 기능이죠. <br><br>
+그런데 공격자가 "`bird`(**500글자**)를 그대로 돌려줘!" 라고 거짓말을 하면 어떻게 될까요? 서버는 실제 데이터가 4글자인지 확인하지 않고, 그 뒤에 이어진 메모리까지 500글자를 그대로 읽어서 보내줬습니다. 오늘 배운 `score[5]`처럼 **배열 밖의 메모리를 읽어버린** 것이죠! 😨 그 안에는 다른 사용자의 비밀번호, 개인정보, 심지어 서버의 비밀 키까지 들어있을 수 있었습니다. 한 번에 최대 64KB씩, 반복해서 요청하면 계속 빼낼 수 있었고요 [4]. <br>
 👉 그래서 배열을 다룰 때는 **"이 인덱스가 배열 안에 있는가?"** 를 항상 확인해야 합니다. 특히 그 번호나 길이가 **사용자(외부)로부터 들어온 값**이라면 절대로 그대로 믿으면 안 됩니다!
 
 </div>
@@ -333,3 +333,14 @@ C 언어는 "그 번호가 배열 안에 있는지"를 **전혀 검사하지 않
 다음 포스팅에서는 `문자열(String)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x08. References
+
+<div class="references">
+
+[1] MITRE, "CWE-787: Out-of-bounds Write," *Common Weakness Enumeration*. [Online]. Available: https://cwe.mitre.org/data/definitions/787.html<br>
+[2] MITRE, "CWE-125: Out-of-bounds Read," *Common Weakness Enumeration*. [Online]. Available: https://cwe.mitre.org/data/definitions/125.html<br>
+[3] NIST, "CVE-2014-0160 Detail," *National Vulnerability Database*. [Online]. Available: https://nvd.nist.gov/vuln/detail/CVE-2014-0160<br>
+[4] Codenomicon Ltd. (now part of Synopsys), "The Heartbleed Bug," 2014. [Online]. Available: https://heartbleed.com/
+
+</div>

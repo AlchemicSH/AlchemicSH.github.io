@@ -292,9 +292,9 @@ score = NULL;       // 반납했으면 송장도 바로 지우기!
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-"반납한 메모리를 또 쓰는" 실수가 얼마나 흔할까요? 크롬(Chrome) 브라우저를 만드는 Chromium 프로젝트가 공개한 자료에 따르면, 2015년부터 분석한 **심각도 높음(High) 이상의 보안 버그 912개** 중 **약 70%** 가 메모리 안전성 문제(C/C++ 포인터 실수)였고, 그중 **절반**이 바로 `Use-After-Free` 버그였습니다. 😱 <br><br>
+"반납한 메모리를 또 쓰는" 실수가 얼마나 흔할까요? 크롬(Chrome) 브라우저를 만드는 Chromium 프로젝트가 공개한 자료에 따르면, 2015년부터 분석한 **심각도 높음(High) 이상의 보안 버그 912개** 중 **약 70%** 가 메모리 안전성 문제(C/C++ 포인터 실수)였고, 그중 **절반**이 바로 `Use-After-Free` 버그였습니다 [1]. 😱 <br><br>
 01편에서 크롬이 C++로 만들어졌다고 했었죠? 세계 최고 수준의 개발자들이 모인 곳에서도 반납한 메모리를 다시 쓰는 실수는 계속 나온다는 뜻입니다. 공격자는 반납된 메모리 자리에 **자기가 원하는 데이터를 채워 넣은 뒤**, 프로그램이 그 댕글링 포인터를 사용하게 만들어서 원하는 코드를 실행시키기도 합니다. <br><br>
-그래서 자동차처럼 안전이 중요한 분야에서는 아예 다른 방법을 씁니다. 06편과 12편에서 소개했던 자동차 소프트웨어 코딩 규칙 `MISRA C`(2012년판)의 **Rule 21.3** 은 `malloc()`, `calloc()`, `realloc()`, `free()` 같은 `stdlib.h`의 메모리 할당/해제 함수를 **아예 사용하지 말라**고 정하고 있어요. 필요한 메모리는 처음부터 크기를 정해서 준비해두는 거죠. 빌리지 않으면 반납을 잊을 일도, 반납한 걸 또 쓸 일도 없으니까요! 🚗 <br>
+그래서 자동차처럼 안전이 중요한 분야에서는 아예 다른 방법을 씁니다. 06편과 12편에서 소개했던 자동차 소프트웨어 코딩 규칙 `MISRA C`(2012년판)의 **Rule 21.3** 은 `malloc()`, `calloc()`, `realloc()`, `free()` 같은 `stdlib.h`의 메모리 할당/해제 함수를 **아예 사용하지 말라**고 정하고 있어요 [2]. 필요한 메모리는 처음부터 크기를 정해서 준비해두는 거죠. 빌리지 않으면 반납을 잊을 일도, 반납한 걸 또 쓸 일도 없으니까요! 🚗 <br>
 👉 동적 메모리를 쓸 때는 **빌렸으면 꼭 `free()`, `free()` 했으면 바로 `= NULL`!** 이 두 가지만 지켜도 수많은 버그와 취약점을 피할 수 있습니다. 🔐
 
 </div>
@@ -317,3 +317,12 @@ score = NULL;       // 반납했으면 송장도 바로 지우기!
 다음 포스팅에서는 프로그램이 꺼져도 데이터가 사라지지 않도록 파일에 저장하고 읽어오는 `파일 입출력(File I/O)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x05. References
+
+<div class="references">
+
+[1] The Chromium Projects, "Memory safety." [Online]. Available: https://www.chromium.org/Home/chromium-security/memory-safety/<br>
+[2] MISRA, *MISRA C:2012 – Guidelines for the use of the C language in critical systems*, 3rd ed., Nuneaton, UK: HORIBA MIRA, 2013. [Online]. Available: https://misra.org.uk/ (Rule 21.3)
+
+</div>

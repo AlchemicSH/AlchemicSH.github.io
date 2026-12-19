@@ -331,14 +331,14 @@ warning: comparison of unsigned expression in '>= 0' is always true [-Wtype-limi
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-무한 루프는 프로그램을 멈추게 만들기 때문에, 공격자가 일부러 무한 루프를 일으키면 `서비스 거부(DoS, Denial of Service)` 공격이 됩니다. 실제로 "특정한 입력값을 보내면 서버가 무한 루프에 빠지는" 취약점이 지금도 꾸준히 발견되고 있어요. <br><br>
-유명한 실제 사례도 있습니다! 2008년 12월 31일, 마이크로소프트의 MP3 플레이어 `Zune`(30GB 모델)이 전 세계에서 동시에 멈춰버린 사건입니다. 날짜를 계산하는 코드가 대략 이런 모양이었습니다. <br><br>
+무한 루프는 프로그램을 멈추게 만들기 때문에, 공격자가 일부러 무한 루프를 일으키면 `서비스 거부(DoS, Denial of Service)` 공격이 됩니다. 실제로 "특정한 입력값을 보내면 서버가 무한 루프에 빠지는" 취약점이 지금도 꾸준히 발견되고 있고, 이런 약점에는 `CWE-835`라는 번호가 붙어 있어요 [1]. <br><br>
+유명한 실제 사례도 있습니다! 2008년 12월 31일, 마이크로소프트의 MP3 플레이어 `Zune`(30GB 모델)이 전 세계에서 동시에 멈춰버린 사건입니다. 날짜를 계산하는 코드가 대략 이런 모양이었습니다 [2]. <br><br>
 `while (days > 365) {` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;`if (IsLeapYear(year)) {` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`if (days > 366) { days -= 366; year += 1; }` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;`} else { days -= 365; year += 1; }` <br>
 `}` <br><br>
-2008년은 윤년(366일)이었는데, 그해 마지막 날인 366번째 날이 되자 `days`가 정확히 `366`이 되었습니다. 그러면 `days > 365`는 참이라서 반복은 계속되는데, 안쪽의 `days > 366`은 거짓이라 `days`가 줄어들지 않죠. 결국 **영원히 같은 자리를 맴도는** 무한 루프에 빠져버린 것입니다! 😨 (그래서 해결 방법도 재밌었는데, 날짜가 2009년 1월 1일로 넘어갈 때까지 배터리가 다 닳도록 기다렸다가 다시 켜는 것이었다고 해요. 😅) <br>
+2008년은 윤년(366일)이었는데, 그해 마지막 날인 366번째 날이 되자 `days`가 정확히 `366`이 되었습니다. 그러면 `days > 365`는 참이라서 반복은 계속되는데, 안쪽의 `days > 366`은 거짓이라 `days`가 줄어들지 않죠. 결국 **영원히 같은 자리를 맴도는** 무한 루프에 빠져버린 것입니다! 😨 (그래서 해결 방법도 재밌었는데, 날짜가 2009년 1월 1일로 넘어갈 때까지 배터리가 다 닳도록 기다렸다가 다시 켜는 것이었다고 해요 [3]. 😅) <br>
 👉 반복문을 만들 때는 **"이 반복이 반드시 끝나는가?"** 를 꼭 확인하는 습관을 들입시다! 특히 경계값(0, 365, 366처럼 딱 경계에 있는 값)을 넣어서 테스트해보는 것이 중요합니다.
 
 </div>
@@ -363,3 +363,13 @@ warning: comparison of unsigned expression in '>= 0' is always true [-Wtype-limi
 다음 포스팅에서는 같은 종류의 상자를 한 줄로 쭉 이어 붙인 `배열(Array)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x08. References
+
+<div class="references">
+
+[1] MITRE, "CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop')," *Common Weakness Enumeration*. [Online]. Available: https://cwe.mitre.org/data/definitions/835.html<br>
+[2] E. Felten, "Debugging the Zune Blackout," *Freedom to Tinker (Princeton CITP Blog)*, Jan. 12, 2009. [Online]. Available: https://blog.citp.princeton.edu/2009/01/12/debugging-zune-blackout/<br>
+[3] PC World, "Microsoft's Official Fix for Failing Zunes," *ABC News*, Jan. 1, 2009. [Online]. Available: https://abcnews.go.com/Technology/PCWorld/story?id=6561472
+
+</div>

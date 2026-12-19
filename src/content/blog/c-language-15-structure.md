@@ -313,10 +313,10 @@ struct B (8바이트)
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-눈에 보이지 않는 패딩 **4바이트**가 정보를 흘린 사건이 있습니다. 2016년, 리눅스 커널에서 `CVE-2016-4486` 취약점이 발견되었습니다. <br><br>
+눈에 보이지 않는 패딩 **4바이트**가 정보를 흘린 사건이 있습니다. 2016년, 리눅스 커널에서 `CVE-2016-4486` 취약점이 발견되었습니다 [1]. <br><br>
 커널은 네트워크 장치 정보를 사용자 프로그램에게 알려줄 때 `rtnl_link_ifmap`이라는 `32바이트`짜리 구조체에 값을 채워서 통째로 보내주고 있었습니다. 그런데 이 구조체의 **마지막 4바이트**는 컴파일러가 끼워 넣은 패딩이었죠. 멤버들은 전부 값을 넣어줬지만, **패딩은 아무도 초기화하지 않았습니다.** <br><br>
 05편에서 초기화하지 않은 변수에는 쓰레기 값이 들어있다고 했죠? 그 쓰레기 값은 그냥 아무 의미 없는 숫자가 아니라, **그 메모리를 직전에 쓰던 누군가가 남긴 흔적**입니다. 결국 커널 메모리에 남아있던 값 4바이트가 구조체에 섞여서 일반 사용자 프로그램에게 그대로 전달되었습니다. 이런 흔적은 공격자가 다른 공격을 준비할 때 힌트로 쓰일 수 있어요. 😱 <br><br>
-해결 방법은 간단했습니다. 구조체에 값을 채우기 전에 `memset(&map, 0, sizeof(map));`으로 **패딩까지 포함한 구조체 전체를 0으로 깨끗하게 지운** 것이죠. (`memset()`은 `string.h`에 들어있는, 메모리를 원하는 값으로 쭉 채워주는 함수입니다.) <br>
+해결 방법은 간단했습니다. 구조체에 값을 채우기 전에 `memset(&map, 0, sizeof(map));`으로 **패딩까지 포함한 구조체 전체를 0으로 깨끗하게 지운** 것이죠 [2]. (`memset()`은 `string.h`에 들어있는, 메모리를 원하는 값으로 쭉 채워주는 함수입니다.) <br>
 👉 구조체를 파일에 저장하거나, 네트워크나 CAN으로 보내거나, 다른 프로그램에게 넘겨줄 때는 **먼저 `memset()`으로 0으로 지우고** 값을 채우세요. 멤버만 초기화해서는 패딩에 남은 흔적까지 지워진다는 보장이 없습니다! 🔐
 
 </div>
@@ -340,3 +340,12 @@ struct B (8바이트)
 다음 포스팅에서는 프로그램이 실행되는 도중에 필요한 만큼 메모리를 빌려 쓰고 돌려주는 `동적 메모리 할당(Dynamic Memory Allocation)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x06. References
+
+<div class="references">
+
+[1] NIST, "CVE-2016-4486 Detail," *National Vulnerability Database*. [Online]. Available: https://nvd.nist.gov/vuln/detail/CVE-2016-4486<br>
+[2] K. Lu, "net: fix infoleak in rtnetlink," Linux kernel patch (Ubuntu kernel-team backport), May 2016. [Online]. Available: https://lists.ubuntu.com/archives/kernel-team/2016-May/077219.html
+
+</div>

@@ -347,13 +347,13 @@ warning: this 'if' clause does not guard... [-Wmisleading-indentation]
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-이 실수는 실제로 전 세계 수억 대의 기기를 위험에 빠뜨린 적이 있습니다! 2014년, 애플(Apple)의 iOS와 macOS에서 발견된 일명 **"goto fail"** 버그(`CVE-2014-1266`)입니다. <br><br>
+이 실수는 실제로 전 세계 수억 대의 기기를 위험에 빠뜨린 적이 있습니다! 2014년, 애플(Apple)의 iOS와 OS X(지금의 macOS)에서 발견된 일명 **"goto fail"** 버그(`CVE-2014-1266`)입니다 [1]. <br><br>
 보안 연결(SSL/TLS)에서 상대방 서버가 진짜인지 확인하는 코드에 이런 부분이 있었습니다. <br><br>
 `if ((err = SSLHashSHA1.update(&hashCtx, &signedParams)) != 0)` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;`goto fail;` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;`goto fail;` <br><br>
-같은 줄이 실수로 **두 번** 들어가 있죠? 중괄호가 없으니 두 번째 `goto fail;`은 `if`와 상관없이 **항상** 실행됩니다. 그 결과 가장 중요한 "서명 확인" 단계를 통째로 건너뛰고, 아무 문제 없다는 결과를 돌려주게 되었습니다. 즉, 공격자가 가짜 서버를 만들어도 기기가 진짜라고 믿어버리는 상태였던 것이죠. 😨 (`goto`는 "여기로 점프해!" 라는 명령어인데, 나중에 자세히 다루겠습니다!) <br>
-👉 그래서 많은 보안 코딩 규칙(MISRA C, CERT C 등)에서 **"한 줄이라도 중괄호를 꼭 써라!"** 라고 강조합니다. 귀찮아도 중괄호는 항상! 🔐
+같은 줄이 실수로 **두 번** 들어가 있죠? 중괄호가 없으니 두 번째 `goto fail;`은 `if`와 상관없이 **항상** 실행됩니다. 그 결과 가장 중요한 "서명 확인" 단계를 통째로 건너뛰고, 아무 문제 없다는 결과를 돌려주게 되었습니다. 즉, 공격자가 가짜 서버를 만들어도 기기가 진짜라고 믿어버리는 상태였던 것이죠 [2]. 😨 (`goto`는 "여기로 점프해!" 라는 명령어입니다. 코드의 흐름을 복잡하게 만들기 쉬워서 평소에는 잘 쓰지 않는 편이에요!) <br>
+👉 그래서 많은 보안 코딩 규칙(MISRA C, CERT C 등)에서 **"한 줄이라도 중괄호를 꼭 써라!"** 라고 강조합니다 [3][4]. 귀찮아도 중괄호는 항상! 🔐
 
 </div>
 
@@ -377,3 +377,14 @@ warning: this 'if' clause does not guard... [-Wmisleading-indentation]
 다음 포스팅에서는 같은 일을 반복시키는 `반복문(for, while)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x07. References
+
+<div class="references">
+
+[1] NIST, "CVE-2014-1266 Detail," *National Vulnerability Database*. [Online]. Available: https://nvd.nist.gov/vuln/detail/CVE-2014-1266<br>
+[2] A. Langley, "Apple's SSL/TLS bug," *ImperialViolet*, Feb. 22, 2014. [Online]. Available: https://www.imperialviolet.org/2014/02/22/applebug.html<br>
+[3] MISRA, *MISRA C:2012 – Guidelines for the use of the C language in critical systems*, 3rd ed., Nuneaton, UK: HORIBA MIRA, 2013. [Online]. Available: https://misra.org.uk/ (Rule 15.6)<br>
+[4] Carnegie Mellon University SEI, "EXP19-C. Use braces for the body of an if, for, or while statement," *SEI CERT C Coding Standard*. [Online]. Available: https://wiki.sei.cmu.edu/confluence/display/c/EXP19-C.+Use+braces+for+the+body+of+an+if%2C+for%2C+or+while+statement
+
+</div>

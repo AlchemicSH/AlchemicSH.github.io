@@ -7,7 +7,7 @@ subcategory: C
 tags: [C, Programming]
 ---
 
-<div class="notice warning">
+<div class="notice">
 
 안녕하세요! 🙋‍♂️ C0D3_S 입니다!  
 본 포스팅에서는 C언어의 기본적인 구조에 대해 설명합니다!
@@ -17,7 +17,7 @@ tags: [C, Programming]
 ```c
 /*
 	File name: helloworld.c
-	Writter: C0D3_S
+	Writer: C0D3_S
 	Contents: Output Test of the Plain Text("Hello World!")
 */
 
@@ -44,12 +44,12 @@ int main(int argc, char* argv[]) {
 
 흔히 대학교 전공 중, `컴퓨터 공학(Computer Engineering)`이나 `컴퓨터 과학(Computer Science)`에서 배우게 되는 `전처리기(Preprocessor)`는 입력되는 데이터를 처리하여 다른 프로그램에 대한 입력으로서 사용되는 출력물을 만들어내는 프로그램이라고 배우게 됩니다.  
 
-간단히 말하자면, 다음 그림과 같이 당근 주스를 만드려고 하는데..  
+간단히 말하자면, 다음 그림과 같이 당근 주스를 만들려고 하는데..  
 당근이 손질되어 있지 않으면 만들 수 없으니까~ 우선 당근을 손질하고 손질된 당근으로 당근 주스를 만드는 과정에서 당근을 손질해주는 기계를 `전처리기`라고 볼 수 있는 겁니다! (그래서 식당에 있는 주방에 들어가보면 `전처리실`이라고 따로 식재료 손질하는 곳이 존재하기도 하죠! ㅎㅎ)  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1pXd8OnCbq1DcAREejXNNtUJqCJVeYoc5" alt="explain_preprocessor"></p>
 
-`C 언어(C Language)`에서의 `전처리기(Preprocessing)`또한 같은 개념입니다.  
+`C 언어(C Language)`에서의 `전처리기(Preprocessor)` 또한 같은 개념입니다.  
 
 우선, `프로그래밍(Programming)`에서 `전처리기`는 `컴파일` 직전에 실행되는 컴파일러의 별도의 프로그램으로, 전처리기가 실행되면 각 소스 코드에서 `지시자(Directives)`를 찾게 됩니다.  
 
@@ -61,24 +61,24 @@ int main(int argc, char* argv[]) {
 
 ### 0x01 - 2. What is Header File?
 
-`전처리기(Preprocessor)`를 배우고 이 `전처리기`를 사용하려면 `지시자(Directives)`를 선언해야한다는 것을 배웠습니다. 그리고 그 중에서 기본적으로 무!조!건! 알아야 하는 것이 바로..  
+`전처리기(Preprocessor)`를 배우고 이 `전처리기`를 사용하려면 `지시자(Directives)`를 선언해야 한다는 것을 배웠습니다. 그리고 그 중에서 기본적으로 무!조!건! 알아야 하는 것이 바로..  
 `#include` 입니다.
 
 ```c
 #include <stdio.h>
 ```
 
-위와 같은 코드를 보고 `C언어`에서는.. `헤더 파일(Header File) 중 표준 헤더 파일인 [stdio.h]를 선언했다`라고 이야기 합니다.  
+위와 같은 코드를 보고 `C언어`에서는.. `헤더 파일(Header File) 중 표준 헤더 파일인 [stdio.h]를 포함(include)했다`라고 이야기 합니다.  
 
 그렇다면, `헤더 파일`은 무엇일까요?  
 
-`헤더 파일(Header File)`은 확장자 중 `.h or .H`를 갖는 파일을 지칭하며, 이 중 `표준 헤더 파일(Standard Header File)`은 `표준 라이브러리 함수(Standard Library Function)`들의 동작을 따로 정의해 놓은 파일을 의미합니다.  (읭? 😵)  
+`헤더 파일(Header File)`은 확장자 중 `.h or .H`를 갖는 파일을 지칭하며, 이 중 `표준 헤더 파일(Standard Header File)`은 `표준 라이브러리 함수(Standard Library Function)`들을 사용할 수 있도록 함수의 이름과 사용법(선언)을 모아 놓은 파일을 의미합니다.  (읭? 😵)  
 
 무슨 말이냐?! 하면.. 우리가 C언어로 프로그래밍을 할 때, `printf()`, `scanf()`와 같은 것들을 입력하는 것을 보았을 것입니다. 이 포스팅 맨 위에 적혀있는 예제 코드에서도 `printf()`가 있죠?  
 
-이것을 C언어에서는 `함수(Function)`이라고 부르고, 이러한 기본적인 함수(표준 라이브러리 함수)들이 정의되어있어서 우리가 쉽게 사용할 수 있도록 편리성을 제공하는 것이 바로 `헤더 파일(Header File)`입니다!  
+이것을 C언어에서는 `함수(Function)`라고 부르고, 이러한 기본적인 함수(표준 라이브러리 함수)들의 사용법이 적혀 있어서 우리가 쉽게 사용할 수 있도록 편리성을 제공하는 것이 바로 `헤더 파일(Header File)`입니다!  
 
-헤더 파일을 선언할 때, `<stdio.h>`처럼 꺽쇠 기호(<>)를 이용하는 경우를 `시스템 헤더 파일(System Header File)`이라고 부르고, `"myheader.h"`처럼 큰따옴표("")를 이용하는 경우를 `사용자 정의 헤더 파일(User Defined Header File)`이라고 부릅니다.  
+헤더 파일을 선언할 때, `<stdio.h>`처럼 꺾쇠 기호(<>)를 이용하는 경우를 `시스템 헤더 파일(System Header File)`이라고 부르고, `"myheader.h"`처럼 큰따옴표("")를 이용하는 경우를 `사용자 정의 헤더 파일(User Defined Header File)`이라고 부릅니다.  
 
 이 둘의 차이점은 사전에 시스템에서 제공하느냐 사용자가 필요에 의해서 개발하느냐에 따라 다릅니다.  
 
@@ -95,7 +95,7 @@ int main(int argc, char* argv[]) {
 이것이 바로 함수입니다!  
 
 예를 들어 설명하자면,  
-`나는 천재다!`라는 문장을 출력하고 싶을 때, 이를 직접 구현하려면 많은 코드를 작성을 해야해서 힘들기 때문에 (실제로 엄청 힘듭니다;; ^^;;) `함수(Function)`를 만들어서 쉽게 기능을 구현할 수 있도록 하는 것이죠.
+`나는 천재다!`라는 문장을 출력하고 싶을 때, 이를 직접 구현하려면 많은 코드를 작성해야 해서 힘들기 때문에 (실제로 엄청 힘듭니다;; ^^;;) `함수(Function)`를 만들어서 쉽게 기능을 구현할 수 있도록 하는 것이죠.
 
 그래서 문장을 출력하려면..  
 
@@ -121,13 +121,13 @@ main() 함수의 선언 형태는 다음과 같이 나타낼 수 있습니다.
 
 위 그림을 보면 간단하게 이해가 될 것입니다.
 
-그럼 하나 씩 살펴보도록 하겠습니다.
+그럼 하나씩 살펴보도록 하겠습니다.
 
 먼저, `int`는 `integer`의 줄임말로 `정수`를 뜻합니다. 네.. 맞습니다! 여러분이 초등학교, 중학교, 고등학교 때 배웠던 수학에서 말하는 그 `정수` 맞습니다!  
 
 이해되셨죠? ㅎㅎ  
 
-결국 예제 코드에 적혀 있는 메인 함수는 간단히 풀이해보면 여러 입력`(int argc, char* argv[])`을 받아서 `main() 함수`를 호출한 후에 출력은 `정수(int형)`로 하라는 의미입니다.  
+결국 예제 코드에 적혀 있는 메인 함수는 간단히 풀이해보면 `main() 함수`가 여러 입력`(int argc, char* argv[])`을 받아서 실행된 뒤, 그 결과를 `정수(int형)`로 돌려준다는 의미입니다.  
 
 다음은 함수의 기능을 기술한 main() 함수의 기본 구조를 나타낸 것입니다.  
 
@@ -167,7 +167,7 @@ int main(int argc, char* argv[])
 ```c
 /*
 	File name: helloworld.c
-	Writter: C0D3_S
+	Writer: C0D3_S
 	Contents: Output Test of the Plain Text("Hello World!")
 */
 ```
@@ -193,9 +193,19 @@ int main(int argc, char* argv[])
 
 > 주석 처리 시 주의 사항은?
 
-주석을 사용할 때, 여러 줄 주석(`/* */`)은 중복해서 사용을 하면 오류가 발생하게 됩니다. 만약 중복해서 주석을 사용하고 싶다면 `//`을 사용해야 합니다.  
+주석을 사용할 때, 여러 줄 주석(`/* */`) 안에 또 여러 줄 주석을 겹쳐서(중첩해서) 사용하면 오류가 발생하게 됩니다. 만약 주석을 겹쳐서 사용하고 싶다면 안쪽에는 `//`를 사용해야 합니다.  
 
-<p align="center"><img src="https://lh3.googleusercontent.com/d/1cvdSvCFY9b_m89GNx3Ft3ryLYLbaF9E-" alt="return_explain"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1cvdSvCFY9b_m89GNx3Ft3ryLYLbaF9E-" alt="comment_nesting"></p>
+
+<div class="notice warning">
+
+🔐 **보안 한 스푼!** <br>
+"주석은 컴파일러가 무시하니까 안전하다"고 생각하기 쉽지만, 주석을 이용한 공격 방법도 있습니다! 2021년, 영국 케임브리지 대학교 연구진은 `트로이 소스(Trojan Source)`라는 공격 방법을 공개했습니다 [1]. <br><br>
+아랍어나 히브리어처럼 오른쪽에서 왼쪽으로 쓰는 글자를 위해, 유니코드(Unicode)에는 글자가 **화면에 보이는 순서**를 바꿔주는 눈에 보이지 않는 특수 문자가 있습니다. 공격자가 이 문자를 주석이나 문자열 안에 몰래 넣으면, 사람 눈에는 주석처럼 보이는 부분이 사실은 실행되는 코드이거나, 반대로 실행될 것처럼 보이는 코드가 사실은 주석 안에 들어가 있도록 꾸밀 수 있습니다. 컴파일러는 화면에 보이는 순서가 아니라 **실제로 저장된 순서**대로 읽기 때문에, 코드를 검토하는 사람과 컴파일러가 서로 다른 코드를 보게 되는 것이죠. 😱 C 언어도 예외가 아니었고, 이 문제에는 `CVE-2021-42574`라는 번호가 붙었습니다 [2]. <br><br>
+다행히 지금은 GCC가 12 버전부터 `-Wbidi-chars` 경고로 이런 숨은 문자를 알려주고 [3], VS Code 같은 편집기도 눈에 띄게 표시해줍니다. <br>
+👉 다른 사람이 보낸 코드는 **눈에 보이는 대로만 믿지 말고**, 컴파일러와 편집기의 경고를 꼭 확인하세요! 🔐
+
+</div>
 
 ## 0x04. Conclusion
 
@@ -205,6 +215,16 @@ int main(int argc, char* argv[])
 
 앞으로 C언어를 배우는 길에서 꼭 알아야하는 것이기 때문에 잘 기억할 수 있도록 공부하셔야 합니다!  
 
-그럼 다음 포스팅으로 만날게요! ω༼’͡•-͡•༽ω 
+그럼 다음 포스팅에서 만날게요! ω༼’͡•-͡•༽ω 
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/15sTfKooSbxMkkdsMmdysoDKcJ_ORioGm" alt="Bye Bye"></p>
+
+## 0x05. References
+
+<div class="references">
+
+[1] N. Boucher and R. Anderson, "Trojan Source: Invisible Vulnerabilities," in *Proc. 32nd USENIX Security Symposium*, 2023. [Online]. Available: https://trojansource.codes/<br>
+[2] NIST, "CVE-2021-42574 Detail," *National Vulnerability Database*. [Online]. Available: https://nvd.nist.gov/vuln/detail/CVE-2021-42574<br>
+[3] GCC Team, "GCC 12 Release Series: Changes, New Features, and Fixes." [Online]. Available: https://gcc.gnu.org/gcc-12/changes.html
+
+</div>

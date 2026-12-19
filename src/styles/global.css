@@ -180,6 +180,12 @@ code, kbd, pre, pre * { font-variant-ligatures: none; font-feature-settings: "li
 }
 .prose .notice > :first-child { margin-top: 0; }
 .prose .notice > :last-child { margin-bottom: 0; }
+/* 글 끝의 참고 문헌(References) 목록 */
+.prose .references {
+  font-size: .88em; line-height: 1.7; color: var(--muted, inherit);
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.prose .references a { overflow-wrap: anywhere; }
 .prose p[align='center'] { text-align: center; }
 .prose td img { display: block; margin: 0 auto; }
 .prose blockquote > p { margin: 0; }

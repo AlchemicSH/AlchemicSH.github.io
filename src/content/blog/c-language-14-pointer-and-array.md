@@ -331,7 +331,7 @@ argv[2] = 123
 
 🔐 **보안 한 스푼!** <br>
 끝을 검사하는 비교 연산자 `==` 하나 때문에 인터넷에 비밀번호가 새어나간 사건이 있습니다. 바로 2017년 2월에 공개된 `클라우드블리드(Cloudbleed)` 사건입니다. 전 세계 수많은 웹사이트를 중간에서 전달해주는 회사 `클라우드플레어(Cloudflare)`의 웹페이지 처리 프로그램에 버그가 있었죠. 😱 <br><br>
-회사가 공개한 사고 보고서에 따르면, 문제의 코드는 이렇게 생겼습니다. <br>
+회사가 공개한 사고 보고서에 따르면, 문제의 코드는 이렇게 생겼습니다 [1]. <br>
 `if ( ++p == pe )` <br>
 포인터 `p`를 한 칸씩 옮기다가 끝 지점 `pe`에 **딱 도착했을 때만** 멈추도록 되어 있었는데, 특정한 모양의 깨진 HTML을 만나면 `p`가 `pe`를 **딱 밟지 않고 건너뛰어 버렸습니다.** 그러면 `p == pe`는 영원히 참이 되지 않으니, 포인터는 버퍼 끝을 넘어서 **남의 메모리**까지 계속 읽어버렸죠. 10편의 `Heartbleed`와 비슷한 일이 벌어진 것입니다! <br><br>
 그렇게 읽힌 메모리에는 다른 사용자들의 쿠키, 로그인 정보, 비밀번호가 담긴 요청 내용 같은 민감한 데이터가 섞여 있었고, 이 데이터가 웹페이지에 끼어서 그대로 전송됐습니다. 심지어 일부는 검색 엔진에 저장(캐시)되기까지 해서, 회사가 검색 엔진들과 함께 지우는 작업까지 해야 했어요. 보고서에서도 **`==` 대신 `>=`로 검사했다면** 끝을 넘어가는 것을 잡을 수 있었다고 설명하고 있습니다. <br>
@@ -358,3 +358,11 @@ argv[2] = 123
 다음 포스팅에서는 이름, 나이, 점수처럼 서로 다른 자료형을 하나로 묶어서 다룰 수 있는 `구조체(Structure)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x06. References
+
+<div class="references">
+
+[1] J. Graham-Cumming, "Incident report on memory leak caused by Cloudflare parser bug," *The Cloudflare Blog*, Feb. 23, 2017. [Online]. Available: https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/
+
+</div>

@@ -296,8 +296,8 @@ int main(int argc, char* argv[]) {
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-자동차 소프트웨어의 코딩 규칙인 `MISRA C`에는 **"재귀 함수를 사용하지 말 것"** 이라는 규칙이 있습니다. 재귀가 몇 번이나 깊어질지 미리 알기 어렵고, 그러면 스택을 얼마나 쓸지도 확실히 알 수 없기 때문이에요. 자동차의 작은 컴퓨터(ECU)는 메모리가 넉넉하지 않아서, 스택이 넘치면 운전 중에 소프트웨어가 멈추거나 엉뚱하게 동작할 수 있습니다. 😨 <br><br>
-실제로 2013년 미국에서 열린 토요타(Toyota) 급발진 관련 재판에서, 엔진 제어 소프트웨어를 분석한 전문가가 **"재귀 함수 사용과 스택 오버플로우 가능성"** 을 포함해 여러 문제점과 MISRA C 규칙 위반들을 증언했습니다. 그리고 배심원단은 토요타에 책임이 있다고 평결했죠. (급발진의 정확한 원인이 무엇이었는지는 지금도 논란이 있지만, 이 사건은 자동차 소프트웨어 안전성의 중요성을 전 세계에 알린 계기가 되었습니다.) <br><br>
+자동차 소프트웨어의 코딩 규칙인 `MISRA C`에는 **"재귀 함수를 사용하지 말 것"** 이라는 규칙이 있습니다 [1]. 재귀가 몇 번이나 깊어질지 미리 알기 어렵고, 그러면 스택을 얼마나 쓸지도 확실히 알 수 없기 때문이에요. 자동차의 작은 컴퓨터(ECU)는 메모리가 넉넉하지 않아서, 스택이 넘치면 운전 중에 소프트웨어가 멈추거나 엉뚱하게 동작할 수 있습니다. 😨 <br><br>
+실제로 2013년 미국에서 열린 토요타(Toyota) 급발진 관련 재판에서, 엔진 제어 소프트웨어를 분석한 전문가가 **"재귀 함수 사용과 스택 오버플로우 가능성"** 을 포함해 여러 문제점과 MISRA C 규칙 위반들을 증언했습니다. 그리고 배심원단은 토요타에 책임이 있다고 평결했죠 [2]. (급발진의 정확한 원인이 무엇이었는지는 지금도 논란이 있지만, 이 사건은 자동차 소프트웨어 안전성의 중요성을 전 세계에 알린 계기가 되었습니다.) <br><br>
 스택이 넘치면 프로그램이 죽는 것뿐만 아니라, 다른 중요한 데이터를 덮어써서 공격에 이용될 수도 있습니다. 그래서 자동차, 비행기, 의료기기처럼 **안전이 중요한 시스템**에서는 재귀 대신 09편에서 배운 `반복문`을 사용하는 것이 원칙입니다. <br>
 👉 재귀 함수를 쓴다면 **멈추는 조건**을 반드시 확인하고, 얼마나 깊어질 수 있는지 꼭 생각해보세요! 🚗
 
@@ -324,3 +324,12 @@ int main(int argc, char* argv[]) {
 다음 포스팅에서는 드디어 `포인터(Pointer)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x06. References
+
+<div class="references">
+
+[1] MISRA, *MISRA C:2012 – Guidelines for the use of the C language in critical systems*, 3rd ed., Nuneaton, UK: HORIBA MIRA, 2013. [Online]. Available: https://misra.org.uk/ (Rule 17.2)<br>
+[2] M. Dunn, "Toyota's killer firmware: Bad design and its consequences," *EDN*, Oct. 28, 2013. [Online]. Available (reprint): https://autosafety.org/toyotas-killer-firmware-bad-design-and-its-consequences-102813
+
+</div>

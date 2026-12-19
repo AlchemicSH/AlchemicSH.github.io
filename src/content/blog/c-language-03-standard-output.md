@@ -99,7 +99,7 @@ C 언어에서 사용할 수 있는 `특수 문자(Escape Sequence)`는 다음 �
 |&#92;&#92;|역슬래시 (Backslash)|
 |&#92;'|작은따옴표 (Apostrophe or Single Quotation Mark)|
 |&#92;"|큰따옴표 (Double Quotation Mark)|
-|&#92;?|물음표 (Quesion Mark)|
+|&#92;?|물음표 (Question Mark)|
 
 이 특수문자는 다 외우지 않아도 괜찮습니다. 필요할 때마다 참고해서 사용하면 되기 때문이죠~ ㅎㅎ (외우고 있기 귀찮기도 하공.. 😅)  
 
@@ -126,7 +126,7 @@ int main(int argc, char* argv[]) {
 
 ### 0x01 - 3. Format Specifiers in C Programming Language
 
-다음으로 살펴볼 것은 `서식 문자(Format Specifiers)`입니다. `printf() 함수`는 `Print Formatted`라고 해서 `print`에 `f`를 추가하여 이름을 지었으며, 그 만큼 `서식화된 문자(서식 문자)`에 따라 다양한 출력 형식을 가지게 됩니다.  
+다음으로 살펴볼 것은 `서식 문자(Format Specifiers)`입니다. `printf() 함수`는 `Print Formatted`라고 해서 `print`에 `f`를 추가하여 이름을 지었으며, 그만큼 `서식화된 문자(서식 문자)`에 따라 다양한 출력 형식을 가지게 됩니다.  
 
 `서식 문자`란 출력 형태를 지정해 주는 문자를 뜻합니다. 예를 들어..  
 
@@ -146,7 +146,7 @@ printf("%d", 1+2);
 |%u|10진수 정수 중 양의 정수만 표현 (unsigned decimal integer)|
 |%x|16진수 정수 (a hexadecimal integer)|
 |%o|8진수 정수 (an octal integer)|
-|%f and %lf|10진수 실수 (a floating point number for floats)|
+|%f or %lf|10진수 실수 (a floating point number for floats)|
 |%e|e 표기법에 의한 실수 (a floating point number in scientific notation)|
 |%E|E 표기법에 의한 실수 (a floating point number in scientific notation)|
 |%g or %G|소수점 이하 자리 수에 따라 %f, %e 둘 중 하나 선택 (Similar as %f or %lf or %e or %E)|
@@ -244,7 +244,7 @@ printf("기본적으로 소수점 6자리 까지만 표현: %lf\n", 0.1234564);
 저는 이 예제 코드에서 실수인 `0.5`를 표현하는 것으로 코드를 작성을 했는데, 결과 화면을 보게되면 `%d` 서식 문자를 이용하여 실수를 표현하려고 하면 표현이 되지 않는 것을 확인할 수 있습니다. 그러므로 실수를 표현하려면 무조건 `%f`나 `%lf`를 사용하는 것이 맞습니다.  
 
 다음으로 6 ~ 9번 라인의 코드를 확인해보도록 하겠습니다.  
-위 결과화면과 같이 실수를 표현하는 서식 문자인 `%f`와 `%lf`는 기본적으로 소수점 6자리까지 표현을 하게 되며, 6자리를 넘기는 수를 표현하려고 하면 반올림 또는 반내림 현상이 발생해서 오차가 생기게 됩니다. 그래서 `0.1234567`을 표현하게 되면 `0.123457`로 표현되고, `0.1234564`를 표현하게 되면 `0.123456`으로 출력이 되는 것입니다.  
+위 결과화면과 같이 실수를 표현하는 서식 문자인 `%f`와 `%lf`는 기본적으로 소수점 6자리까지 표현을 하게 되며, 6자리를 넘기는 수를 표현하려고 하면 소수점 7번째 자리에서 반올림이 되어 오차가 생기게 됩니다. 그래서 `0.1234567`을 표현하게 되면 `0.123457`로 표현되고, `0.1234564`를 표현하게 되면 `0.123456`으로 출력이 되는 것입니다.  
 
 > 문자와 문자열을 출력해보자!
 
@@ -342,6 +342,16 @@ int main(int argc, char* argv[]) {
 
 마지막으로 12 ~ 13번 라인을 살펴보겠습니다. `%+5d` 라고 적혀있죠! 이는 `데이터 필드(Data Field)를 5칸을 미리 확보하고 오른쪽 정렬로 출력하며 양수의 경우 +, 음수의 경우 - 부호를 붙인다`라는 뜻입니다. 마찬가지로 결과 화면을 보게되면 양수는 `+`, 음수는 `-` 부호를 붙여서 출력되는 것을 확인할 수 있죠! 😁  
 
+<div class="notice warning">
+
+🔐 **보안 한 스푼!** <br>
+서식 문자는 정말 편리하지만, 잘못 쓰면 무시무시한 취약점이 됩니다. 바로 `포맷 스트링(Format String) 취약점`입니다 [1]. <br><br>
+사용자가 입력한 문장을 출력할 때 `printf(input);`처럼 서식 문자 자리에 입력값을 그대로 넣으면 어떻게 될까요? 평소에는 잘 동작하지만, 공격자가 일부러 `%x %x %x`처럼 **서식 문자를 입력**하면, `printf()`는 그걸 출력할 글자가 아니라 **명령**으로 알아듣습니다. 그러면 뒤에 넘겨준 값이 없는데도 메모리에 있던 엉뚱한 값들을 마구 꺼내서 보여주게 되죠. 심지어 `%n`이라는 서식 문자를 이용하면 메모리에 값을 **써넣을** 수도 있습니다! 😱 <br><br>
+실제로 2000년에는 당시 인터넷에서 널리 쓰이던 FTP 서버 프로그램 `wu-ftpd`에서 이 실수가 발견되었는데, 공격자가 원격에서 마음대로 명령을 실행할 수 있는 심각한 취약점이었습니다(`CVE-2000-0573`) [2]. <br>
+👉 사용자가 입력한 문자열은 반드시 `printf("%s", input);`처럼 **서식 문자를 직접 정해서** 출력하세요 [3]! (문자열을 입력받는 방법은 11편에서 자세히 배웁니다. 그리고 GCC에서는 `-Wformat-security` 옵션을 붙이면 이런 코드를 경고해줍니다.) 🔐
+
+</div>
+
 ## 0x02. Conclusion
 
 이번 포스팅에서는 C 언어를 본격적으로 공부하면서 앞으로 여러분들이 수도 없이 사용하게 될 `표준 출력 함수(Standard Output Function)`에 대해 배웠습니다! 열심히 공부하는 여러분들에게 박수!!! (짝짝짝!!!)  
@@ -351,3 +361,13 @@ int main(int argc, char* argv[]) {
 다음 포스팅에서는 `표준 입력 함수(Standard Input Function)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1EMJDO8HS9GMba0oHCYzOQBB8zl4OktW-" alt="bye_bye_01"></p>
+
+## 0x03. References
+
+<div class="references">
+
+[1] MITRE, "CWE-134: Use of Externally-Controlled Format String," *Common Weakness Enumeration*. [Online]. Available: https://cwe.mitre.org/data/definitions/134.html<br>
+[2] NIST, "CVE-2000-0573 Detail," *National Vulnerability Database*. [Online]. Available: https://nvd.nist.gov/vuln/detail/CVE-2000-0573<br>
+[3] Carnegie Mellon University SEI, "FIO30-C. Exclude user input from format strings," *SEI CERT C Coding Standard*. [Online]. Available: https://wiki.sei.cmu.edu/confluence/display/c/FIO30-C.+Exclude+user+input+from+format+strings
+
+</div>

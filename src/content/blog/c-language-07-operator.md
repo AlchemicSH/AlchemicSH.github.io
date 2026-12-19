@@ -318,10 +318,10 @@ age = 30  결과: 30, 지금 age: 30
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-이 등호 하나 차이를 이용한 실제 해킹 시도가 있었습니다! 2003년, 누군가 리눅스(Linux) 커널 소스 코드에 몰래 다음과 같은 코드를 끼워 넣으려고 했습니다. <br><br>
+이 등호 하나 차이를 이용한 실제 해킹 시도가 있었습니다! 2003년, 누군가 리눅스(Linux) 커널 소스 코드에 몰래 다음과 같은 코드를 끼워 넣으려고 했습니다 [1]. <br><br>
 `if ((options == (__WCLONE|__WALL)) && (current->uid = 0))` <br><br>
 얼핏 보면 "사용자 번호(uid)가 0인지 비교하는" 평범한 코드 같죠? 그런데 자세히 보면 `==`가 아니라 `=` 하나입니다! 리눅스에서 uid `0`은 모든 권한을 가진 관리자(`root`)인데, 이 코드는 비교가 아니라 **"이 프로그램을 관리자로 만들어라!"** 라는 뜻이 되어버립니다. 특정 옵션으로 이 기능을 호출하기만 하면 누구나 관리자 권한을 얻을 수 있는 **백도어(Backdoor)** 였던 것이죠. 😨 <br>
-다행히 개발자들이 금방 발견해서 실제로 반영되지는 않았습니다. <br>
+다행히 공식 저장소의 내용과 다르다는 점이 금방 발견되어서 실제로 반영되지는 않았습니다. 이렇게 비교(`==`) 대신 대입(`=`)을 써버리는 실수는 `CWE-481`이라는 공식 번호가 붙어 있을 정도로 흔한 약점이에요 [2]. <br>
 👉 등호 하나 차이가 시스템 전체를 뚫을 수도 있다는 것! 그래서 코드 리뷰와 `-Wall` 같은 컴파일러 경고가 정말 중요합니다!
 
 </div>
@@ -374,3 +374,12 @@ int score2 = (10 + 20) * 2;   // 60 (괄호 먼저!)
 다음 포스팅에서는 `조건문(if, switch)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x08. References
+
+<div class="references">
+
+[1] E. Felten, "The Linux Backdoor Attempt of 2003," *Freedom to Tinker (Princeton CITP Blog)*, Oct. 9, 2013. [Online]. Available: https://freedom-to-tinker.com/2013/10/09/the-linux-backdoor-attempt-of-2003/<br>
+[2] MITRE, "CWE-481: Assigning instead of Comparing," *Common Weakness Enumeration*. [Online]. Available: https://cwe.mitre.org/data/definitions/481.html
+
+</div>
