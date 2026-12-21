@@ -68,7 +68,7 @@ int main() {
 
 데이터가 어느 쪽으로 흘러가는지는 화살표 방향만 보면 됩니다!  
 
-<p align="center"><img src="https://lh3.googleusercontent.com/d/1TGf4hdtyynXHAumaubhxg1VWa3vBfvhO" alt="cin_cout_stream"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1si6XbvgJPeYjJYwai5UiC3TT70k69Sws" alt="cin_cout_stream"></p>
 
 ### 0x01 - 2. std::endl vs '\n'
 
@@ -196,7 +196,7 @@ int main() {
 
 이럴 때 쓰는 것이 바로 `네임스페이스(Namespace)`, 우리말로 **이름 공간**입니다. 이름에 "몇 반"인지 소속을 붙여주는 것이죠!  
 
-<p align="center"><img src="https://lh3.googleusercontent.com/d/1si6XbvgJPeYjJYwai5UiC3TT70k69Sws" alt="namespace"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1TGf4hdtyynXHAumaubhxg1VWa3vBfvhO" alt="namespace"></p>
 
 ### 0x03 - 2. Making a Namespace
 
