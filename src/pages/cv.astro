@@ -8,7 +8,6 @@ import { SITE, SOCIALS } from '../consts';
 
 const site = 'www.softtrack.co.kr';
 const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn')?.href ?? '';
-const github = SOCIALS.find((s) => s.label === 'GitHub')?.href ?? '';
 const strip = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 // 논문을 종류별로 묶고 번호 붙이기 ([J1], [C1], [D1])
@@ -61,7 +60,6 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li><a href={`https://${site}`}>{site}</a></li>
         {linkedin && <li><a href={linkedin}>{strip(linkedin)}</a></li>}
-        {github && <li><a href={github}>{strip(github)}</a></li>}
       </ul>
     </header>
 
