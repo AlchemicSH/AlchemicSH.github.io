@@ -202,17 +202,12 @@ const VIEWS={
   return h+nav(1);
  },
  core(){
-  const c=S.core,f=(S.cf||'').trim().toLowerCase(),G=GRP(),K=CLS();
+  const c=S.core,K=CLS();
   let h=`<h2>${t('3. 핵심 기능이 중요 제품, 핵심 제품에 해당하나요?','3. Is its core functionality that of an important or critical product?')}</h2><p class="lead">${t('제품의 "핵심 기능", 즉 제품을 사는 주된 이유가 되는 기능이 아래 목록에 있으면 등급이 올라가고 평가가 엄격해집니다(제7조, 제8조). 해당 범주를 누르면 위원회 시행규칙 2025/2392의 기술 설명 요약이 보입니다.','If the product\'s "core functionality", the main reason people buy it, is in the list below, its class goes up and the assessment becomes stricter (Art. 7, Art. 8). Click a category to see a summary of its technical description in Implementing Regulation 2025/2392.')}</p>`;
   h+=`<div class="ex"><div class="n"><b>${t('부품으로 넣은 것은 따지지 않음','Integrated components do not count')}</b>${t('뉴스 앱에 내장 브라우저를 넣어도 뉴스 앱이 브라우저 등급이 되지는 않습니다(제7조 1항, 시행규칙 전문 3).','Integrating an embedded browser into a news app does not make the news app a browser (Art. 7(1), IR Recital 3).')}</div><div class="n"><b>${t('기능이 있다고 다 해당되지 않음','Having a function is not enough')}</b>${t('스마트폰은 OS와 비밀번호 관리자를 품고 있지만 핵심 기능이 아니라서 해당 안 됩니다(시행규칙 전문 5).','A smartphone contains an operating system and a password manager, but those are not its core functionality (IR Recital 5).')}</div><div class="y"><b>${t('부가 기능이 있어도 핵심은 그대로','Extra functions do not change the core')}</b>${t('OS에 계산기가 들어 있어도, 라우터에 방화벽이 들어 있어도 각각 OS, 라우터입니다(시행규칙 전문 4).','An operating system with a calculator is still an operating system, and a router with a firewall is still a router (IR Recital 4).')}</div></div>`;
   h+=`<button class="opt${c.cat==='none'?' sel':''}" data-cat="none" style="margin-bottom:14px"><span class="dot"></span><span><b>${t('해당하는 범주가 없다','None of these categories')}</b><small>${t('대부분의 제품(예: 농기계, 일반 가전, 산업 장비)은 여기에 해당합니다.','Most products (e.g. agricultural machinery, ordinary appliances, industrial equipment) belong here.')}</small></span></button>`;
   h+=`<input type="search" id="cat-filter" placeholder="${t('범주 찾기 (예: 모뎀, 부트, MCU)','Find a category (e.g. modem, boot, MCU)')}" value="${esc(S.cf||'')}" aria-label="${t('범주 찾기','Find a category')}"><div class="cats">`;
-  for(const g of ['I','II','IV']){
-   const list=CATS.filter(x=>x.g===g&&(!f||(x.ko+x.en+x.d+x.de).toLowerCase().includes(f)));
-   if(!list.length)continue;
-   h+=`<h3 class="grp"><span class="lvl ${G[g].c}">${g==='IV'?'Critical':'Class '+g}</span>${G[g].t}<span class="ref">${G[g].ref}</span></h3>`;
-   h+=list.map(x=>`<button class="cat${c.cat===x.id?' sel':''}" data-cat="${x.id}" aria-pressed="${c.cat===x.id}"><b>${catName(x)}</b>${LG==='en'?'':`<span class="en">${x.en}</span>`}<span class="d">${LG==='en'?x.de:x.d}</span></button>`).join('');
-  }
+  h+=catList();
   h+=`</div>`;
   if(c.cat&&c.cat!=='none'){
    h+=`<div style="height:14px"></div>`+q({t:t('그 기능이 제품 전체의 주된 목적인가요?','Is that function the main purpose of the product as a whole?'),ref:t('제7조 1항','Art. 7(1)'),help:t('제품 홍보 자료, 사용 설명서, 기술문서에서 이 제품을 무엇이라고 소개하는지 보면 판단이 쉽습니다.','Look at how the product is described in its marketing material, instructions for use and technical documentation.'),o:[['core',t('예, 그게 이 제품의 핵심 기능이다','Yes, that is the core functionality of this product'),t('예: 라우터 제조사가 파는 라우터, MCU 제조사가 파는 보안 MCU','e.g. a router sold by a router maker, a secure MCU sold by an MCU maker')],['part',t('아니오, 더 큰 제품 안에 부품으로 들어 있을 뿐이다','No, it is only a component inside a larger product'),t('예: 트랙터 안의 통신 모듈, 기기 안의 RTOS','e.g. a communication module in a tractor, an RTOS in a device')]]},c.role,'core.role');
@@ -276,6 +271,21 @@ function chrome(){
  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===LG);
  $('foot').innerHTML=`<p>${t('근거','Sources')}: <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847 (CRA)</a>, <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/2392/oj">${t('Implementing Regulation (EU) 2025/2392 (중요, 핵심 제품 기술 설명)','Implementing Regulation (EU) 2025/2392 (technical descriptions of important and critical products)')}</a>, <a href="https://eur-lex.europa.eu/eli/C/2026/6013/oj">${t('EU 집행위원회 CRA 적용 가이던스 C/2026/6013 (2026.07.27 채택, 2026.11.17 관보 게재)','Commission guidance on the application of Regulation (EU) 2024/2847 (Cyber Resilience Act), C/2026/6013 (adopted 27 July 2026, published in the Official Journal 17 November 2026)')}</a>, <a href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation">${t('EU 집행위원회 CRA 이행 현황','European Commission CRA implementation page')}</a>.</p><p>${t('이 도구는 이해를 돕기 위한 참고용이며 법률 자문이 아닙니다. 최종 판단은 원문과 최신 위원회 가이던스, 필요하면 전문가 검토로 확인하세요. 입력 내용은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.','This tool is for orientation only and is not legal advice. Confirm the final decision against the legal text, the latest Commission guidance and, where needed, expert review. Your answers are stored only in this browser and are not sent anywhere.')}</p>`;
 }
+// 한글을 자모로 풀어서 비교: "모뎀"을 치는 중간 상태("모ㄷ", "몯", "모데")에서도 목록이 비지 않게 함
+const JL='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JV='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JT=' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const JX={ㄳ:'ㄱㅅ',ㄵ:'ㄴㅈ',ㄶ:'ㄴㅎ',ㄺ:'ㄹㄱ',ㄻ:'ㄹㅁ',ㄼ:'ㄹㅂ',ㄽ:'ㄹㅅ',ㄾ:'ㄹㅌ',ㄿ:'ㄹㅍ',ㅀ:'ㄹㅎ',ㅄ:'ㅂㅅ',ㅘ:'ㅗㅏ',ㅙ:'ㅗㅐ',ㅚ:'ㅗㅣ',ㅝ:'ㅜㅓ',ㅞ:'ㅜㅔ',ㅟ:'ㅜㅣ',ㅢ:'ㅡㅣ'};
+const jamo=s=>s.normalize('NFC').toLowerCase().replace(/[가-힣]/g,ch=>{const n=ch.charCodeAt(0)-0xAC00;return JL[Math.floor(n/588)]+JV[Math.floor(n%588/28)]+(n%28?JT[n%28]:'')}).replace(/[ㄱ-ㅣ]/g,ch=>JX[ch]||ch);
+function catList(){
+ const c=S.core,f=jamo((S.cf||'').trim()),G=GRP();
+ let h='';
+ for(const g of ['I','II','IV']){
+  const list=CATS.filter(x=>x.g===g&&(!f||jamo(x.ko+x.en+x.d+x.de).includes(f)));
+  if(!list.length)continue;
+  h+=`<h3 class="grp"><span class="lvl ${G[g].c}">${g==='IV'?'Critical':'Class '+g}</span>${G[g].t}<span class="ref">${G[g].ref}</span></h3>`;
+  h+=list.map(x=>`<button class="cat${c.cat===x.id?' sel':''}" data-cat="${x.id}" aria-pressed="${c.cat===x.id}"><b>${catName(x)}</b>${LG==='en'?'':`<span class="en">${x.en}</span>`}<span class="d">${LG==='en'?x.de:x.d}</span></button>`).join('');
+ }
+ return h;
+}
 function render(){
  const st=STEPS();
  const done={scope:!!(scopeVerdict().v!=='wait'),rdps:S.rdps.every(r=>rdpsOne(r)!=='wait'),core:!!(coreClass()&&coreClass()!=='pending'),conformity:!!(allowed()&&allowed().m.length),result:false};
@@ -324,9 +334,9 @@ ROOT.addEventListener('click',e=>{
 ROOT.addEventListener('input',e=>{
  const x=e.target;
  if(x.dataset.name!==undefined){S.rdps[+x.dataset.name].name=x.value;save()}
- if(x.id==='cat-filter'){S.cf=x.value;render()}
+ // 입력칸을 다시 만들면 한글 조합이 끊겨 자모가 분리되므로 목록만 갱신
+ if(x.id==='cat-filter'){S.cf=x.value;ROOT.querySelector('.cats').innerHTML=catList()}
 });
-ROOT.addEventListener('change',e=>{if(e.target.dataset.name!==undefined)render()});
 addEventListener('hashchange',route);
 load(null);chrome();route();
 }
