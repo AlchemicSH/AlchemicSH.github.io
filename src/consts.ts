@@ -26,7 +26,7 @@ export const SOCIALS = [
 // 홈 화면 타이핑 애니메이션에 번갈아 나오는 문구
 export const ROLES = [
   'Automotive Cybersecurity Researcher and Compliance Consultant',
-  'ISO/SAE 21434 · UNECE R155',
+  'ISO/SAE 21434 · UNECE R155 · R156 · EU CRA',
   'Cybersecurity Research Engineer',
 ];
 

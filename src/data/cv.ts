@@ -15,21 +15,25 @@ export const about = {
   headline: 'Hello, World! 👋',
   summary: [
     "I was a graduate student at the Graduate School of Sejong University in the Republic of Korea.",
-    'Now I work in Cybersecurity Consulting for Certification Audit Readiness in the Automotive Industry, applying ISO/SAE 21434 in accordance with UNECE R155 requirements.',
+    'Now I work in Cybersecurity Consulting for Certification Audit Readiness in the Automotive Industry, applying ISO/SAE 21434 in accordance with UNECE R155 (CSMS) and R156 (SUMS) requirements, and supporting EU Cyber Resilience Act (CRA) compliance.',
   ],
 };
 
 export const skills = [
-  { group: 'Automotive Cybersecurity', items: ['ISO/SAE 21434', 'UNECE R155/R156', 'TARA', 'HEAVENS', 'CSMS Audit Readiness'] },
+  { group: 'Automotive Cybersecurity', items: ['ISO/SAE 21434', 'UNECE R155 (CSMS)', 'UNECE R156 (SUMS)', 'TARA', 'HEAVENS', 'CSMS/SUMS Audit Readiness'] },
+  { group: 'Product Security Regulation', items: ['EU Cyber Resilience Act (CRA)', 'Conformity Assessment', 'SBOM'] },
   { group: 'Research', items: ['Moving Target Defense', 'Fuzzing (CPS / UAV)', 'IoT Security', 'Cyber Range / IaC', 'Anti-Tampering'] },
-  { group: 'Dev & Tools', items: ['C', 'Python', 'JavaScript', 'Linux', 'Data Visualization'] },
+  { group: 'Dev & Tools', items: ['C/C++', 'Java', 'Python', 'Linux', 'Data Visualization'] },
 ];
 
 export const experience: TimelineItem[] = [
   {
     period: 'Jul 2025 — Now', tag: 'work',
     title: 'Senior Research Engineer', org: 'Fescaro Co.', url: 'https://www.fescaro.com',
-    details: ['Cybersecurity Consulting for Certification Audit Readiness (Automotive)'],
+    details: [
+      'Cybersecurity Consulting for Certification Audit Readiness (Automotive): UNECE R155 (CSMS) & R156 (SUMS), ISO/SAE 21434',
+      'EU Cyber Resilience Act (CRA) Compliance Consulting',
+    ],
   },
   {
     period: 'Mar 2018 — Feb 2025', tag: 'research',
