@@ -39,7 +39,7 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
         <div class="links">
           <a class="btn primary" href={`mailto:${SITE.email}`}>✉ Contact</a>
           {SOCIALS.map((s) => <a class="btn" href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
-          <button class="btn" onclick="window.print()">🖨 Print CV</button>
+          <a class="btn" href="/files/Se-Han_Lee_CV.pdf" download="Se-Han_Lee_CV.pdf">⬇ Download CV (PDF)</a>
         </div>
       </div>
     </div>

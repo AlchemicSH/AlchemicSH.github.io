@@ -1,0 +1,209 @@
+---
+// 인쇄용 CV 페이지 (/cv/). About 페이지의 "Download CV" 버튼이 받는 PDF는 이 페이지를 A4로 찍은 거예요.
+// 내용은 About 페이지와 같은 데이터(src/data/cv.ts, publications.json)를 써요.
+// CV 내용을 고치면 PDF도 다시 만들어야 해요: npm run build → npm run cv:pdf
+import { about, skills, experience, education } from '../data/cv';
+import pubs from '../data/publications.json';
+import { SITE, SOCIALS } from '../consts';
+
+const site = 'www.softtrack.co.kr';
+const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn')?.href ?? '';
+const github = SOCIALS.find((s) => s.label === 'GitHub')?.href ?? '';
+const strip = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+// 논문을 종류별로 묶고 번호 붙이기 ([J1], [C1], [D1])
+type Paper = (typeof pubs.papers)[number];
+const groups: { key: string; label: string; types: string[] }[] = [
+  { key: 'J', label: 'Journal Articles', types: ['SCI', 'SCIE', 'SCOPUS', 'KCI'] },
+  { key: 'C', label: 'International Conference Papers', types: ['International Conference'] },
+  { key: 'D', label: 'Domestic Conference Papers', types: ['Domestic Conference'] },
+];
+const byYear = (a: Paper, b: Paper) => (b.year ?? 0) - (a.year ?? 0);
+const paperGroups = groups
+  .map((g) => ({ ...g, list: pubs.papers.filter((p) => g.types.includes(p.type)).sort(byYear) }))
+  .filter((g) => g.list.length);
+const me = (s: string) => s.replace(/Se-Han Lee\*?†?/g, (m) => `<b>${m}</b>`);
+
+// "Excellent Paper Award - CISC-W'22 [November 2022]" → 이름 / 주관 / 날짜
+const splitAward = (t: string) => {
+  const m = t.match(/^(.*?)\s+-\s+(.*?)\s*\[([^\]]+)\]\s*$/);
+  return m ? { name: m[1], org: m[2], date: m[3] } : { name: t, org: '', date: '' };
+};
+// 특허 문장: 저자, "한글 제목", "English title," 출원번호... → 영문 제목 / 한글 제목 / 번호 정보
+const splitPatent = (t: string) => {
+  const q = [...t.matchAll(/"([^"]+)"/g)].map((m) => m[1].replace(/,$/, ''));
+  const authors = t.split('"')[0].replace(/,\s*$/, '').trim();
+  const rest = t.slice(t.lastIndexOf('"') + 1).replace(/^,\s*/, '').trim();
+  return { authors, ko: q[0] ?? '', en: q[1] ?? '', rest };
+};
+const awardsByGroup = ['Domestic Awards', 'International Certificates', 'Domestic Certificates']
+  .map((g) => ({ g, list: pubs.awards.filter((a) => a.group === g) }))
+  .filter((x) => x.list.length);
+const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Se-Han Lee — Curriculum Vitae</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+</head>
+<body>
+  <main class="cv">
+    <header>
+      <div>
+        <h1>Se-Han Lee <span class="ko">이세한</span></h1>
+        <p class="role">Automotive Cybersecurity Researcher and Compliance Consultant</p>
+      </div>
+      <ul class="contact">
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={`https://${site}`}>{site}</a></li>
+        {linkedin && <li><a href={linkedin}>{strip(linkedin)}</a></li>}
+        {github && <li><a href={github}>{strip(github)}</a></li>}
+      </ul>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">
+        Provides cybersecurity consulting for certification audit readiness in the automotive industry, applying
+        ISO/SAE 21434 in accordance with UNECE R155 requirements. Research background in moving target defense,
+        fuzzing for CPS and UAVs, IoT security, cyber ranges and anti-tampering (SysCore Lab, Sejong University, 2018–2025).
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      {experience.map((it) => (
+        <div class="entry">
+          <div class="row"><h3>{it.title} <span class="at">· {it.org}</span></h3><span class="date">{it.period}</span></div>
+          {it.details && <ul>{it.details.map((d) => <li>{d}</li>)}</ul>}
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      {education.map((it) => (
+        <div class="entry">
+          <div class="row"><h3>{it.title} <span class="at">· {it.org}</span></h3><span class="date">{it.period}</span></div>
+          {it.details && <ul>{it.details.map((d) => <li>{d}</li>)}</ul>}
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        {skills.map((g) => (<><dt>{g.group}</dt><dd>{g.items.join(' · ')}</dd></>))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Publications <span class="n">({pubs.papers.length})</span></h2>
+      {paperGroups.map((g) => (
+        <div class="pubgroup">
+          <h4>{g.label}</h4>
+          <ol class="pubs">
+            {g.list.map((p, i) => (
+              <li>
+                <span class="num">[{g.key}{g.list.length - i}]</span>
+                <div>
+                  <span set:html={me(p.authors)} />, “{p.url ? <a href={p.url}>{p.title}</a> : p.title},” <i>{p.venue}</i>
+                  {g.key === 'J' && <span class="tag">{p.type}</span>}
+                  {p.badge && <span class="badge">{p.badge}</span>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <p class="note"><b>Se-Han Lee</b> in bold · * first author · † corresponding author</p>
+    </section>
+
+    <section>
+      <h2>Patents <span class="n">({pubs.patents.length})</span></h2>
+      <ol class="pubs">
+        {pubs.patents.map((p, i) => {
+          const x = splitPatent(p.text);
+          return (
+            <li>
+              <span class="num">[P{pubs.patents.length - i}]</span>
+              <div>
+                <span set:html={me(x.authors.replace('이세한', '<b>이세한</b>'))} />, “{x.en}”
+                <span class="ko-title">({x.ko})</span>
+                <span class="muted">{x.rest}</span>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+
+    <section>
+      <h2>Awards &amp; Certificates</h2>
+      {awardsByGroup.map(({ g, list }) => (
+        <div class="pubgroup">
+          <h4>{g}</h4>
+          {list.map((a) => {
+            const x = splitAward(a.text);
+            return <div class="row award"><span><b>{x.name}</b>{x.org && <span class="at"> · {x.org}</span>}</span><span class="date">{x.date}</span></div>;
+          })}
+        </div>
+      ))}
+    </section>
+
+    <footer>Last updated {updated} · Online version: {site}/about/</footer>
+  </main>
+</body>
+</html>
+
+<style is:global>
+  @page { size: A4; margin: 15mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: #e5e7eb; color: #111827;
+    font: 9.6pt/1.45 'Pretendard Variable', Pretendard, -apple-system, 'Segoe UI', sans-serif;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  .cv { max-width: 210mm; margin: 24px auto; background: #fff; padding: 15mm 16mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  @media print { body { background: #fff; } .cv { margin: 0; padding: 0; box-shadow: none; max-width: none; } }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 8px; border-bottom: 2.2pt solid #4c1d95; }
+  h1 { margin: 0; font-size: 22pt; letter-spacing: -.02em; line-height: 1.1; }
+  h1 .ko { font-size: 13pt; font-weight: 500; color: #6b7280; margin-left: 4px; }
+  .role { margin: 4px 0 0; font-size: 10.5pt; font-weight: 600; color: #4c1d95; }
+  .contact { list-style: none; margin: 0; padding: 0; text-align: right; font-size: 8.6pt; color: #374151; }
+  .contact li { line-height: 1.5; }
+
+  section { margin-top: 11px; }
+  h2 { margin: 0 0 5px; font-size: 10.5pt; text-transform: uppercase; letter-spacing: .08em; color: #4c1d95; border-bottom: .6pt solid #c4b5fd; padding-bottom: 2px; break-after: avoid; }
+  h2 .n { font-weight: 500; color: #6b7280; letter-spacing: 0; }
+  h3 { margin: 0; font-size: 10pt; font-weight: 700; }
+  h4 { margin: 6px 0 3px; font-size: 9.4pt; color: #374151; break-after: avoid; }
+  .summary { margin: 0; text-align: justify; }
+  .entry { margin-bottom: 6px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .at { font-weight: 500; color: #374151; }
+  .date { flex: none; font-size: 8.6pt; color: #6b7280; font-variant-numeric: tabular-nums; }
+  .entry ul { margin: 1px 0 0; padding-left: 14px; color: #374151; }
+  .entry li { margin: 0; }
+  .skills { display: grid; grid-template-columns: 44mm 1fr; gap: 2px 10px; margin: 0; }
+  .skills dt { font-weight: 700; } .skills dd { margin: 0; color: #374151; }
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs li { display: grid; grid-template-columns: 10mm 1fr; gap: 4px; margin-bottom: 3.5px; break-inside: avoid; font-size: 9pt; }
+  .pubs .num { color: #6b7280; font-variant-numeric: tabular-nums; }
+  .pubs i { color: #374151; }
+  .tag, .badge { display: inline-block; margin-left: 4px; font-size: 7.4pt; font-weight: 700; padding: 0 5px; border-radius: 3px; vertical-align: 1px; }
+  .tag { background: #ede9fe; color: #4c1d95; }
+  .badge { background: #fef3c7; color: #92400e; }
+  .ko-title { color: #374151; }
+  .muted { color: #6b7280; display: block; font-size: 8.4pt; }
+  .note { margin: 4px 0 0; font-size: 8pt; color: #6b7280; }
+  .award { font-size: 9pt; margin-bottom: 2px; break-inside: avoid; }
+  footer { margin-top: 14px; padding-top: 5px; border-top: .6pt solid #e5e7eb; font-size: 7.8pt; color: #9ca3af; text-align: center; }
+</style>
