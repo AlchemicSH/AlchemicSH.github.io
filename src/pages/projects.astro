@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../data/projects';
 const all = ['all', ...new Set(projects.flatMap((p) => p.tags))];
 ---
-<BaseLayout title="Projects" description="연구 및 프로젝트">
+<BaseLayout title="Projects" description="Research and projects">
   <section class="container section">
     <p class="mono muted">$ find ~/projects -type d</p>
     <h1 class="title">Projects</h1>
-    <p class="muted">연구실과 현업에서 진행한 주요 프로젝트예요. 태그를 눌러 걸러볼 수 있어요.</p>
+    <p class="muted">Key projects from my research lab and industry work. Click a tag to filter.</p>
     {projects.length === 0 && (
       <div class="card empty mono">
         <p><span class="ok">$</span> ls ~/projects</p>
-        <p class="muted">total 0 — 새로운 프로젝트를 준비하고 있어요. 🚧</p>
-        <p class="muted">그동안의 연구는 <a href="/about/">./about</a> 의 Publications 에서 볼 수 있어요.</p>
+        <p class="muted">total 0 — New projects are on the way. 🚧</p>
+        <p class="muted">In the meantime, see my research under Publications in <a href="/about/">./about</a>.</p>
       </div>
     )}
     {projects.length > 0 && <div class="filter mono">

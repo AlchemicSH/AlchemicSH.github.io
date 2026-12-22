@@ -6,8 +6,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <pre class="mono glitch" data-text="404">404</pre>
     <div class="card mono log">
       <p><span class="err">[ERROR]</span> Segmentation fault (core dumped)</p>
-      <p><span class="warn">[WARN]</span> 요청한 페이지를 찾을 수 없어요: <span id="path"></span></p>
-      <p><span class="ok">[HINT]</span> <a href="/">cd ~</a> 로 돌아가거나 <kbd>Ctrl K</kbd> 로 검색해 보세요.</p>
+      <p><span class="warn">[WARN]</span> Page not found: <span id="path"></span></p>
+      <p><span class="ok">[HINT]</span> Go back with <a href="/">cd ~</a> or search with <kbd>Ctrl K</kbd>.</p>
     </div>
   </section>
   <script>document.getElementById('path')!.textContent = location.pathname;</script>

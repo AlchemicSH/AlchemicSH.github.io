@@ -27,7 +27,7 @@ const splitAward = (t: string) => {
 };
 const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`);
 ---
-<BaseLayout title="About" description="이세한(Se-Han Lee) 이력서 · CV">
+<BaseLayout title="About" description="Se-Han Lee (이세한) · CV">
   <section class="container section about-hero">
     <div class="profile reveal">
       <div class="avatar-wrap"><img src="/images/profile.jpg" alt="Se-Han Lee" width="180" height="180" /></div>
@@ -87,7 +87,7 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
   <section class="container section">
     <h2 class="section-title"><span class="num">03.</span> Publications <span class="muted count mono">({pubs.papers.length})</span></h2>
     <div class="filters">
-      <input id="pub-search" class="search mono" placeholder="grep -i '키워드' papers.txt" />
+      <input id="pub-search" class="search mono" placeholder="grep -i 'keyword' papers.txt" />
       <div class="year-chips mono">
         <button class="chip active" data-year="all">all</button>
         {years.map((y) => <button class="chip" data-year={y}>{y}</button>)}
@@ -96,7 +96,7 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
         <button class="chip type-chip active" data-type="all">all types</button>
         {types.map((t) => <button class="chip type-chip" data-type={t}>{t} <span class="n">{pubs.papers.filter((p) => p.type === t).length}</span></button>)}
       </div>
-      <label class="mono first"><input type="checkbox" id="first-only" /> 1저자만</label>
+      <label class="mono first"><input type="checkbox" id="first-only" /> first author only</label>
     </div>
     <ul class="pubs">
       {pubs.papers.map((p) => (
@@ -117,7 +117,7 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
         </li>
       ))}
     </ul>
-    <p class="mono muted empty" id="pub-empty" hidden>검색 결과가 없어요.</p>
+    <p class="mono muted empty" id="pub-empty" hidden>No results found.</p>
   </section>
 
   <!-- 특허 / 수상 / 뉴스 (publications.json 의 "group" 별로 묶어서 보여줘요) -->
@@ -152,8 +152,8 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
                     <li>
                       <a class="mono pid" href={it.url} target="_blank" rel="noopener">{it.id}</a>
                       {label === 'Patents' && (it.text.includes('등록번호')
-                        ? <span class="pstate reg mono">등록</span>
-                        : <span class="pstate mono">공개</span>)}
+                        ? <span class="pstate reg mono">Granted</span>
+                        : <span class="pstate mono">Published</span>)}
                       {' '}{it.text}
                     </li>
                   ))}
