@@ -1,0 +1,46 @@
+---
+// CRA Pathfinder: 화면을 그리는 코드는 src/scripts/cra-pathfinder.js, 법령 본문은 src/data/cra-pathfinder/ 에 있어요.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/cra-pathfinder.css';
+---
+<BaseLayout title="CRA Pathfinder" description="A step-by-step guide to the EU Cyber Resilience Act: product assessment, Annex I and II checklists, deadline calculators, document templates, an SBOM builder and the full legal text. Runs entirely in your browser.">
+  <!-- 카드에서 넘어오는 전환 효과가 없는 경우(주소로 바로 접속, 미지원 브라우저)에는 창이 튀어나오는 효과를 대신 보여줘요 -->
+  <script is:inline>
+    if ('onpagereveal' in window) addEventListener('pagereveal', (e) => { if (!e.viewTransition) document.documentElement.classList.add('crp-pop'); });
+    else document.documentElement.classList.add('crp-pop');
+  </script>
+  <section class="container section crp" id="crp" lang="en">
+    <a href="/projects/" class="mono back">← cd ../projects</a>
+    <p class="mono muted prompt">$ ./cra-pathfinder --regulation "(EU) 2024/2847"</p>
+    <div class="crp-top">
+      <h1 id="ttl"><a href="#home"><span class="gradient-text">CRA Pathfinder</span></a></h1>
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="ko" lang="ko">한국어</button>
+      </div>
+    </div>
+    <p id="sub">Your guide to CRA compliance</p>
+
+    <div class="crp-win" id="crp-win">
+      <div class="crp-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/cra-pathfinder</span></div>
+      <div class="crp-head">
+        <nav class="menu" id="menu"></nav>
+        <div class="pbar" id="pbar" hidden></div>
+        <input type="file" id="pfile" accept=".json,application/json" hidden />
+        <nav class="steps" id="steps"></nav>
+      </div>
+      <div class="crp-body">
+        <div class="grid">
+          <section class="panel" id="panel" aria-live="polite"><p class="loading">loading…</p></section>
+          <aside id="aside"></aside>
+        </div>
+      </div>
+      <div class="crp-foot" id="foot"></div>
+    </div>
+    <div id="refpop" class="refpop" role="tooltip" hidden></div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+  <script>
+    import '../../scripts/cra-pathfinder.js';
+  </script>
+</BaseLayout>
