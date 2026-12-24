@@ -2541,27 +2541,54 @@ function asideRoles(){
  <div class="box"><h3>${t('함께 보면 좋은 조항','Related articles')}</h3><ul><li>${refSplit(t('제3조 12~17호 (역할 정의)','Art. 3(12)-(17) (role definitions)'))}</li><li>${refSplit(t('제21조, 제22조 (제조사가 되는 경우)','Art. 21, 22 (when you become the manufacturer)'))}</li><li><a class="lk" href="#law/art-24">${t('제24조 (오픈소스 스튜어드)','Art. 24 (open-source stewards)')}</a></li></ul></div>`;
 }
 /* split a legal-basis label into one link per provision, e.g. "Art. 64(5), (10)" */
-const RKO=/제(\d{1,2})조(?:\s*\(?(\d+)(?:~(\d+))?(?:(?:항|호)(?: ([a-z])(?![a-z]))?|\)|(?=(?:, \d+)+(?:항|호))))?|부속서 (VIII|VII|VI|IV|V|III|II|I)(?![A-Za-z])(?: 제(\d)부)?(?: (\d+)(?:~(\d+))?(?:호(?: ([a-z])(?![a-z]))?|(?=(?:, \d+)*호|, |$)))?/y,
+const RKO=/제(\d{1,2})조(?:\s*\(?(\d+)(?:~(\d+))?(?:(?:항|호)(?: ([a-z])(?![a-z]))?|\)|(?=(?:, \d+)+(?:항|호))))?|부속서 (VIII|VII|VI|IV|V|III|II|I)(?![A-Za-z])(?: 제?(\d)부)?(?: \(?(\d+)(?:~(\d+))?(?:\)|호(?: ([a-z])(?![a-z]))?|(?=(?:, \d+)*호|, |$)))?/y,
  RKC=/(?:제(\d)부)(?: (\d+)호(?: ([a-z])(?![a-z]))?)?|\(?(\d+)(?:~(\d+))?(?:(?:항|호)(?: ([a-z])(?![a-z]))?|\)|(?=(?:, \d+)+(?:항|호)))/y,
- REN=/Art\. (\d{1,2})(?!\d)(?:\((\d+)\)(?:-\((\d+)\))?(?:\(([a-z])\))?)?|Annex (VIII|VII|VI|IV|V|III|II|I)(?![A-Za-z])(?: Part (IV|III|II|I)(?![A-Za-z]))?(?: ?\((\d+)\)(?:\(([a-z])\))?| (\d+)(?!\d)(?:\(([a-z])\))?)?/y,
- REC=/Part (IV|III|II|I)(?![A-Za-z])(?: \((\d+)\)(?:\(([a-z])\))?)?|\((\d+)\)(?:-\((\d+)\))?(?:\(([a-z])\))?|(\d{1,2})(?!\d)(?:\(([a-z])\))?/y;
+ REN=/Art(?:icles?|\.) ?(\d{1,2})(?!\d)(?:\((\d+)\)(?:-\((\d+)\))?(?:\(([a-z])\))?)?|Annex(?:es)? (VIII|VII|VI|IV|V|III|II|I)(?![A-Za-z])(?: Parts? (IV|III|II|I)(?![A-Za-z]))?(?:(?:,? points?)? ?\((\d+)\)(?:\(([a-z])\))?|(?: points?)? (\d+)(?!\d)(?:\(([a-z])\))?)?/y,
+ REC=/Part (IV|III|II|I)(?![A-Za-z])(?:(?:,? points?)? \((\d+)\)(?:\(([a-z])\))?)?|\((\d+)\)(?:-\((\d+)\))?(?:\(([a-z])\))?|(\d{1,2})(?!\d)(?:\(([a-z])\))?/y,
+ RPO=/Part (IV|III|II|I) of Annex (VIII|VII|VI|IV|V|III|II|I)(?![A-Za-z])/y,
+ RAP=/(\d{1,2})\((\d+)\)(?:\(([a-z])\))?/y, RRO=/(VIII|VII|VI|IV|V|III|II|I)(?![A-Za-z])/y, RLE=/\(([a-z])\)|([a-z])(?![A-Za-z0-9])/y, RSE=/, and |, | and | or |\//y;
+/* provisions of other EU acts must stay plain text */
+const OTHA=/^[^.;]{0,40}?\b(?:of|to) (?:Regulation|Directive|Decision|Implementing|Delegated|the Treaty|TFEU)\b(?![^.;]{0,16}2024\/2847)/,
+ OTHB=/(?:규정|지침|결정|시행규칙|Regulation|Directive|Decision) \((?:EU|EC)\)(?![^가-힣]{0,6}2024\/2847)[^가-힣.,;(]{0,18}$/;
 const RFROM={I:1,II:2,III:3,IV:4};
 function refSplit(h){return h.split(/(<[^>]+>)/).map(x=>x[0]==='<'?x:refSplitTx(x)).join('')}
-function refSplitTx(x){let o='',i=0,c=null;
- const at=(re)=>{re.lastIndex=i;return re.exec(x)},
+function refSplitTx(x,B='',Z=''){let o='',i=0,c=null;
+ const at=(re)=>{re.lastIndex=i;return re.exec(x)},ko=/[가-힣]/.test(x),
  A=(m,c)=>{const I=LAWI()[(c.k==='art'?'art-':'anx-')+c.a];if(!I)return m;
-  const ko=/[가-힣]/.test(x),sf=c.n?(c.k==='art'?(ko?' '+c.n+(c.to?'~'+c.to:'')+(+c.a===3?'호':'항')+(c.l?' '+c.l:''):`(${c.n})`+(c.to?`-(${c.to})`:'')+(c.l?`(${c.l})`:'')):(ko?' '+c.n+(c.to?'~'+c.to:'')+'호'+(c.l?' '+c.l:''):(c.s?` (${c.n})`:' '+c.n)+(c.l?`(${c.l})`:''))):'',
+  const sf=c.n?(c.k==='art'?(ko?' '+c.n+(c.to?'~'+c.to:'')+(+c.a===3?'호':'항')+(c.l?' '+c.l:''):`(${c.n})`+(c.to?`-(${c.to})`:'')+(c.l?`(${c.l})`:'')):(ko?' '+c.n+(c.to?'~'+c.to:'')+'호'+(c.l?' '+c.l:''):(c.s?` (${c.n})`:' '+c.n)+(c.l?`(${c.l})`:''))):'',
   lab=c.k==='art'?(ko?`제${c.a}조`:`Art. ${c.a}`)+sf:(ko?`부속서 ${c.a}`+(c.s?` 제${c.s}부`:''):`Annex ${c.a}`+(c.s?` Part ${Object.keys(RFROM)[c.s-1]}`:''))+sf;
-  return `<a class="lk" href="#law/${I.id}${c.k==='art'?(c.n?'.'+c.n:''):(c.s?'.s'+c.s:'')}" data-n="${c.n||''}" data-to="${c.to||''}" data-l="${c.l||''}" data-lab="${lab}">${m}</a>`};
- while(i<x.length){let m;
-  if(m=at(RKO)){c=m[1]?{k:'art',a:m[1],n:m[2],to:m[3],l:m[4]}:{k:'anx',a:m[5],s:+m[6]||0,n:m[7],to:m[8],l:m[9]};o+=+m[1]>71?m[0]:A(m[0],c);if(+m[1]>71)c=null;i+=m[0].length}
-  else if(m=at(REN)){c=m[1]?{k:'art',a:m[1],n:m[2],to:m[3],l:m[4]}:{k:'anx',a:m[5],s:RFROM[m[6]]||0,n:m[7]||m[9],l:m[8]||m[10]};o+=+m[1]>71?m[0]:A(m[0],c);if(+m[1]>71)c=null;i+=m[0].length}
-  else if(c&&x.startsWith(', ',i)){o+=', ';i+=2;let d=null;
-   if(m=at(RKC)){if(m[1]){if(c.k==='anx')d={k:'anx',a:c.a,s:+m[1],n:m[2],l:m[3]}}else if(c.n)d={k:c.k,a:c.a,s:c.s,n:m[4],to:m[5],l:m[6]}}
-   else if(m=at(REC)){if(m[1]){if(c.k==='anx')d={k:'anx',a:c.a,s:RFROM[m[1]],n:m[2],l:m[3]}}else if(m[4]){if(c.n)d={k:c.k,a:c.a,s:c.s,n:m[4],to:m[5],l:m[6]}}else if(c.k==='anx'&&c.n&&!c.s)d={k:'anx',a:c.a,s:0,n:m[7],l:m[8]};else if(c.k==='art'&&!c.n&&+m[7]<=71)d={k:'art',a:m[7]}}
-   if(d){c=d;o+=A(m[0],c);i+=m[0].length}else{RKO.lastIndex=REN.lastIndex=i;if(!RKO.test(x)&&(REN.lastIndex=i,!REN.test(x)))c=null}}
+  return `<a class="lk" href="#law/${I.id}${c.k==='art'?(c.n?'.'+c.n:''):(c.s?'.s'+c.s:'')}" data-n="${c.n||''}" data-to="${c.to||''}" data-l="${c.l||''}" data-lab="${lab}">${m}</a>`},
+ cont=(sp)=>{let m;
+  if(c.l&&(m=at(RLE))&&(m[1]||ko))return [m,{...c,l:m[1]||m[2]}];
+  if(c.k==='anx'&&!c.n&&(m=at(RRO)))return [m,c.s?{k:'anx',a:c.a,s:RFROM[m[1]]}:{k:'anx',a:m[1],s:0}];
+  if(c.k==='art'&&(m=at(RAP))&&+m[1]<=71)return [m,{k:'art',a:m[1],n:m[2],l:m[3]}];
+  if(m=at(RKC)){if(m[1])return c.k==='anx'&&[m,{k:'anx',a:c.a,s:+m[1],n:m[2],l:m[3]}];return c.n&&[m,{k:c.k,a:c.a,s:c.s,n:m[4],to:m[5],l:m[6]}]}
+  if(m=at(REC)){if(m[1])return c.k==='anx'&&[m,{k:'anx',a:c.a,s:RFROM[m[1]],n:m[2],l:m[3]}];
+   if(m[4])return c.n&&[m,{k:c.k,a:c.a,s:c.s,n:m[4],to:m[5],l:m[6]}];
+   if(c.k==='anx'&&c.n&&!c.s)return [m,{k:'anx',a:c.a,s:0,n:m[7],l:m[8]}];
+   if(c.k==='art'&&!c.n&&+m[7]<=71&&!ko&&(c.pl||sp===', '))return [m,{k:'art',a:m[7],pl:c.pl}]}
+  return null};
+ while(i<x.length){let m,d=null;
+  if(i&&/[A-Za-z]/.test(x[i-1])&&/[A-Z]/.test(x[i])){c=null;o+=x[i++];continue}
+  if(m=at(RPO))d={k:'anx',a:m[2],s:RFROM[m[1]]};
+  else if(m=at(RKO))d=m[1]?{k:'art',a:m[1],n:m[2],to:m[3],l:m[4]}:{k:'anx',a:m[5],s:+m[6]||0,n:m[7],to:m[8],l:m[9]};
+  else if(m=at(REN))d=m[1]?{k:'art',a:m[1],n:m[2],to:m[3],l:m[4]}:{k:'anx',a:m[5],s:RFROM[m[6]]||0,n:m[7]||m[9],l:m[8]||m[10]};
+  if(d){const no=d.k==='art'&&+d.a>71||OTHA.test(x.slice(i+m[0].length)+Z)||OTHB.test(B+x.slice(0,i));
+   o+=no?m[0]:A(m[0],d);d.pl=/^Articles/.test(m[0]);c=no?null:d;i+=m[0].length}
+  else if(c&&(m=at(RSE))){o+=m[0];i+=m[0].length;const z=cont(m[0]);if(z){c=z[1];o+=A(z[0][0],c);i+=z[0][0].length}else c=null}
   else{c=null;o+=x[i++]}}
  return o}
+/* provisions mentioned inside ordinary sentences: same preview and link as the badges */
+const PRQ=/제\d{1,2}조|부속서 [IV]|Art(?:icles?|\.) ?\d|Annex(?:es)? [IV]/,PRX='a,.ref,.lq,.ltext,.lsum,textarea,input,select,script,style,pre,code,svg,button:not(.opt)';
+function proseRefs(root){if(cur==='law')return;
+ const T=[];if(root.nodeType===3)T.push(root);else if(root.nodeType===1){const w=document.createTreeWalker(root,4);let n;while(n=w.nextNode())T.push(n)}
+ T.forEach(n=>{const e=n.parentElement;if(!e||!PRQ.test(n.data)||e.closest(PRX))return;
+  const h=refSplitTx(esc(n.data),n.previousSibling?.textContent||'',n.nextSibling?.textContent||'');if(!h.includes('<a '))return;
+  /* inside an answer button, a fold-out title or a printable document: preview only, no navigation */
+  const q=e.closest('button,summary,label,.printable'),f=document.createElement('template');
+  f.innerHTML=q?h.replace(/<a class="lk" href=/g,'<span class="lq" data-href=').replace(/<\/a>/g,'</span>'):h.replace(/<a class="lk"/g,'<a class="lk lq"');n.replaceWith(f.content)})}
+const PRO=new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)proseRefs(n)}));PRO.takeRecords()});
+['panel','aside'].forEach(i=>PRO.observe($(i),{childList:true,subtree:true}));
 /* lines of one numbered item, and optionally one lettered point */
 function refItem(g,x,n,l){let on=!x||false,ix=[];const L=g.ix.map(i=>[i,x.p[i]]);
  if(n){const a=L.findIndex(([,p])=>p.startsWith(`(${n}) `)||p.startsWith(n+'. '));if(a<0)return [];let b=a+1;while(b<L.length&&!/^(\(\d+\)|\d+\.) /.test(L[b][1]))b++;ix=L.slice(a,b)}else ix=L;
@@ -2749,13 +2776,13 @@ function refPopHTML(href,D={}){
  return `<b class="rph">${lab} ${esc(lawTitle(x))}</b>${body?`<div class="rpb"${K?'':' lang="en"'}>${esc(body).replace(/\n/g,'<br>')}</div>`:''}${sum?`<div class="rpb">${esc(sum)}</div>`:''}${!K&&LG==='ko'&&body?`<small>${'아직 번역 전이라 영어 원문으로 보여 드립니다.'}</small>`:''}<a class="rpgo" href="${href}">${t('원문 전체 보기','Open full text')} →</a>`;
 }
 let rpT=null;
-function showRefPop(a){const pop=$('refpop'),h=refPopHTML(a.getAttribute('href'),a.dataset);if(!h)return;clearTimeout(rpT);pop.innerHTML=h;pop.hidden=false;
+function showRefPop(a){const pop=$('refpop'),h=refPopHTML(a.dataset.href||a.getAttribute('href'),a.dataset);if(!h)return;clearTimeout(rpT);pop.innerHTML=h;pop.hidden=false;
  const r=a.getBoundingClientRect(),w=Math.min(420,innerWidth-24);pop.style.width=w+'px';
  let left=Math.min(Math.max(12,r.left),innerWidth-w-12);pop.style.left=left+scrollX+'px';
  const ph=pop.offsetHeight;const below=r.bottom+8+ph<innerHeight||r.top<ph+8;pop.style.top=(below?r.bottom+8:r.top-ph-8)+scrollY+'px'}
 function hideRefPop(d){clearTimeout(rpT);rpT=setTimeout(()=>{$('refpop').hidden=true},d??150)}
-document.addEventListener('mouseover',e=>{const a=e.target.closest('#panel .ref a.lk, #panel .lsum a.lk, #aside a.lk');if(a&&(sec()!=='law'||GUIDE_IDS.includes(cur))||a&&a.closest('.lsum')){showRefPop(a);return}if(e.target.closest('#refpop')){clearTimeout(rpT);return}if(!$('refpop').hidden)hideRefPop()});
-document.addEventListener('focusin',e=>{const a=e.target.closest('#panel .ref a.lk');if(a&&(sec()!=='law'||GUIDE_IDS.includes(cur)))showRefPop(a)});
+document.addEventListener('mouseover',e=>{const a=e.target.closest('#panel a.lk[href^="#law/"], #panel .w a[href^="#law/"], #aside a.lk[href^="#law/"], .lq');if(a&&(cur!=='law'||a.closest('.lsum,.ltext'))){showRefPop(a);return}if(e.target.closest('#refpop')){clearTimeout(rpT);return}if(!$('refpop').hidden)hideRefPop()});
+document.addEventListener('focusin',e=>{const a=e.target.closest('#panel a.lk[href^="#law/"], #panel .w a[href^="#law/"], #aside a.lk[href^="#law/"]');if(a&&(cur!=='law'||a.closest('.ltext')))showRefPop(a)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideRefPop(0)});
 addEventListener('scroll',()=>{if(!$('refpop').hidden&&!$('refpop').matches(':hover'))hideRefPop(0)},{passive:true});
 addEventListener('hashchange',()=>hideRefPop(0));
