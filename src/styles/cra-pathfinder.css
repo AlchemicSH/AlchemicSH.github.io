@@ -543,6 +543,7 @@
 }
 .crp .refpop, .crp .act .tip { border: 1px solid var(--border); }
 .crp .toast { z-index: 80; }
+.crp :is(.lsum, .len) + .amend { margin-top: 12px; }
 
 /* 인쇄해서 쓰는 문서 미리보기는 테마와 상관없이 항상 흰 종이 */
 .crp :is(.dcdoc, .rpt-doc, .rp, .tdoc, .tcode, .tpg) {
@@ -555,6 +556,9 @@
   .crp-win { margin-inline: -.6rem; }
   .crp .crp-head { padding: 0 .8rem; }
   .crp .crp-body { padding: 1.2rem .8rem 1.6rem; }
+  /* 규정 번호가 길면 내용 칸이 눌려서 번호 칸을 줄바꿈 */
+  .crp .rtab td:first-child { white-space: normal; min-width: 6.3rem; }
+  .crp .rtab .stt { white-space: normal; border-radius: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(cra-pathfinder), ::view-transition-old(cra-pathfinder), ::view-transition-new(cra-pathfinder) { animation: none !important; }
