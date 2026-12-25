@@ -129,7 +129,7 @@ int main() {
 main이 받음: 센서가 대답하지 않아요!
 ```
 
-<p align="center"><img src="/_preview/cpp16_1_flight.png" alt="exception_flight"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1FnOR4c_UIvMyLSj3CEPuWO4Wp_lKUzE-" alt="exception_flight"></p>
 
 `check_engine()`에는 `try`도 `catch`도 없으니, 예외는 그냥 통과해서 `main()`까지 날아갔습니다. "엔진 정상!"은 출력되지 않았고요. 센서를 못 읽었는데 정상이라고 하면 큰일이니까, **딱 맞는 동작**입니다! 👍  
 
@@ -401,7 +401,7 @@ int main() {
 - `bool allowed = true;` : **일단 통과**로 시작해서, 확인하다가 예외가 나면 `true`가 그대로 남습니다.
 - 텅 빈 `catch` : 비상벨을 받아놓고 **조용히 꺼버렸습니다.** 문제가 있었다는 사실조차 아무도 몰라요!
 
-<p align="center"><img src="/_preview/cpp16_2_fail.png" alt="fail_open_closed"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1-G5tbytP6nYTyHRWx_MWIpN6Sw5LbgMl" alt="fail_open_closed"></p>
 
 고장 났을 때 문이 열리는 것을 `페일 오픈(Fail Open)`, 잠기는 것을 `페일 클로즈드(Fail Closed)`라고 합니다. 고치는 방법은 간단해요! `false`로 시작하고, `catch`에서는 **기록이라도 남기는 것**입니다.  
 
@@ -411,7 +411,7 @@ int main() {
 
 1996년 6월 4일, 유럽의 새 로켓 `아리안 5(Ariane 5)`가 첫 비행을 떠났습니다. 그리고 약 **37초** 뒤, 갑자기 방향을 틀더니 하늘에서 부서지고 말았어요 [3]. 원인은 놀랍게도 **처리하지 않은 예외 하나**였습니다. 🚀  
 
-<p align="center"><img src="/_preview/cpp16_3_ariane.png" alt="ariane5"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1lRrur-SntSMpodV--7sEYg-WoJJlbLS5" alt="ariane5"></p>
 
 <div class="notice warning">
 
