@@ -120,7 +120,7 @@ a는 빈손!
 b가 가진 값: 100
 ```
 
-<p align="center"><img src="/_preview/cpp17_1_move.png" alt="unique_move"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1UUcK47DNZndJoXGy1RDwPOrrRixO0bq0" alt="unique_move"></p>
 
 열쇠가 `a`에서 `b`로 넘어갔고, `a`는 `nullptr`이 되었습니다. 열쇠는 여전히 **하나뿐**이죠! 넘겨준 다음에 `*a`를 쓰면 `nullptr`를 따라가는 셈이니 조심하세요. ⚠️ (`std::move`의 정체는 다음 편에서 더 자세히 알아볼게요!)  
 
@@ -328,7 +328,7 @@ int main() {
 
 "퇴장"이 **한 번도** 출력되지 않았습니다! 😱 소멸자가 안 불렸으니 메모리도 새어버린 거예요. 철수는 "영희가 나를 붙잡고 있으니 못 나가!", 영희도 "철수가 나를 붙잡고 있으니 못 나가!" 이렇게 **영원히** 기다리는 것을 `순환 참조(Circular Reference)`라고 합니다. 💞  
 
-<p align="center"><img src="/_preview/cpp17_2_cycle.png" alt="shared_cycle"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1j_kgdN0exPxfcc8juKsF-eOl3u6eJH2M" alt="shared_cycle"></p>
 
 ### 0x02 - 3. std::weak_ptr
 
@@ -430,7 +430,7 @@ int main() {
 
 스마트 포인터를 써도 **평범한 포인터나 참조로 구경하는 코드**는 여전히 많습니다. 그럼 이 문제는 어떻게 막을까요? 크롬이 재미있는 방법을 찾아냈습니다!  
 
-<p align="center"><img src="/_preview/cpp17_3_miracle.png" alt="miracleptr"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1atk8__3IFKqHd3N3YHJ_gheZIIqIZSK1" alt="miracleptr"></p>
 
 <div class="notice warning">
 
