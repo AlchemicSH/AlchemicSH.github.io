@@ -80,7 +80,7 @@ int main() {
 - `b = a` : **복사**입니다. 메모리를 새로 빌려서 100만 개를 하나하나 똑같이 채워요. 11편에서 배운 `깊은 복사`, 즉 똑같은 집을 한 채 더 짓는 것입니다. 🏠🏠
 - `c = std::move(a)` : **이동**입니다. 이미 있는 집의 **열쇠만** 넘겨줘요. 100만 개는 제자리에 그대로 있고, 주인만 `c`로 바뀝니다. 🔑
 
-<p align="center"><img src="/_preview/cpp18_1_copymove.png" alt="copy_vs_move"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1oDBqxJdpZL3fcc-lwGSevPP2GzYkOkXm" alt="copy_vs_move"></p>
 
 그래서 이동은 짐이 100만 개든 1억 개든 **거의 똑같이 빠릅니다!** 🚀 대신 `a`는 빈손이 돼요. 앞으로 `a`를 쓸 일이 없을 때 딱 맞는 방법이죠.  
 
@@ -253,7 +253,7 @@ int main() {
 
 이동했다면 `a`는 0이어야 하는데 3 그대로입니다. `const`는 "절대 바꾸지 않겠다"는 약속이라 **빈손으로 만들 수 없거든요!** 그래서 조용히 복사가 됩니다. 🤫  
 
-<p align="center"><img src="/_preview/cpp18_2_sticker.png" alt="move_sticker"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1mvCFR2Kg7XL5UzXTkdT6Dg7LrTqTcHNH" alt="move_sticker"></p>
 
 `std::move`를 쓸 때는 이 세 가지만 기억하세요!  
 
@@ -449,7 +449,7 @@ int main() {
 
 01편에서 `std::cout << "hello world!"`를 처음 만났던 우리가, 어느새 클래스를 설계하고, 메모리를 알아서 반납하게 만들고, 짐을 복사하지 않고 넘겨주는 데까지 왔습니다. 지금까지 걸어온 길을 한번 돌아볼까요? 🗺️  
 
-<p align="center"><img src="/_preview/cpp18_3_roadmap.png" alt="cpp_roadmap"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/11JDLllGHATENncAjwKp6VdFzblGN-1F4" alt="cpp_roadmap"></p>
 
 |편|주제|보안 한 스푼|
 |:---:|:---:|:---:|
