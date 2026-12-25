@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 
 const DIST = 'dist';
 const OUT = 'public/files/Se-Han_Lee_CV.pdf';
-const FONT_DIR = process.env.PRETENDARD_DIR; // (선택) 인터넷이 막힌 환경: pretendard npm 패키지의 dist/web/variable 경로
+const FONT_DIR = process.env.PRETENDARD_DIR; // (선택) 인터넷이 막힌 환경: pretendard npm 패키지의 dist/web/static 경로
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
 const server = createServer(async (req, res) => {
@@ -23,9 +23,13 @@ const port = server.address().port;
 const browser = await chromium.launch();
 const page = await browser.newPage();
 if (FONT_DIR) {
-  await page.route('**/pretendardvariable-dynamic-subset.min.css', async (r) =>
-    r.fulfill({ contentType: 'text/css', body: (await readFile(join(FONT_DIR, 'pretendardvariable.css'), 'utf8')).replace(/url\((['"]?)\.\/woff2\//g, 'url($1/__font/') }));
-  await page.route('**/__font/*', async (r) => r.fulfill({ contentType: 'font/woff2', body: await readFile(join(FONT_DIR, 'woff2', r.request().url().split('/').pop())) }));
+  // jsdelivr의 pretendard/dist/web/static/... 요청을 로컬 파일로 대신 응답
+  await page.route('**/pretendard@*/dist/web/static/**', async (r) => {
+    const rel = new URL(r.request().url()).pathname.split('/dist/web/static/')[1];
+    const file = rel === 'pretendard.min.css' ? 'pretendard.css' : rel;
+    try { r.fulfill({ contentType: TYPES[extname(file)] ?? 'font/woff', body: await readFile(join(FONT_DIR, file)) }); }
+    catch { r.abort(); }
+  });
 }
 await page.goto(`http://localhost:${port}/cv/`, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
