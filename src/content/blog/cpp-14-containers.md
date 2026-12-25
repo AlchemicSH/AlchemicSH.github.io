@@ -216,7 +216,7 @@ int main() {
 
 `vector`에서 이름을 찾으려면 맨 앞부터 하나씩 확인해야 합니다. 100만 명이 있으면 운이 나쁠 때 100만 번이나 비교해야 하죠. 😵 이름표로 찾는 그릇들은 훨씬 똑똑한 방법을 씁니다. 그런데 그 방법이 **두 가지**예요!  
 
-<p align="center"><img src="/_preview/cpp14_1_find.png" alt="tree_vs_hash"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1LUJdcHifLdP7qkSK-2Oc0oMZpR0Q3iUM" alt="tree_vs_hash"></p>
 
 - `std::map`은 **업다운 게임**입니다. "가운데보다 앞이야, 뒤야?"를 물어보면서 후보를 반씩 줄여나가요. 100만 개가 있어도 **20번 정도**만 물어보면 찾습니다. 이 모양이 가지가 갈라지는 나무 같아서 `트리(Tree)`라고 불러요. 🌳
 - `std::unordered_map`은 **번호가 적힌 서랍장**입니다. 이름표를 계산기에 넣으면 서랍 번호가 나오고, 그 서랍만 열어보면 끝! 이 계산을 `해시(Hash)`라고 부릅니다. 🗄️
@@ -296,7 +296,7 @@ C++
 
 중간에 끼워 넣어도 아무도 안 움직이는 그릇은 없을까요? 있습니다! `std::list`는 **기차**처럼 생겼어요. 🚃 각 칸이 앞 칸과 뒤 칸의 위치만 기억하고 있어서, 사이의 **고리만 바꿔 끼우면** 됩니다.  
 
-<p align="center"><img src="/_preview/cpp14_2_insert.png" alt="vector_vs_list"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1eqbPesw4pvosDGZKPVusMY3Wpskp5JQ7" alt="vector_vs_list"></p>
 
 ```cpp
 #include <iostream>
@@ -343,7 +343,7 @@ int main() {
 
 이번 그릇들은 조금 특이합니다. 번호로 꺼낼 수도 없고, 한 바퀴 돌 수도 없어요. **다음에 나올 하나**만 볼 수 있습니다!  
 
-<p align="center"><img src="/_preview/cpp14_3_order.png" alt="stack_queue_pq"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/16B-VhLFp7a5IYF32URgY9_UawfRKB-h4" alt="stack_queue_pq"></p>
 
 - `std::stack` : **접시 쌓기** 🍽️ 마지막에 올린 접시부터 꺼냅니다. (예: `Ctrl + Z` 되돌리기)
 - `std::queue` : **줄 서기** 🧍🧍🧍 먼저 온 사람이 먼저 나갑니다. (예: 프린터 인쇄 순서)
@@ -493,7 +493,7 @@ int main() {
 
 이렇게 다른 이름표가 같은 서랍에 들어가는 것을 `해시 충돌(Hash Collision)`이라고 합니다. 우연히 몇 개 겹치는 것은 괜찮지만, 전부 겹치면 결국 **하나씩 뒤져야** 해요. 그런데 이걸 누군가 **일부러** 한다면?  
 
-<p align="center"><img src="/_preview/cpp14_4_flood.png" alt="hash_flooding"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1_4yD0CtmtDu98PanxTifJOH21S-ntGn3" alt="hash_flooding"></p>
 
 <div class="notice warning">
 
