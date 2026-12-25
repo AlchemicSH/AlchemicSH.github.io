@@ -239,7 +239,7 @@ int main() {
 
 이제 람다의 세 부분을 전부 만나봤습니다! 한눈에 정리하면 이렇게 생겼어요.  
 
-<p align="center"><img src="/_preview/cpp15_1_lambda.png" alt="lambda_parts"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1ipoXQ83ItVsKGqpotSJixmrnzlIzcoRJ" alt="lambda_parts"></p>
 
 만약 `[cut]`을 `[]`로 비워두면 "`cut`은 챙겨오지 않았는데요?"라면서 컴파일 에러가 납니다.  
 
@@ -358,7 +358,7 @@ erase 다음: 2개
 
 `remove`를 했는데 **여전히 4개**입니다! 🤔 사실 `std::remove`는 지우는 기능이 아니라, **남길 것들을 앞으로 모으는** 기능이에요.  
 
-<p align="center"><img src="/_preview/cpp15_2_remove.png" alt="remove_erase"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1c7sMafyMxmpb-mb2fT6M0qEEKYuYDCQZ" alt="remove_erase"></p>
 
 왜 이렇게 불편하게 만들었을까요? 알고리즘은 반복자라는 **손가락만** 받았기 때문입니다. 손가락으로 칸의 값을 바꿀 수는 있지만, 그릇의 크기를 줄이는 것은 **그릇 자신**만 할 수 있거든요. 그래서 `remove`는 "여기부터는 필요 없는 칸이에요!" 하고 위치를 알려주고, 진짜로 잘라내는 일은 `erase()`가 합니다.  
 
@@ -430,7 +430,7 @@ int main() {
 
 실행 결과를 일부러 적지 않았습니다. 이 프로그램은 **무슨 일이 일어날지 모르는** 코드거든요! 💥 멀쩡해 보일 수도 있고, 갑자기 죽을 수도 있습니다. `>`에 `=` 하나를 더 붙였을 뿐인데 말이죠.  
 
-<p align="center"><img src="/_preview/cpp15_3_compare.png" alt="bad_comparator"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1YI8NGJXta3XF141ui30iO-X5BeciMsJS" alt="bad_comparator"></p>
 
 80점인 두 사람에게 "당신이 반드시 앞인가요?"라고 물었더니 **둘 다** "네!"라고 대답합니다. 서로 자기가 먼저라고 우기는 거예요. 😤 `std::sort`는 규칙이 **앞뒤가 맞는다고 믿고** 달리기 때문에, 이런 거짓말을 들으면 멈춰야 할 곳을 지나쳐서 `vector` **바깥의 메모리까지** 건드릴 수 있습니다.  
 
