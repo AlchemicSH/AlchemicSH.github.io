@@ -25,7 +25,7 @@ struct Car {
 };
 
 int main() {
-	const std::vector<Car> cars = {{"Avante", 60}, {"Sonata", 80}, {"Ioniq", 100}};
+	const std::vector<Car> cars = {{"Avante", 60}, {"Ioniq", 100}};
 
 	for (const auto& [name, speed] : cars) {
 		std::cout << name << ": " << speed << "km/h" << '\n';
@@ -37,7 +37,6 @@ int main() {
 ```
 [실행 결과]
 Avante: 60km/h
-Sonata: 80km/h
 Ioniq: 100km/h
 ```
 
@@ -141,13 +140,15 @@ public:
 		delete[] data;
 	}
 
-	SensorBuffer(const SensorBuffer&) = delete;                // 복사는 금지
+	// 복사는 금지
+	SensorBuffer(const SensorBuffer&) = delete;
 	SensorBuffer& operator=(const SensorBuffer&) = delete;
 
-	SensorBuffer(SensorBuffer&& other) noexcept                // 이동 생성자
-		: count(other.count), data(other.data) {               // 1. 짐을 넘겨받고
+	// 이동 생성자
+	SensorBuffer(SensorBuffer&& other) noexcept
+		: count(other.count), data(other.data) {   // 1. 넘겨받고
 		other.count = 0;
-		other.data = nullptr;                                  // 2. 원래 주인은 빈손으로!
+		other.data = nullptr;      // 2. 원래 주인은 빈손으로!
 	}
 
 	int size() const {
@@ -193,14 +194,16 @@ class Promised {
 public:
 	Promised() {}
 	Promised(const Promised&) { std::cout << "복사 "; }
-	Promised(Promised&&) noexcept { std::cout << "이동 "; }    // 약속함!
+	// 약속함!
+	Promised(Promised&&) noexcept { std::cout << "이동 "; }
 };
 
 class NotPromised {
 public:
 	NotPromised() {}
 	NotPromised(const NotPromised&) { std::cout << "복사 "; }
-	NotPromised(NotPromised&&) { std::cout << "이동 "; }       // 약속 안 함
+	// 약속 안 함
+	NotPromised(NotPromised&&) { std::cout << "이동 "; }
 };
 
 int main() {
