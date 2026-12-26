@@ -212,7 +212,7 @@
 .crp .act .tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(330px,78vw);padding:10px 12px;border-radius:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:14px;line-height:1.5;font-weight:400;white-space:normal}
 .crp .act .tip b{display:block;margin-bottom:3px}.crp .act:hover .tip,.crp .act:focus .tip,.crp .act:focus-within .tip{display:block}
 .crp .refpop{position:absolute;z-index:50;padding:14px 16px;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:14.5px;line-height:1.6}
-.crp .refpop .rph{display:block;margin-bottom:6px;font-size:15px}.crp .refpop .rpb{max-height:260px;overflow:auto;color:var(--ink)}.crp .refpop small{display:block;color:var(--muted);margin-top:6px}.crp .refpop .rpgo{display:inline-block;margin-top:10px;font-weight:700;color:var(--pink);text-decoration:none}
+.crp .refpop .rph{display:block;margin-bottom:6px;font-size:15px}.crp .refpop .rpb{max-height:max(130px,min(260px,50vh - 195px));overflow:auto;color:var(--ink)}.crp .refpop small{display:block;color:var(--muted);margin-top:6px}.crp .refpop .rps{display:block;margin-top:8px}.crp .lq[data-x][tabindex]{cursor:help}.crp .rpgo{display:inline-block;margin-top:10px;font-weight:700;color:var(--pink);text-decoration:none}
 @media(prefers-reduced-motion:reduce){.crp *{transition:none!important}}
 .crp .gsec{margin:22px 0 10px;font-size:19px}
 .crp .gsub{color:var(--muted);font-size:14.5px;margin:-4px 0 12px}
