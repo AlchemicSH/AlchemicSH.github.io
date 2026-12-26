@@ -1,7 +1,7 @@
 ---
 title: "[CWE] 00. What is CWE?"
 description: "보안 뉴스에 꼭 나오는 CWE-79, CWE-787 같은 번호의 정체! CVE와는 뭐가 다른지, 왜 CWE-1은 약점이 아닌지, 957개의 약점이 어떻게 정리되어 있는지, 그리고 2026년 가장 위험한 약점 TOP 25까지. CWE 전체 해설 시리즈의 첫걸음입니다."
-date: 2026-12-26
+date: 2026-12-27
 category: Security
 subcategory: CWE
 tags: [CWE, Security]
@@ -32,7 +32,7 @@ CWE는 미국의 비영리 기관인 `MITRE(마이터)`가 관리합니다. 1999
 
 이름이 비슷해서 정말 많이 헷갈리는 짝꿍이 있습니다. 바로 `CVE(Common Vulnerabilities and Exposures)`입니다.  
 
-<p align="center"><img src="/_preview/cwe00_1_cwe_cve.png" alt="cwe_vs_cve"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1DEAeaxN7whlJD0s8bmMKDC7uP13Mw-Vl" alt="cwe_vs_cve"></p>
 
 - `CWE` 👉 **실수의 종류**입니다. "문을 안 잠그고 외출하는 실수"처럼요.
 - `CVE` 👉 **실제로 일어난 사건 하나**입니다. "○○아파트 101호가 문을 안 잠갔음"처럼요.
@@ -66,7 +66,7 @@ CWE 번호는 약점에만 붙는 것이 아니라서 그렇습니다. 2026년 1
 
 957개의 약점은 그냥 나열된 것이 아니라 **가족 관계**로 연결되어 있습니다. 동물을 "동물 👉 포유류 👉 개 👉 진돗개"처럼 점점 자세하게 나누는 것과 똑같아요! 🐶  
 
-<p align="center"><img src="/_preview/cwe00_2_tree.png" alt="cwe_tree"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1O3XDvfIQysGo7X4fLl1OWfzFa42B0kF5" alt="cwe_tree"></p>
 
 - `Pillar(기둥)` 👉 가장 큰 덩어리입니다. 너무 넓어서 이것만으로는 무슨 실수인지 알기 어려워요.
 - `Class(클래스)` 👉 조금 좁혀졌지만, 아직 특정 언어나 기술에 묶이지 않은 설명입니다.
