@@ -29,7 +29,7 @@ export const skills = [
 export const experience: TimelineItem[] = [
   {
     period: 'Jul 2025 — Now', tag: 'work',
-    title: 'Senior Research Engineer', org: 'Fescaro Co.', url: 'https://www.fescaro.com',
+    title: 'Senior Research Engineer', org: 'Fescaro Co., Ltd.', url: 'https://www.fescaro.com',
     details: [
       'Cybersecurity Consulting for Certification Audit Readiness (Automotive): UNECE R155 (CSMS) & R156 (SUMS), ISO/SAE 21434',
       'EU Cyber Resilience Act (CRA) Compliance Consulting',
