@@ -234,7 +234,7 @@ print(a + b)
 
 이유는 간단합니다. `input()`은 무엇을 입력하든 **항상 글자(문자열)** 로 돌려주거든요. 숫자 10이 아니라 글자 `"10"`이 들어왔으니, `"10"`과 `"20"`을 이어 붙인 `"1020"`이 된 거예요.  
 
-<p align="center"><img src="/_preview/python02_1_input.png" alt="input_is_string"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1DtJaeOQn63ohfX2M3mxWL8BHZ617a9l4" alt="input_is_string"></p>
 
 숫자로 계산하고 싶다면 `int()`로 감싸서 **숫자로 바꿔주면** 됩니다.  
 
@@ -351,7 +351,7 @@ print("정답인가요?", guess == answer)
 
 숫자 대신 `answer`라고 입력했더니 **정답 처리**됐습니다! 😱 `eval()`이 `answer`를 코드로 실행해서, 숨겨둔 정답 42를 그대로 꺼내줬기 때문이에요. (`==`는 "두 값이 같은가요?"라고 묻는 기호입니다. 04편에서 배워요!)  
 
-<p align="center"><img src="/_preview/python02_2_eval.png" alt="eval_vs_int"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/126f3Ag2wOp4MTeSHdFhhUYsYMAODyH2C" alt="eval_vs_int"></p>
 
 <div class="notice warning">
 
