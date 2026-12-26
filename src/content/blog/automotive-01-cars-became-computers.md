@@ -108,13 +108,13 @@ CAN은 **단체 채팅방**과 비슷합니다. 위 그림의 오른쪽처럼 EC
 
 ### 0x04 - 1. The Door the Law Asked For
 
-운전석 아래쪽을 보면 작은 단자가 하나 숨어있습니다. 정비소에서 진단기를 꽂는 `OBD-II` 단자예요. 원래는 **배출가스 부품이 고장 났는지** 쉽게 확인하려고 만든 것입니다. 미국에서는 1996년부터 승용차에 의무가 되었고, 운전대에서 약 60cm 안에 있어야 한다는 위치 규칙까지 있습니다. 2008년부터는 미국에서 파는 모든 차가 이 단자에서 CAN 방식으로 말하게 되었고요 [5].  
+운전석 아래쪽을 보면 작은 단자가 하나 숨어있습니다. 정비소에서 진단기를 꽂는 `OBD-II` 단자예요. 원래는 **배출가스 부품이 고장 났는지** 쉽게 확인하려고 만든 것입니다. 미국에서는 1996년부터 승용차에 의무가 되었고 [5], 2008년식부터는 승용차가 이 단자에서 진단기와 대화할 때 CAN 방식을 쓰도록 정해졌습니다 [6].  
 
 환경과 정비를 위해서는 정말 고마운 규칙입니다. 하지만 보안의 눈으로 보면, **거의 모든 차의 비슷한 자리에, 똑같이 생긴 문이 하나씩 생긴** 셈이기도 합니다. 🔌  
 
 ### 0x04 - 2. The Door Without a Wire
 
-같은 1996년, GM은 캐딜락에 `온스타(OnStar)`라는 서비스를 내놓았습니다. 자동차가 통신망으로 상담 센터와 연결되는 서비스였는데요, 에어백이 터지면 센터에 자동으로 알리고 차 문까지 원격으로 열어주는 기능으로 발전했습니다 [6].  
+같은 1996년, GM은 캐딜락에 `온스타(OnStar)`라는 서비스를 내놓았습니다. 자동차가 통신망으로 상담 센터와 연결되는 서비스였는데요, 에어백이 터지면 센터에 자동으로 알리고 차 문까지 원격으로 열어주는 기능으로 발전했습니다 [7].  
 
 사고가 났을 때 목숨을 구할 수 있는 멋진 기능입니다. 그런데 뒤집어 보면, 이제 **멀리서 보낸 신호가 자동차를 움직일 수 있게 되었다**는 뜻이기도 합니다. 자동차가 드디어 바깥세상과 이어진 거죠. 📡  
 
@@ -133,8 +133,8 @@ CAN은 **단체 채팅방**과 비슷합니다. 위 그림의 오른쪽처럼 EC
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-2015년, 미국 캘리포니아대 샌디에이고(UCSD) 연구팀은 OBD-II 단자에 꽂아두는 작은 통신 장치를 살펴봤습니다. 운전 습관을 기록해서 보험료를 정하는 데 쓰이던 장치였어요 [7]. <br><br>
-그런데 이 장치는 **문자 메시지로 명령**을 받을 수 있었고, 업데이트 파일이 진짜인지도 확인하지 않았습니다 [8]. 연구팀은 문자를 보내 2013년형 쉐보레 콜벳의 와이퍼를 움직이고, 저속에서 브레이크를 걸거나 듣지 않게 만들었습니다 [9]. 연구팀이 미리 알린 덕분에 업체는 수정 프로그램을 배포했다고 밝혔습니다 [9]. <br><br>
+2015년, 미국 캘리포니아대 샌디에이고(UCSD) 연구팀은 OBD-II 단자에 꽂아두는 작은 통신 장치를 살펴봤습니다. 운전 습관을 기록해서 보험료를 정하는 데 쓰이던 장치였어요 [8]. <br><br>
+그런데 이 장치는 **문자 메시지로 명령**을 받을 수 있었고, 업데이트 파일이 진짜인지도 확인하지 않았습니다 [9]. 연구팀은 문자를 보내 2013년형 쉐보레 콜벳의 와이퍼를 움직이고, 저속에서 브레이크를 걸거나 듣지 않게 만들었습니다 [10]. 연구팀이 미리 알린 덕분에 업체는 수정 프로그램을 배포했다고 밝혔습니다 [10]. <br><br>
 콜벳을 만든 회사의 부품이 아니라, **나중에 꽂은 작은 장치 하나**가 문을 열어준 것입니다. <br>
 👉 OBD-II 단자에 꽂는 기기는 믿을 수 있는 제품만 쓰고, 다 썼으면 뽑아두세요! 🔌
 
@@ -167,9 +167,10 @@ CAN은 **단체 채팅방**과 비슷합니다. 위 그림의 오른쪽처럼 EC
 [3] CAN in Automation, "History of CAN technology," *CiA*. [Online]. Available: https://www.can-cia.org/can-knowledge/history-of-can-technology<br>
 [4] R. N. Charette, "How Software Is Eating the Car," *IEEE Spectrum*, Jun. 7, 2021. [Online]. Available: https://spectrum.ieee.org/cars-that-think/transportation/advanced-cars/software-eating-car<br>
 [5] "On-board diagnostics," *Wikipedia*. [Online]. Available: https://en.wikipedia.org/wiki/On-board_diagnostics<br>
-[6] "OnStar System Puts Telematics On The Map," *Electronic Design*. [Online]. Available: https://www.electronicdesign.com/technologies/communications/article/21772352/onstar-system-puts-telematics-on-the-map<br>
-[7] I. Foster, A. Prudhomme, K. Koscher, and S. Savage, "Fast and Vulnerable: A Story of Telematic Failures," in *Proc. 9th USENIX Workshop on Offensive Technologies (WOOT)*, 2015. [Online]. Available: https://www.usenix.org/conference/woot15/workshop-program/presentation/foster<br>
-[8] A. Colyer, "Fast and Vulnerable: A Story of Telematic Failures," *the morning paper*, Dec. 3, 2015. [Online]. Available: https://blog.acolyer.org/2015/12/03/fast-and-vulnerable/<br>
-[9] R. Millman, "Security researchers hack a Corvette using text message," *ITPro*, Aug. 13, 2015. [Online]. Available: https://www.itpro.com/security/25136/security-researchers-hack-a-corvette-using-text-message
+[6] U.S. EPA, "On-board diagnostics for vehicles less than or equal to 14,000 pounds GVWR," *Code of Federal Regulations*, Title 40, § 86.1806-05, 2011. [Online]. Available: https://www.govinfo.gov/content/pkg/CFR-2011-title40-vol19/pdf/CFR-2011-title40-vol19-sec86-1806-05.pdf<br>
+[7] "OnStar System Puts Telematics On The Map," *Electronic Design*. [Online]. Available: https://www.electronicdesign.com/technologies/communications/article/21772352/onstar-system-puts-telematics-on-the-map<br>
+[8] I. Foster, A. Prudhomme, K. Koscher, and S. Savage, "Fast and Vulnerable: A Story of Telematic Failures," in *Proc. 9th USENIX Workshop on Offensive Technologies (WOOT)*, 2015. [Online]. Available: https://www.usenix.org/conference/woot15/workshop-program/presentation/foster<br>
+[9] A. Colyer, "Fast and Vulnerable: A Story of Telematic Failures," *the morning paper*, Dec. 3, 2015. [Online]. Available: https://blog.acolyer.org/2015/12/03/fast-and-vulnerable/<br>
+[10] R. Millman, "Security researchers hack a Corvette using text message," *ITPro*, Aug. 13, 2015. [Online]. Available: https://www.itpro.com/security/25136/security-researchers-hack-a-corvette-using-text-message
 
 </div>
