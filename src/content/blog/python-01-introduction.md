@@ -36,7 +36,7 @@ print("hello world!")
 
 Python이 걸어온 길을 한눈에 정리해보면 이렇습니다!  
 
-<p align="center"><img src="/_preview/python01_1_history.png" alt="History_of_Python"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1aiJNz3mdAMPvBavXa73bPRb-ABpSSkSz" alt="History_of_Python"></p>
 
 여기서 꼭 기억할 것은 `Python 2`와 `Python 3`의 차이입니다. 2008년에 나온 Python 3은 언어를 깔끔하게 다시 다듬으면서, 일부러 Python 2와 **호환되지 않게** 만들어졌어요 [3]. 그래서 Python 2 코드는 Python 3에서 그대로 실행되지 않을 수 있습니다.  
 
@@ -73,7 +73,7 @@ C 언어 시리즈 01편에서, 우리가 쓴 코드를 컴퓨터가 읽을 수 
 - 📖 **컴파일러는 번역가** : 책 한 권을 전부 번역해서 새 책(`.exe`)으로 만들어줍니다. 만드는 데 시간이 걸리지만, 한번 만들어두면 빠르게 읽을 수 있어요.
 - 🗣️ **인터프리터는 통역사** : 옆에서 한 문장씩 바로바로 통역해줍니다. 기다릴 필요 없이 시작할 수 있지만, 읽을 때마다 통역사가 옆에 있어야 해요.
 
-<p align="center"><img src="/_preview/python01_2_run.png" alt="compiler_vs_interpreter"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1flK1_wRcLRpj18tYLdqk_AOPT9SGx1Iy" alt="compiler_vs_interpreter"></p>
 
 (조금 더 정확히 말하면, Python도 실행하기 전에 코드를 `바이트코드(Bytecode)`라는 중간 단계의 언어로 한번 바꾼 다음 [6], 그것을 하나씩 실행합니다. 통역사가 말하기 전에 책을 쓱 훑어보며 자기만의 메모를 만드는 셈이죠! 📝)  
 
@@ -320,7 +320,7 @@ C++ 시리즈는 "메모리 안전 언어도 함께 고민해보기!"라는 이�
 
 </div>
 
-<p align="center"><img src="/_preview/python01_3_layers.png" alt="python_layers"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1Ob4Vn_X7p78CYuTjt6QMieqgE8xerVjM" alt="python_layers"></p>
 
 그리고 메모리가 안전하다고 해서 **모든 것**이 안전한 것도 아닙니다. 비밀번호를 코드에 적어두거나, 사용자의 입력을 그대로 믿는 실수는 어떤 언어에서든 위험하거든요. 이번 시리즈에서도 매 편 보안 한 스푼과 함께 하나씩 알아보겠습니다!  
 
