@@ -62,6 +62,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 img { max-width: 100%; height: auto; }
 code, kbd, pre { font-family: var(--font-mono); }
+/* 코드 글꼴의 합자(>= 가 ≥ 로 보이는 것 등)를 꺼서 입력할 문자 그대로 보이게 */
+code, kbd, pre, pre * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 ::selection { background: var(--accent); color: #fff; }
 
 .container { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
@@ -178,6 +180,12 @@ code, kbd, pre { font-family: var(--font-mono); }
 }
 .prose .notice > :first-child { margin-top: 0; }
 .prose .notice > :last-child { margin-bottom: 0; }
+/* 글 끝의 참고 문헌(References) 목록 */
+.prose .references {
+  font-size: .88em; line-height: 1.7; color: var(--muted, inherit);
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.prose .references a { overflow-wrap: anywhere; }
 .prose p[align='center'] { text-align: center; }
 .prose td img { display: block; margin: 0 auto; }
 .prose blockquote > p { margin: 0; }

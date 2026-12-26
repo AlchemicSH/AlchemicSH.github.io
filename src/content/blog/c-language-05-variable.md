@@ -202,7 +202,7 @@ age 변수의 크기: 4 바이트
 
 즉, `age`라는 상자는 `000000F1A27FFB9C`번지에 있고, 크기는 `4바이트`이며, 안에는 `27`이 들어있다는 뜻입니다! 이렇게 변수 하나에는 **이름, 값, 주소, 크기** 이렇게 네 가지 정보가 함께 있다는 것을 기억해두세요! 😎  
 
-(주소와 `&`, 그리고 무시무시한(?) `포인터(Pointer)`는 뒤에서 아주 자세히 다룰 예정입니다! 🙋‍♂️)  
+(주소와 `&`, 그리고 무시무시한(?) `포인터(Pointer)`는 13편에서 아주 자세히 다룹니다! 🙋‍♂️)  
 
 ### 0x03 - 2. Uninitialized Variable
 
@@ -239,7 +239,8 @@ uninit.c:6:9: warning: 'score' is used uninitialized [-Wuninitialized]
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-초기화하지 않은 변수는 단순한 버그로 끝나지 않고, 실제로 **보안 취약점**이 되기도 합니다. 메모리에 남아있던 이전 데이터(비밀번호나 키 같은 민감한 정보일 수도 있어요!)가 의도치 않게 밖으로 새어 나갈 수 있기 때문이죠. 그래서 보안 코딩 가이드에서도 **"변수는 사용하기 전에 반드시 초기화하라!"** 고 강조합니다. <br>
+초기화하지 않은 변수는 단순한 버그로 끝나지 않고, 실제로 **보안 취약점**이 되기도 합니다. 이런 약점에는 `CWE-457 (초기화되지 않은 변수 사용, Use of Uninitialized Variable)`이라는 공식 번호까지 붙어 있어요 [1]. 메모리에 남아있던 이전 데이터(비밀번호나 키 같은 민감한 정보일 수도 있어요!)가 의도치 않게 밖으로 새어 나갈 수 있기 때문이죠. 실제로 리눅스 커널에서도 초기화되지 않은 메모리 때문에 커널 메모리 내용이 일반 프로그램에게 새어 나간 취약점이 발견된 적이 있습니다 (15편 보안 한 스푼에서 자세히 다룰 `CVE-2016-4486`) [2]. <br><br>
+그래서 보안 코딩 규칙인 `CERT C`에서도 **"초기화되지 않은 메모리를 읽지 마라!"** 고 강조합니다 [3]. <br>
 👉 `int score = 0;` 처럼 선언할 때 바로 초기화하는 습관을 들여봅시다!
 
 </div>
@@ -264,3 +265,13 @@ uninit.c:6:9: warning: 'score' is used uninitialized [-Wuninitialized]
 그래서 다음 포스팅에서는 다양한 상자의 종류, 바로 `자료형(Data Type)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x05. References
+
+<div class="references">
+
+[1] MITRE, "CWE-457: Use of Uninitialized Variable," *Common Weakness Enumeration*. [Online]. Available: https://cwe.mitre.org/data/definitions/457.html<br>
+[2] NIST, "CVE-2016-4486 Detail," *National Vulnerability Database*. [Online]. Available: https://nvd.nist.gov/vuln/detail/CVE-2016-4486<br>
+[3] Carnegie Mellon University SEI, "EXP33-C. Do not read uninitialized memory," *SEI CERT C Coding Standard*. [Online]. Available: https://wiki.sei.cmu.edu/confluence/display/c/EXP33-C.+Do+not+read+uninitialized+memory
+
+</div>

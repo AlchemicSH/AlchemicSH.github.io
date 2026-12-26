@@ -28,7 +28,8 @@ Jekyll 기반 블로그 (여기서는 Minimal Mistakes) 에서 이모지(Emoji)�
 
 ```
 group :jekyll_plugins do
-	gem "jemoji"
+  gem "jemoji"
+end
 ```
 
 위와 같이 `jemoji`를 추가하면 됩니다.  
@@ -38,7 +39,7 @@ group :jekyll_plugins do
 ```
 # Plugins (previously gems:)
 plugins:
-	- jemoji
+  - jemoji
 ```
 
 위와 같이 `plugins:` 부분에 `- jemoji`라고 추가하면 됩니다! 😆😆😆😆😆

@@ -1,10 +1,11 @@
 ---
+import { byNewest } from '../utils/blog';
 // Ctrl+K (Mac은 ⌘K) 로 여는 빠른 검색창. 페이지와 블로그 글을 한 번에 찾아요.
 import { getCollection } from 'astro:content';
 import { NAV } from '../consts';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort(byNewest);
 
 const items = [
   ...NAV.map((n) => ({ type: 'page', title: n.label, href: n.href, hint: n.href })),

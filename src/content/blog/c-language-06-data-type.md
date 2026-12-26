@@ -149,7 +149,7 @@ unsigned int 최댓값: 4294967295
 |:---:|:---:|
 |`int` (= `signed int`)|-2,147,483,648 ~ 2,147,483,647|
 |`unsigned int`|0 ~ 4,294,967,295|
-|`char` (= `signed char`)|-128 ~ 127|
+|`char` (대부분의 PC에서는 `signed char`)|-128 ~ 127|
 |`unsigned char`|0 ~ 255|
 
 나이, 사람 수, 파일 크기처럼 **절대 음수가 될 수 없는 값**을 담을 때 `unsigned`를 사용하면 좋습니다.  
@@ -223,7 +223,7 @@ int main(int argc, char* argv[]) {
 
 같은 상자에 들어있는 값인데, `%c`로 출력하면 `A`, `%d`로 출력하면 `65`가 나옵니다! 그리고 `'A'`에 1을 더하면 `66`, 즉 `'B'`가 되는 것을 확인할 수 있습니다. 문자도 결국 숫자라서 계산이 가능한 것이죠! 😆  
 
-(그래서 `char`에는 `'A'` 같은 영어 문자 하나만 담을 수 있고, `'가'` 같은 한글은 `1 바이트`에 들어가지 않습니다. 한글과 문자열은 나중에 `배열(Array)`을 배울 때 다시 알아보도록 하겠습니다!)  
+(그래서 `char`에는 `'A'` 같은 영어 문자 하나만 담을 수 있고, `'가'` 같은 한글은 `1 바이트`에 들어가지 않습니다. 한글과 문자열은 11편 `문자열(String)`에서 다시 알아보도록 하겠습니다!)  
 
 ## 0x05. Format Specifiers for Data Types
 
@@ -310,9 +310,10 @@ box + 1 = 0
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-오버플로우는 실제로 아주 유명한 보안 취약점의 원인이 됩니다. 이것을 `정수 오버플로우(Integer Overflow)` 취약점이라고 부릅니다. <br>
-예를 들어 "사용자가 보낸 데이터 크기 + 1 만큼 메모리를 준비해줘!" 라는 코드가 있다고 해볼게요. 공격자가 일부러 그 자료형이 담을 수 있는 가장 큰 값을 보내면, +1을 하는 순간 크기가 `0`이 되어버립니다. 결국 아주 작은 공간만 준비된 상태에서 엄청난 양의 데이터가 들어오게 되고, 이것이 다른 메모리까지 덮어써버리는 더 큰 공격으로 이어질 수 있습니다. 😨 <br>
-👉 그래서 계산하기 전에 **"이 값이 상자에 들어갈 수 있는 크기인가?"** 를 항상 확인하는 습관이 중요합니다!
+오버플로우는 실제로 아주 유명한 보안 취약점의 원인이 됩니다. 이것을 `정수 오버플로우(Integer Overflow)` 취약점이라고 부릅니다 [1]. <br>
+예를 들어 "사용자가 보낸 데이터 크기 + 1 만큼 메모리를 준비해줘!" 라는 코드가 있다고 해볼게요. 공격자가 일부러 그 자료형이 담을 수 있는 가장 큰 값을 보내면, +1을 하는 순간 크기가 `0`이 되어버립니다. 결국 아주 작은 공간만 준비된 상태에서 엄청난 양의 데이터가 들어오게 되고, 이것이 다른 메모리까지 덮어써버리는 더 큰 공격으로 이어질 수 있습니다. 😨 <br><br>
+실제로 2002년, 원격 접속 프로그램인 `OpenSSH`에서 사용자가 보낸 응답의 개수를 계산하다가 값이 넘쳐버리는 정수 오버플로우 취약점(`CVE-2002-0639`)이 발견되었습니다. 공격자는 이를 이용해 서버에서 원하는 코드를 실행할 수 있었고, 이 서버 프로그램은 관리자(root) 권한으로 돌아가는 경우가 많아서 특히 위험했습니다 [2]. <br>
+👉 그래서 계산하기 전에 **"이 값이 상자에 들어갈 수 있는 크기인가?"** 를 항상 확인하는 습관이 중요합니다 [3]!
 
 </div>
 
@@ -359,7 +360,7 @@ int16_t  : 2 바이트, temperature = -40
 uint32_t : 4 바이트, can_id = 0x7DF
 ```
 
-이 자료형들은 Windows든 리눅스든, 자동차 ECU든 **어디서나 똑같은 크기**를 보장합니다. 그래서 자동차나 임베디드 분야의 코딩 규칙인 `MISRA C`에서도 `int`, `long` 대신 이렇게 크기가 명확한 자료형을 쓰라고 권장합니다! 👍  
+이 자료형들은 Windows든 리눅스든, 자동차 ECU든 **어디서나 똑같은 크기**를 보장합니다. 그래서 자동차나 임베디드 분야의 코딩 규칙인 `MISRA C`에서도 `int`, `long` 대신 이렇게 크기가 명확한 자료형을 쓰라고 권장합니다 [4]! 👍  
 
 ## 0x08. Conclusion
 
@@ -383,3 +384,14 @@ uint32_t : 4 바이트, can_id = 0x7DF
 다음 포스팅에서는 `연산자(Operator)`에 대해 알아보도록 하겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x09. References
+
+<div class="references">
+
+[1] MITRE, "CWE-190: Integer Overflow or Wraparound," *Common Weakness Enumeration*. [Online]. Available: https://cwe.mitre.org/data/definitions/190.html<br>
+[2] CERT/CC, "OpenSSH vulnerabilities in challenge response handling," *Vulnerability Note VU#369347*, Jun. 26, 2002. [Online]. Available: https://www.kb.cert.org/vuls/id/369347<br>
+[3] Carnegie Mellon University SEI, "INT30-C. Ensure that unsigned integer operations do not wrap," *SEI CERT C Coding Standard*. [Online]. Available: https://wiki.sei.cmu.edu/confluence/display/c/INT30-C.+Ensure+that+unsigned+integer+operations+do+not+wrap<br>
+[4] MISRA, *MISRA C:2012 – Guidelines for the use of the C language in critical systems*, 3rd ed., Nuneaton, UK: HORIBA MIRA, 2013. [Online]. Available: https://misra.org.uk/ (Directive 4.6)
+
+</div>

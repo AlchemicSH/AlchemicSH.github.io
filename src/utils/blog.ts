@@ -4,10 +4,14 @@ import { CATEGORIES } from '../consts';
 
 type Post = CollectionEntry<'blog'>;
 
+/** 최신순 정렬. 날짜가 같으면 파일 이름이 뒤쪽인 글(예: 06편)이 먼저 와요 */
+export const byNewest = (a: Post, b: Post) =>
+  b.data.date.valueOf() - a.data.date.valueOf() || b.id.localeCompare(a.id, undefined, { numeric: true });
+
 /** 공개된(draft 가 아닌) 글을 최신순으로 */
 export async function getPublishedPosts() {
   return (await getCollection('blog', ({ data }) => !data.draft))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+    .sort(byNewest);
 }
 
 /** 카테고리 이름 → 주소용 이름 (예: "Visual Studio 2019" → "visual-studio-2019", "C++" → "cpp", "F.T.Z" → "f-t-z") */
