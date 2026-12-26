@@ -50,8 +50,6 @@ C 언어 포스팅은 [05편 변수](/blog/c-language-05-variable/)부터 이 �
 
 [Visual Studio Code 공식 홈페이지](https://code.visualstudio.com/)에 접속해서 `Download for Windows` 버튼을 눌러 설치 파일을 받습니다.  
 
-<div class="notice warning">📸 [스샷 01] VS Code 홈페이지의 Download for Windows 버튼</div>
-
 ### 0x02 - 2. Installation
 
 다운로드한 설치 파일을 실행하고, 라이선스에 동의한 뒤 `다음`을 눌러 진행합니다.  
@@ -62,11 +60,9 @@ C 언어 포스팅은 [05편 변수](/blog/c-language-05-variable/)부터 이 �
 - `"Code(으)로 열기" 작업을 Windows 탐색기 디렉터리의 상황에 맞는 메뉴에 추가` : 폴더에서 우클릭으로 바로 VS Code 열기!
 - `PATH에 추가` : 터미널에서 `code .` 명령어로 VS Code 열기! (이건 기본으로 체크되어 있어요)
 
-<div class="notice warning">📸 [스샷 02] 설치 마법사의 "추가 작업 선택" 화면 (체크박스들이 다 보이게)</div>
+<div class="notice warning">📸 [스샷 01] 설치 마법사의 "추가 작업 선택" 화면 (체크박스들이 다 보이게)</div>
 
-설치가 끝나고 VS Code를 실행하면 다음과 같은 화면이 나타납니다!  
-
-<div class="notice warning">📸 [스샷 03] VS Code 첫 실행 화면</div>
+설치가 끝나면 VS Code를 한 번 실행해서 잘 열리는지 확인해보세요!  
 
 ### 0x02 - 3. Korean Language Pack (Optional)
 
@@ -88,8 +84,6 @@ Windows에서 `GCC` 컴파일러를 설치하는 방법은 여러 가지가 있�
 
 설치 마지막 화면에서 `Run MSYS2 now`를 체크하고 `Finish`를 누릅니다.  
 
-<div class="notice warning">📸 [스샷 04] MSYS2 설치 경로 화면 (C:\msys64)</div>
-
 ### 0x03 - 2. Install GCC
 
 그러면 까만(?) 터미널 창이 하나 열립니다. 여기에 다음 명령어를 입력합니다.  
@@ -101,8 +95,6 @@ pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
 `pacman`은 MSYS2의 앱 스토어 명령어이고, `-S`는 "설치해줘!", `mingw-w64-ucrt-x86_64-toolchain`은 "GCC 컴파일러 세트"라는 뜻입니다.  
 
 설치할 목록이 나오면 그냥 `Enter`를 눌러 전부 선택하고, `Proceed with installation? [Y/n]`이라고 물어보면 `Y`를 입력합니다. 설치가 끝날 때까지 커피 한 잔 ☕ 하고 오시면 됩니다!  
-
-<div class="notice warning">📸 [스샷 05] MSYS2 터미널에서 pacman 명령어 입력 후 Y 물어보는 화면</div>
 
 ## 0x04. Environment Variable (PATH)
 
@@ -118,9 +110,7 @@ pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
 4. `새로 만들기`를 누르고 `C:\msys64\ucrt64\bin`을 입력합니다.
 5. `확인`을 눌러 열린 창을 모두 닫습니다.
 
-<div class="notice warning">📸 [스샷 06] Windows 검색창에 "환경 변수" 검색한 화면</div>
-
-<div class="notice warning">📸 [스샷 07] 환경 변수 편집 창에 C:\msys64\ucrt64\bin 추가된 화면</div>
+<div class="notice warning">📸 [스샷 02] 환경 변수 편집 창에 C:\msys64\ucrt64\bin 추가된 화면</div>
 
 ### 0x04 - 1. Check GCC
 
@@ -130,9 +120,7 @@ pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
 gcc --version
 ```
 
-다음과 같이 `gcc` 버전 정보가 나오면 성공입니다! 🎉  
-
-<div class="notice warning">📸 [스샷 08] 명령 프롬프트에서 gcc --version 결과 화면</div>
+첫 줄에 `gcc`와 버전 번호가 적힌 정보가 몇 줄 나오면 성공입니다! 🎉  
 
 만약 `'gcc'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는 배치 파일이 아닙니다.` 라는 메시지가 나온다면, Path에 입력한 주소에 오타가 없는지 다시 확인해보세요!  
 
@@ -143,8 +131,6 @@ gcc --version
 VS Code로 돌아와서 왼쪽의 `확장(Extensions)` 아이콘을 누르고 `C/C++`을 검색합니다. 그리고 `Microsoft`가 만든 `C/C++` 확장을 설치합니다. (이름이 비슷한 게 많으니까 꼭 만든 곳이 `Microsoft`인지 확인하세요!)  
 
 이 확장을 설치하면 코드 자동 완성, 오류 표시(빨간 밑줄), 디버깅 같은 편리한 기능을 사용할 수 있습니다.  
-
-<div class="notice warning">📸 [스샷 09] 확장 탭에서 Microsoft C/C++ 확장 검색 화면</div>
 
 ## 0x06. Hello World!
 
@@ -165,8 +151,6 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-<div class="notice warning">📸 [스샷 10] VS Code에서 hello.c 작성한 화면</div>
-
 ### 0x06 - 2. Compile and Run
 
 VS Code 위쪽 메뉴에서 `Terminal` → `New Terminal`을 누르면 아래쪽에 터미널이 열립니다. 여기에 다음 명령어를 차례대로 입력합니다.  
@@ -178,8 +162,6 @@ gcc -Wall -o hello hello.c
 
 - `gcc -Wall -o hello hello.c` : `hello.c`를 컴파일해서 `hello.exe`라는 실행 파일을 만들어줘! (`-Wall`은 경고를 모두 보여달라는 옵션입니다)
 - `.\hello.exe` : 만들어진 실행 파일을 실행해줘!
-
-<div class="notice warning">📸 [스샷 11] VS Code 터미널에서 컴파일하고 실행한 결과 화면</div>
 
 `Hello World!`가 출력되면 개발환경 완성입니다!!! 🎉🎉🎉  
 
@@ -198,7 +180,7 @@ chcp 65001
 .\hello.exe
 ```
 
-<div class="notice warning">📸 [스샷 12] chcp 65001 후 한글이 제대로 나오는 화면</div>
+<div class="notice warning">📸 [스샷 03] VS Code 전체 화면: 위에 hello.c 코드, 아래 터미널에 gcc → chcp 65001 → .\hello.exe 순서로 입력하고 한글까지 제대로 나온 결과</div>
 
 (터미널을 새로 열 때마다 다시 입력해야 하지만, 지금은 이 정도면 충분합니다! 😉)  
 
