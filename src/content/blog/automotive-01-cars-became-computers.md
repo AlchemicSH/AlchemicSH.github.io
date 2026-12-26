@@ -5,7 +5,6 @@ date: 2026-12-27
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, CAN, ECU]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto01_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/18UoJtrUDNhrRSYN7r9d1DLvr08Yyf_Ll" alt="series_map"></p>
 
 앞으로 편마다 이 지도로 이야기가 어디까지 왔는지 보여드릴게요. 어려운 용어는 나올 때마다 풀어서 설명할 테니, 자동차나 보안을 몰라도 괜찮습니다! 😆  
 
@@ -38,7 +37,7 @@ draft: true
 
 그리고 불과 4년 뒤인 1981년, GM이 미국에서 만드는 승용차 전체에서 약 5만 줄의 코드가 엔진을 제어하고 있었습니다 [2].  
 
-<p align="center"><img src="/_preview/auto01_2_history.gif" alt="history"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/185rvZgFMBJP3lx_0Ip-NhclEUqLLLSzH" alt="history"></p>
 
 ## 0x02. Computers Start Talking
 
@@ -59,7 +58,7 @@ ECU가 하나일 때는 문제가 없었습니다. 그런데 엔진, 변속기, 
 
 그래서 보쉬는 1983년에 새로운 통신 방식을 개발하기 시작했고, 1986년 미국 디트로이트에서 열린 자동차 공학회(SAE) 행사에서 세상에 공개했습니다 [3]. 바로 `CAN(Controller Area Network)`입니다!  
 
-<p align="center"><img src="/_preview/auto01_3_bus.gif" alt="can_bus"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1eMYQQPig1Z4nnqUdoCnPL1RbBLmYVFsH" alt="can_bus"></p>
 
 CAN은 **단체 채팅방**과 비슷합니다. 위 그림의 오른쪽처럼 ECU들이 같은 길에 다 같이 연결되어 있어서, 한 명(노란색)이 말하면 모두가 듣습니다. 그리고 각자 자기에게 필요한 말만 골라 듣죠. 이렇게 여럿이 함께 쓰는 통신 길을 `버스(Bus)`라고 부릅니다. 🚌  
 
@@ -91,7 +90,7 @@ CAN은 **단체 채팅방**과 비슷합니다. 위 그림의 오른쪽처럼 EC
 
 이렇게 많은 ECU를 채팅방 하나에 다 넣으면 너무 시끄럽겠죠? 그래서 자동차는 **부서가 나뉜 회사**처럼 만들어집니다. 🏢  
 
-<p align="center"><img src="/_preview/auto01_4_gateway.gif" alt="gateway"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1LNs1SIKY_Y3soSqe37t0uLJmusVy_BDR" alt="gateway"></p>
 
 - **달리기 부서** 👉 엔진, 변속기, 브레이크처럼 안전과 바로 연결된 ECU들
 - **생활 부서** 👉 문 잠금, 창문, 조명처럼 편의를 맡은 ECU들
