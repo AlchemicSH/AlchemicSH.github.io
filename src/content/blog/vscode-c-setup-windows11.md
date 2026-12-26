@@ -1,11 +1,11 @@
 ---
 title: "[VS Code] Windows 11에서 Visual Studio Code로 C 언어 개발환경 만들기"
 description: "VS Code 설치부터 MSYS2(GCC) 설치, 환경 변수 설정, 첫 C 프로그램 실행과 한글 깨짐 해결까지."
-date: 2026-12-15
+date: 2026-12-26
 category: Dev
 subcategory: Visual Studio Code
 tags: [VSCode, C, GCC, MinGW, Windows11]
-draft: true
+draft: false
 ---
 
 <div class="notice">
@@ -60,7 +60,7 @@ C 언어 포스팅은 [05편 변수](/blog/c-language-05-variable/)부터 이 �
 - `"Code(으)로 열기" 작업을 Windows 탐색기 디렉터리의 상황에 맞는 메뉴에 추가` : 폴더에서 우클릭으로 바로 VS Code 열기!
 - `PATH에 추가` : 터미널에서 `code .` 명령어로 VS Code 열기! (이건 기본으로 체크되어 있어요)
 
-<div class="notice warning">📸 [스샷 01] 설치 마법사의 "추가 작업 선택" 화면 (체크박스들이 다 보이게)</div>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1Hx94LcX4q-rVAuswlbOG6-1BGMshXHs3" alt="vscode_install_tasks"></p>
 
 설치가 끝나면 VS Code를 한 번 실행해서 잘 열리는지 확인해보세요!  
 
@@ -110,7 +110,7 @@ pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
 4. `새로 만들기`를 누르고 `C:\msys64\ucrt64\bin`을 입력합니다.
 5. `확인`을 눌러 열린 창을 모두 닫습니다.
 
-<div class="notice warning">📸 [스샷 02] 환경 변수 편집 창에 C:\msys64\ucrt64\bin 추가된 화면</div>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1lOjCpEv3bYlwu1XKpX0I3lM_VBXsF6F0" alt="path_msys64_ucrt64_bin"></p>
 
 ### 0x04 - 1. Check GCC
 
