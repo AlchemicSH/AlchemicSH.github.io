@@ -180,7 +180,12 @@ chcp 65001
 .\hello.exe
 ```
 
-<div class="notice warning">📸 [스샷 03] VS Code 전체 화면: 위에 hello.c 코드, 아래 터미널에 gcc → chcp 65001 → .\hello.exe 순서로 입력하고 한글까지 제대로 나온 결과</div>
+이제 두 줄 모두 제대로 나옵니다! 😆  
+
+```text
+Hello World!
+안녕하세요! C0D3_S 입니다!
+```
 
 (터미널을 새로 열 때마다 다시 입력해야 하지만, 지금은 이 정도면 충분합니다! 😉)  
 
