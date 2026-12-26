@@ -49,6 +49,7 @@ export const ADSENSE = {
 export const CATEGORIES: { name: string; children: string[] }[] = [
   { name: 'Dev', children: ['Visual Studio 2019', 'GitHub Pages'] },
   { name: 'Programming', children: ['C', 'C++', 'Python', 'Rust'] },
+  { name: 'Security', children: ['CWE'] },
   { name: 'WarGame', children: ['F.T.Z', 'Webhacking.kr', 'Reversing.kr', 'pwnable.kr'] },
   { name: 'Notice', children: [] },
 ];
