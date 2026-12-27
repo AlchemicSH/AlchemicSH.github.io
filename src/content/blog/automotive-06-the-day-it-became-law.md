@@ -54,12 +54,14 @@ tags: [Automotive, Security, Regulation, UN R155, CSMS]
 |2016년 말|유엔에 사이버보안 전담팀이 생김 [4]|
 |**2020년 6월 24일**|`UN R155` 채택 [5]|
 |2021년 1월 22일|규정의 효력이 시작됨 [6]|
-|2022년 7월|유럽 연합(EU), **새로 나오는 차종**에 의무 [7]|
-|2024년 7월|유럽 연합(EU), **새로 만드는 모든 차**에 의무 [7]|
+|2022년 7월|유럽 연합(EU), **새로 승인받는 차종**에 의무 [7]|
+|2024년 7월|유럽 연합(EU), **새로 등록하는 모든 새 차**에 의무 [7], [8]|
+
+여기서 헷갈리기 쉬운 점 하나! 2024년 7월부터 **도로 위의 모든 차**에 적용된 것은 아닙니다. 법에 적힌 것은 기준에 맞지 않는 차의 **등록과 판매를 막는 날짜**예요 [8]. 그 전에 이미 등록해서 타고 다니던 차까지 새로 승인을 받아야 하는 것은 아닙니다. 🚗  
 
 이 규정은 연결된 자동차의 사이버보안에 대한 **첫 번째 구속력 있는 국제 규칙**으로 소개되었습니다 [5]. 같은 날 채택된 형제 규정 `UN R156`은 소프트웨어 업데이트를 다루는데, 다음 편의 주인공입니다! 🎬  
 
-(R155는 처음에 주로 승용차, 승합차, 트럭, 버스를 대상으로 출발했고 [7], 지금은 **오토바이**까지 넓어졌습니다 [8]. 유엔의 조약 기록에는 59곳이 참여하고 있다고 나와 있어요 [6]. 2026년 12월 기준입니다.)  
+(R155는 처음에 주로 승용차, 승합차, 트럭, 버스를 대상으로 출발했고 [7], 지금은 **오토바이**까지 넓어졌습니다 [9]. 유엔의 조약 기록에는 59곳이 참여하고 있다고 나와 있어요 [6]. 2026년 12월 기준입니다.)  
 
 ## 0x03. Two Exams
 
@@ -71,27 +73,27 @@ R155의 핵심은 시험이 **두 개**라는 점입니다. 식당에 비유해�
 
 ### 0x03 - 1. Exam One: The Company
 
-첫 번째 시험은 차가 아니라 **회사**가 봅니다. 회사가 사이버보안을 꾸준히 관리할 줄 아는지 보는 거예요. 이 관리 체계를 `CSMS(Cyber Security Management System, 사이버보안 관리 체계)`라고 부릅니다. 이름은 어렵지만 하는 일은 네 가지로 줄일 수 있습니다 [9].  
+첫 번째 시험은 차가 아니라 **회사**가 봅니다. 회사가 사이버보안을 꾸준히 관리할 줄 아는지 보는 거예요. 이 관리 체계를 `CSMS(Cyber Security Management System, 사이버보안 관리 체계)`라고 부릅니다. 이름은 어렵지만 하는 일은 네 가지로 줄일 수 있습니다 [10].  
 
 1. 🔎 **찾기**: 어떤 위험이 있는지 미리 찾아본다.
 2. 🧱 **막기**: 위험의 크기를 따져서 막고, 정말 막히는지 시험한다.
 3. 👀 **지켜보기**: 새로운 공격과 약점이 나오는지 계속 살핀다.
 4. 🚒 **대응하기**: 문제가 생기면 적당한 시간 안에 해결한다.
 
-여기서 정말 중요한 점! 이 일을 **개발할 때, 생산할 때, 그리고 판매한 뒤까지** 해야 합니다 [9]. 예전에는 차를 팔면 끝이라고 생각하기 쉬웠습니다. 이제는 이미 도로를 달리는 차도 계속 지켜봐야 해요. 그리고 부품을 만드는 **협력사**에서 생기는 위험까지 어떻게 관리하는지 보여줘야 합니다 [9].  
+여기서 정말 중요한 점! 이 일을 **개발할 때, 생산할 때, 그리고 판매한 뒤까지** 해야 합니다 [10]. 예전에는 차를 팔면 끝이라고 생각하기 쉬웠습니다. 이제는 이미 도로를 달리는 차도 계속 지켜봐야 해요. 그리고 부품을 만드는 **협력사**에서 생기는 위험까지 어떻게 관리하는지 보여줘야 합니다 [10].  
 
-합격하면 인증서를 받는데, **길어야 3년**짜리입니다. 게다가 적어도 1년에 한 번은 "지난 1년 동안 이런 공격이 있었고, 이렇게 막고 있습니다" 하고 보고해야 합니다. 제대로 하지 않으면 인증서를 잃을 수도 있고요 [9]. 😮  
+합격하면 인증서를 받는데, **길어야 3년**짜리입니다. 게다가 적어도 1년에 한 번은 "지난 1년 동안 이런 공격이 있었고, 이렇게 막고 있습니다" 하고 보고해야 합니다. 제대로 하지 않으면 인증서를 잃을 수도 있고요 [10]. 😮  
 
 ### 0x03 - 2. Exam Two: The Car
 
-회사가 합격했다고 모든 차가 합격은 아닙니다. 차종마다 두 번째 시험을 봐야 해요. 이것을 `형식승인(Type Approval)`이라고 부릅니다. 여기서는 이런 것들을 확인합니다 [9].  
+회사가 합격했다고 모든 차가 합격은 아닙니다. 차종마다 두 번째 시험을 봐야 해요. 이것을 `형식승인(Type Approval)`이라고 부릅니다. 여기서는 이런 것들을 확인합니다 [10].  
 
 - 이 차종의 위험을 **빠짐없이** 찾아봤는가?
 - 찾은 위험을 막을 방법을 차에 넣었는가?
 - 그 방법이 잘 듣는지 **충분히 시험**했는가?
 - 공격을 알아채고, 나중에 조사할 수 있는 기능이 있는가?
 
-준비가 부족하면 승인 기관은 **승인을 거절해야 합니다** [9]. 규정이 의무인 곳에서 승인을 받지 못하면? 그 차는 팔 수 없습니다. "하면 좋은 일"이 **"안 하면 장사를 못 하는 일"** 로 바뀐 순간입니다. ⚖️  
+준비가 부족하면 승인 기관은 **승인을 거절해야 합니다** [10]. 규정이 의무인 곳에서 승인을 받지 못하면? 그 차는 팔 수 없습니다. "하면 좋은 일"이 **"안 하면 장사를 못 하는 일"** 로 바뀐 순간입니다. ⚖️  
 
 ## 0x04. A Rulebook That Reads Like Our Story
 
@@ -101,7 +103,7 @@ R155에는 부속서 5라는 긴 목록이 붙어 있습니다. 자동차 회사
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/15iIlSrmXZj8z5pOGmlSMARNnPyNXBi63" alt="annex_5"></p>
 
-|우리가 만난 이야기|부속서 5에서 가장 가까운 번호 [9]|
+|우리가 만난 이야기|부속서 5에서 가장 가까운 번호 [10]|
 |:---:|:---:|
 |1편: OBD-II에 꽂은 작은 장치|18.3|
 |2편: 이름표 없는 가짜 메시지|4.1|
@@ -114,13 +116,13 @@ R155에는 부속서 5라는 긴 목록이 붙어 있습니다. 자동차 회사
 
 (솔직하게 덧붙이면, 이번에 확인한 유엔 자료에는 "지프 사건 때문에 이 규정을 만들었다"는 말은 없었습니다. 그리고 5편의 사건들은 2016년 닛산 이야기를 빼면 대부분 규정이 나온 **뒤에** 공개된 것이고요. 다만 이런 약점들이 이미 널리 알려져 있었다는 것은 이 목록만 봐도 알 수 있습니다.)  
 
-부속서 5에는 막는 방법도 함께 적혀 있습니다. 예를 들어 가짜 메시지에는 "차는 받은 메시지가 **진짜인지, 바뀌지 않았는지** 확인해야 한다"고 되어 있어요 [9]. 2편에서 CAN에 없다고 했던 바로 그 기능입니다!  
+부속서 5에는 막는 방법도 함께 적혀 있습니다. 예를 들어 가짜 메시지에는 "차는 받은 메시지가 **진짜인지, 바뀌지 않았는지** 확인해야 한다"고 되어 있어요 [10]. 2편에서 CAN에 없다고 했던 바로 그 기능입니다!  
 
 ## 0x05. When the Law Meets the Market
 
 > 법 때문에 단종된 차가 있다고? 🏁
 
-2024년 7월이 다가오자, 유럽에서는 뜻밖의 소식이 이어졌습니다. 포르쉐가 엔진으로 달리는 `마칸(Macan)`과 `718 박스터/카이맨`을 유럽에서 예정보다 일찍 단종하기로 한 것입니다. 새 규정에 맞추려면 **전기 장치의 구조를 다시 개발**해야 하는데, 비용과 시간이 너무 많이 든다는 이유였습니다. 적은 수만 만드는 일부 고성능 모델은 예외였고, 유럽 밖에서는 한동안 더 판매하기로 했어요 [10]. 폭스바겐의 소형차 `업(Up)`과 승합차 `트랜스포터 T6.1`도 비슷한 길을 걸었습니다. 새 규정에 맞추려면 전자 장치의 구조를 완전히 새로 짜야 하고, 차종마다 큰돈이 든다는 이유였습니다 [11].  
+2024년 7월이 다가오자, 유럽에서는 뜻밖의 소식이 이어졌습니다. 포르쉐가 엔진으로 달리는 `마칸(Macan)`과 `718 박스터/카이맨`을 유럽에서 예정보다 일찍 단종하기로 한 것입니다. 새 규정에 맞추려면 **전기 장치의 구조를 다시 개발**해야 하는데, 비용과 시간이 너무 많이 든다는 이유였습니다. 적은 수만 만드는 일부 고성능 모델은 예외였고, 유럽 밖에서는 한동안 더 판매하기로 했어요 [11]. 폭스바겐의 소형차 `업(Up)`과 승합차 `트랜스포터 T6.1`도 비슷한 길을 걸었습니다. 새 규정에 맞추려면 전자 장치의 구조를 완전히 새로 짜야 하고, 차종마다 큰돈이 든다는 이유였습니다 [12].  
 
 집으로 치면, 벽지를 바꾸는 정도가 아니라 **배관부터 다시** 깔아야 했던 셈입니다. 보안은 다 만든 다음에 덧붙이기 어렵고, 처음부터 설계에 넣어야 한다는 말을 이보다 잘 보여주는 사례가 또 있을까요? 🏗️  
 
@@ -166,9 +168,10 @@ R155가 자동차 회사에 가르쳐준 가장 큰 교훈은 이것입니다. *
 [5] "UN Takes the Driver's Seat for International Regulations on Connected and Autonomous Vehicles' Cybersecurity and Software Updates," *Inside Global Tech*, Jul. 30, 2020. [Online]. Available: https://www.insideglobaltech.com/2020/07/30/iot-update-un-takes-the-drivers-seat-for-international-regulations-on-connected-and-autonomous-vehicles-cybersecurity-and-software-updates/<br>
 [6] "UN Regulation No. 155," *United Nations Treaty Collection*, ch. XI-B-16-155. [Online]. Available: https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20XI/XI-B-16-155.en.pdf<br>
 [7] "UN Regulations on Cybersecurity Pave Way for Connected Vehicles," *Forensic*, Jul. 20, 2020. [Online]. Available: https://www.forensicmag.com/566412-UN-Regulations-on-Cybersecurity-Pave-Way-for-Connected-Vehicles<br>
-[8] F. E. Guichard, "Latest regulatory updates in CAV security," presented at an ITU workshop, Sep. 2026. [Online]. Available: https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2026/0907/Documents/session1-1%20Fran%c3%a7ois%20E.%20Guichard.pdf<br>
-[9] "UN Regulation No 155 – Uniform provisions concerning the approval of vehicles with regards to cyber security and cyber security management system [2025/5]," *Official Journal of the European Union*, Jan. 10, 2025. [Online]. Available: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng/pdf<br>
-[10] "Cybersecurity laws kill some petrol Porsche models in EU," *Business Day*, Mar. 26, 2024. [Online]. Available: https://www.businessday.co.za/bd/life/motoring/2024-03-26-cybersecurity-laws-kill-some-petrol-porsche-models-in-eu/<br>
-[11] dpa, "New EU rules make popular cars disappear," *All About Industries*, Apr. 5, 2024. [Online]. Available: https://www.all-about-industries.com/german-vehicle-manufacturers-have-to-withdraw-models-from-the-market-a-2cfefe6be380d115437b6f05eb1f2fc7
+[8] European Union, "Regulation (EU) 2019/2144, Annex II," 2019. [Online]. Available: https://legislation.gov.uk/eur/2019/2144/annexes/data.pdf<br>
+[9] F. E. Guichard, "Latest regulatory updates in CAV security," presented at an ITU workshop, Sep. 2026. [Online]. Available: https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2026/0907/Documents/session1-1%20Fran%c3%a7ois%20E.%20Guichard.pdf<br>
+[10] "UN Regulation No 155 – Uniform provisions concerning the approval of vehicles with regards to cyber security and cyber security management system [2025/5]," *Official Journal of the European Union*, Jan. 10, 2025. [Online]. Available: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng/pdf<br>
+[11] "Cybersecurity laws kill some petrol Porsche models in EU," *Business Day*, Mar. 26, 2024. [Online]. Available: https://www.businessday.co.za/bd/life/motoring/2024-03-26-cybersecurity-laws-kill-some-petrol-porsche-models-in-eu/<br>
+[12] dpa, "New EU rules make popular cars disappear," *All About Industries*, Apr. 5, 2024. [Online]. Available: https://www.all-about-industries.com/german-vehicle-manufacturers-have-to-withdraw-models-from-the-market-a-2cfefe6be380d115437b6f05eb1f2fc7
 
 </div>
