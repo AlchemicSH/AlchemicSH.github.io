@@ -5,7 +5,6 @@ date: 2026-12-27
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, CAN]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto02_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1keE4vLePKRIE1U12S92oyWHSHSr6zKFa" alt="series_map"></p>
 
 ## 0x01. "I Bet There's Something There"
 
@@ -38,7 +37,7 @@ draft: true
 
 그럼 가짜 메시지를 보내면 어떻게 될까요?  
 
-<p align="center"><img src="/_preview/auto02_2_fake.gif" alt="fake_message"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1uTsMzvQAJEfe2FcmLsKGiSEgD3WqgY93" alt="fake_message"></p>
 
 CAN 메시지에는 `번호(ID)`와 `내용(데이터)`, 그리고 전달 중에 깨졌는지 확인하는 `오류 검사(CRC)` 칸 등이 있습니다. 그런데 정작 **보낸 사람을 적는 칸이 없습니다.** 번호는 "이건 속도 소식이야" 하고 내용의 종류를 알려줄 뿐, 누가 보냈는지는 알려주지 않아요. 그래서 번호와 형식만 똑같이 맞추면, 받는 ECU는 진짜와 가짜를 구별할 수 없습니다. 😨  
 
@@ -77,7 +76,7 @@ CAN 메시지에는 `번호(ID)`와 `내용(데이터)`, 그리고 전달 중에
 
 여기까지는 멈춰 있는 차에서도 할 수 있는 실험입니다. 그런데 정말 달리는 중에도 될까요? 연구팀은 확인하기 위해 문 닫은 공항의 활주로를 빌렸습니다 [2].  
 
-<p align="center"><img src="/_preview/auto02_3_runway.gif" alt="runway_test"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1MRWy7CCLnqXTFlI0nJkun6WJMNiW6I0J" alt="runway_test"></p>
 
 실험하는 차에는 노트북을 OBD-II 단자에 연결해두고, 나란히 난 옆길을 달리는 다른 차에서 무선으로 명령을 보냈습니다. 최고 시속 40마일(약 64km)로 달리는 중에도 공격은 통했습니다. 논문은 그 순간을 이렇게 적었습니다. 브레이크 페달을 **아무리 세게 밟아도** 브레이크가 걸리지 않았다고요 [2].  
 
@@ -103,7 +102,7 @@ CAN 메시지에는 `번호(ID)`와 `내용(데이터)`, 그리고 전달 중에
 
 2011년, 같은 연구팀은 **차에 직접 노트북을 꽂지 않고도** 들어가는 방법을 찾아 발표했습니다 [3].  
 
-<p align="center"><img src="/_preview/auto02_4_doors.gif" alt="four_doors"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1bPCw4b9hjUCxkx7QXCPhT2zqwMRKcLm1" alt="four_doors"></p>
 
 - **노래 CD** 🎵 👉 PC에서는 평범하게 재생되는 노래 파일이, 차에서 틀면 CAN 버스에 메시지를 보냈습니다.
 - **블루투스** 📱 👉 차와 연결된 스마트폰이 감염되면, 그 스마트폰을 디딤돌 삼아 차까지 들어갈 수 있었습니다.
