@@ -108,7 +108,7 @@ CAN은 **단체 채팅방**과 비슷합니다. 위 그림의 오른쪽처럼 EC
 
 ### 0x04 - 1. The Door the Law Asked For
 
-운전석 아래쪽을 보면 작은 단자가 하나 숨어있습니다. 정비소에서 진단기를 꽂는 `OBD-II` 단자예요. 원래는 **배출가스 부품이 고장 났는지** 쉽게 확인하려고 만든 것입니다. 미국에서는 1996년부터 승용차에 의무가 되었고 [5], 2008년식부터는 승용차가 이 단자에서 진단기와 대화할 때 CAN 방식을 쓰도록 정해졌습니다 [6].  
+운전석 아래쪽을 보면 작은 단자가 하나 숨어있습니다. 정비소에서 진단기를 꽂는 `OBD-II` 단자예요. 원래는 **배출가스 부품이 고장 났는지** 쉽게 확인하려고 만든 것입니다. 미국에서는 1996년식 승용차부터 의무가 되었고 [5], 2008년식부터는 승용차가 이 단자에서 진단기와 대화할 때 CAN 방식을 쓰도록 정해졌습니다 [6].  
 
 환경과 정비를 위해서는 정말 고마운 규칙입니다. 하지만 보안의 눈으로 보면, **거의 모든 차의 비슷한 자리에, 똑같이 생긴 문이 하나씩 생긴** 셈이기도 합니다. 🔌  
 
@@ -166,7 +166,7 @@ CAN은 **단체 채팅방**과 비슷합니다. 위 그림의 오른쪽처럼 EC
 [2] R. N. Charette, "This Car Runs on Code," *IEEE Spectrum*, Feb. 1, 2009. [Online]. Available: https://spectrum.ieee.org/this-car-runs-on-code<br>
 [3] CAN in Automation, "History of CAN technology," *CiA*. [Online]. Available: https://www.can-cia.org/can-knowledge/history-of-can-technology<br>
 [4] R. N. Charette, "How Software Is Eating the Car," *IEEE Spectrum*, Jun. 7, 2021. [Online]. Available: https://spectrum.ieee.org/cars-that-think/transportation/advanced-cars/software-eating-car<br>
-[5] "On-board diagnostics," *Wikipedia*. [Online]. Available: https://en.wikipedia.org/wiki/On-board_diagnostics<br>
+[5] California Air Resources Board, "On-Board Diagnostic II (OBD II) Systems Fact Sheet," *CARB*. [Online]. Available: https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet<br>
 [6] U.S. EPA, "On-board diagnostics for vehicles less than or equal to 14,000 pounds GVWR," *Code of Federal Regulations*, Title 40, § 86.1806-05, 2011. [Online]. Available: https://www.govinfo.gov/content/pkg/CFR-2011-title40-vol19/pdf/CFR-2011-title40-vol19-sec86-1806-05.pdf<br>
 [7] "OnStar System Puts Telematics On The Map," *Electronic Design*. [Online]. Available: https://www.electronicdesign.com/technologies/communications/article/21772352/onstar-system-puts-telematics-on-the-map<br>
 [8] I. Foster, A. Prudhomme, K. Koscher, and S. Savage, "Fast and Vulnerable: A Story of Telematic Failures," in *Proc. 9th USENIX Workshop on Offensive Technologies (WOOT)*, 2015. [Online]. Available: https://www.usenix.org/conference/woot15/workshop-program/presentation/foster<br>

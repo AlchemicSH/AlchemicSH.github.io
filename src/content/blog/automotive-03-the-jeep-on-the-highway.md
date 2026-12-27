@@ -103,7 +103,7 @@ tags: [Automotive, Security, CAN, Recall]
 
 🔐 **보안 한 스푼!** <br>
 이 사건의 시작은 대단한 기술이 아니라, **쓰지 않는 문 하나를 열어둔 것**이었습니다. 미국 도로교통안전국의 보고서에도 이 포트가 "의도치 않게 열려 있었다"고 적혀 있어요 [9]. <br><br>
-중요한 기능인데 신분 확인이 없는 약점은 [CWE 00편](/blog/cwe-00-introduction/)에서 만난 `CWE-306`과 같은 종류입니다. 2026년 가장 위험한 약점 4위에 올랐던 바로 그 번호죠. 10년이 넘게 지났는데도 여전히 상위권입니다. 😥 <br><br>
+중요한 기능인데 신분 확인이 없는 약점은 [CWE 00편](/blog/cwe-00-introduction/)에서 만난 `CWE-306`과 같은 종류입니다. 2026년 가장 위험한 약점 4위에 올랐던 바로 그 번호죠. 10년이 넘게 지났는데도 아직 사라지지 않은 약점이에요. 😥 <br><br>
 👉 제품을 만들 때는 **"필요한 문만 열고, 나머지는 전부 닫기"** 를 기본으로! 집에서 쓰는 공유기나 IP 카메라도 쓰지 않는 원격 접속 기능은 꺼두세요. 그리고 내 차에 받지 않은 리콜이 있는지도 가끔 확인해보세요! 🚗
 
 </div>
@@ -131,12 +131,12 @@ tags: [Automotive, Security, CAN, Recall]
 
 [1] "The Ghost In The Car May Be A Hacker," *NPR*, Jul. 21, 2015. [Online]. Available: https://www.npr.org/sections/alltechconsidered/2015/07/21/424988397/the-ghost-in-the-car-may-be-a-hacker<br>
 [2] "Hacking researchers kill a car engine on the highway to send a message to automakers," *PBS NewsHour*, Jul. 22, 2015. [Online]. Available: https://www.pbs.org/newshour/show/hacking-researchers-kill-car-engine-highway-send-message-automakers<br>
-[3] B. Schneier, "Remotely Hacking a Car While It's Driving," *Schneier on Security*, Jul. 2015. [Online]. Available: https://www.schneier.com/blog/archives/2015/07/remotely_hackin.html<br>
+[3] B. Schneier, "Remotely Hacking a Car While It's Driving," *Schneier on Security*, Jul. 23, 2015. [Online]. Available: https://www.schneier.com/blog/archives/2015/07/remotely_hackin.html<br>
 [4] C. Miller and C. Valasek, "Remote Exploitation of an Unaltered Passenger Vehicle," white paper, Aug. 2015. [Online]. Available: https://www.ioactive.com/pdfs/IOActive_Remote_Car_Hacking.pdf<br>
 [5] Kaspersky, "Black Hat USA 2015: The full story of how that Jeep was hacked," *Kaspersky Daily*, Aug. 2015. [Online]. Available: https://www.kaspersky.com/blog/blackhat-jeep-cherokee-hack-explained/<br>
 [6] FCA US LLC, "Chronology: Select 2013-2015 Vehicles RA3 RA4," *NHTSA Recall 15V-461*, Jul. 23, 2015. [Online]. Available: https://static.nhtsa.gov/odi/rcl/2015/RMISC-15V461-1264.pdf<br>
-[7] "Automaker Releases Software Update After Hackers Remotely Hijack Car," *SecurityWeek*, Jul. 2015. [Online]. Available: https://www.securityweek.com/automaker-releases-software-update-after-hackers-remotely-hijack-car/<br>
-[8] FCA US LLC, "Part 573 Safety Recall Report 15V-461," *NHTSA*, Jul. 2015. [Online]. Available: https://static.nhtsa.gov/odi/rcl/2015/RCLRPT-15V461-9313.PDF<br>
+[7] "Automaker Releases Software Update After Hackers Remotely Hijack Car," *SecurityWeek*, Jul. 21, 2015. [Online]. Available: https://www.securityweek.com/automaker-releases-software-update-after-hackers-remotely-hijack-car/<br>
+[8] FCA US LLC, "Part 573 Safety Recall Report 15V-461," *NHTSA*, submitted Jul. 13, 2017. [Online]. Available: https://static.nhtsa.gov/odi/rcl/2015/RCLRPT-15V461-9313.PDF<br>
 [9] NHTSA Office of Defects Investigation, "Investigation: RQ 15-004 Close Resume," Jan. 5, 2016. [Online]. Available: https://static.nhtsa.gov/odi/inv/2015/INCLA-RQ15004-9129.PDF
 
 </div>
