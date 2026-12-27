@@ -28,7 +28,7 @@ draft: true
 - 걸리는 시간은 **약 30초**
 - 결과는 차의 위치 확인, 문 열기와 잠그기, 원격 시동, 경적과 라이트 켜기 (차종마다 다름)
 
-2014년식부터 2025년식까지 많은 차종이 표에 올라 있었습니다. 게다가 주인의 이름, 전화번호, 이메일, 집 주소까지 볼 수 있었고요 [1]. 😱  
+2014년식부터 2025년식까지 연식별로 표를 만들어 정리해야 할 만큼 대상이 많았습니다. 게다가 주인의 이름, 전화번호, 이메일, 집 주소까지 볼 수 있었고요 [1]. 😱  
 
 먼저 안심부터 하고 갈까요? 이 약점은 **이미 고쳐졌습니다.** 연구원들은 만든 도구를 공개하지 않았고, 제조사는 이 약점이 실제로 악용된 적은 없다고 확인했습니다 [1].  
 
@@ -85,7 +85,7 @@ draft: true
 
 약 1,600개의 점, 오차는 5미터 이내 [6]. 점 하나는 그냥 위치지만, 1년 치가 모이면 어디에 살고, 어느 병원에 다니고, 누구를 만나는지가 보입니다. **일기장**이나 다름없죠. 📔  
 
-스바루의 대응은 빨랐습니다. 밤 11시 54분에 신고를 받고, 다음 날 오후 4시에 수정을 끝냈습니다. 악용된 흔적은 없었다고 합니다 [6].  
+스바루의 대응은 빨랐습니다. 미국 중부 시간으로 밤 11시 54분에 신고가 들어갔는데, 다음 날 오후 4시에는 수정이 끝나 있었습니다. 악용된 흔적은 없었다고 합니다 [6].  
 
 ### 0x03 - 3. Two Unnamed Brands: admin / admin
 
@@ -110,14 +110,14 @@ draft: true
 
 호텔에 비유하면 쉽습니다. 투숙객이라고 확인된 사람도 **자기 방 문만** 열 수 있어야 하잖아요? 투숙객이기만 하면 모든 방이 열리는 호텔에는 아무도 묵고 싶지 않을 거예요. 🏨  
 
-|사건|빠뜨린 질문|
+|사건|빠뜨린 확인|
 |:---:|:---:|
 |닛산 (2016)|누구인지 묻지 않음|
 |기아 (2024)|진짜 딜러인지 확인하지 않음|
 |스바루 (2024)|비밀번호를 바꾸는 사람이 본인인지 확인하지 않음|
 |이름이 공개되지 않은 두 회사 (2026)|관리자 비밀번호가 처음 값 그대로|
 
-어려운 해킹 기술이 하나도 없다는 것이 보이시나요? 웹사이트를 만드는 사람들이 오래전부터 알던 실수들입니다. 자동차가 인터넷에 연결되면서, **인터넷의 오래된 문제들까지 함께 이어받은** 셈입니다.  
+마지막 사건처럼 꽤 정교한 기술이 함께 쓰인 경우도 있지만, 결정적인 순간에는 늘 **기본적인 확인 하나**가 빠져 있었습니다. 웹사이트를 만드는 사람들이 오래전부터 알던 실수들이죠. 자동차가 인터넷에 연결되면서, **인터넷의 오래된 문제들까지 함께 이어받은** 셈입니다.  
 
 ## 0x05. One Server, Millions of Cars
 
@@ -129,7 +129,7 @@ draft: true
 
 꼭 해커가 들어와야만 문제가 되는 것도 아닙니다. 2024년 말에는 폭스바겐 그룹의 전기차 **약 80만 대**의 이동 데이터가 클라우드에서 노출되어 있었다는 사실이 알려졌습니다. 그중 약 46만 대는 생활이 드러날 만큼 자세한 위치 기록이었고요. 원인은 **설정 실수**였습니다 [8].  
 
-자동차 보안 회사 업스트림(Upstream)이 2025년에 공개된 자동차 보안 사건 494건을 분석한 결과도 비슷한 이야기를 합니다. **92%가 원격**으로 이루어졌고, **67%에서 통신 서비스와 클라우드**가 공격 경로로 쓰였습니다 [9].  
+자동차 보안 회사 업스트림(Upstream)이 2025년에 공개된 자동차와 모빌리티 분야의 보안 사건 494건을 분석한 결과도 비슷한 이야기를 합니다. **92%가 원격**으로 이루어졌고, **67%에서 통신 서비스와 클라우드**가 공격 경로로 쓰였습니다 [9].  
 
 ### 0x05 - 2. The Good News
 
@@ -177,7 +177,7 @@ draft: true
 
 <div class="references">
 
-[1] S. Curry, "Hacking Kia: Remotely Controlling Cars With Just a License Plate," *samcurry.net*, Sep. 2024. [Online]. Available: https://samcurry.net/hacking-kia<br>
+[1] S. Curry, "Hacking Kia: Remotely Controlling Cars With Just a License Plate," *samcurry.net*, Sep. 20, 2024. [Online]. Available: https://samcurry.net/hacking-kia<br>
 [2] T. Hunt, "Controlling vehicle features of Nissan LEAFs across the globe via vulnerable APIs," *troyhunt.com*, Feb. 24, 2016. [Online]. Available: https://www.troyhunt.com/controlling-vehicle-features-of-nissan/<br>
 [3] "Nissan Disables App That Let You (And Everyone Else) Remotely Access Leafs," *IEEE Spectrum*, Feb. 29, 2016. [Online]. Available: https://spectrum.ieee.org/nissan-disables-app-that-let-you-and-everyone-else-remotely-access-leafs<br>
 [4] "Kia dealer portal flaw could let attackers hack millions of cars," *BleepingComputer*, Sep. 26, 2024. [Online]. Available: https://www.bleepingcomputer.com/news/security/kia-dealer-portal-flaw-could-let-attackers-hack-millions-of-cars/<br>
@@ -185,6 +185,6 @@ draft: true
 [6] S. Curry, "Hacking Subaru: Tracking and Controlling Cars via the STARLINK Admin Panel," *samcurry.net*, Jan. 23, 2025. [Online]. Available: https://samcurry.net/hacking-subaru<br>
 [7] "Hacking Two Automakers: ForgeRock Path Confusion, RCE, and Remote Vehicle Access," *samcurry.net*, Nov. 7, 2026. [Online]. Available: https://samcurry.net/forgerock<br>
 [8] "Stored in the cloud: Terabytes of movement data from VW electric cars found," *heise online*, Dec. 2024. [Online]. Available: https://heise.de/-10220700<br>
-[9] Upstream Security, "Ransomware Attacks on Automotive and Smart Mobility More Than Doubled in 2025, According to New Research by Upstream Security," *PR Newswire*, 2026. [Online]. Available: https://www.prnewswire.com/il/news-releases/ransomware-attacks-on-automotive-and-smart-mobility-more-than-doubled-in-2025-according-to-new-research-by-upstream-security-302691468.html
+[9] Upstream Security, "Ransomware Attacks on Automotive and Smart Mobility More Than Doubled in 2025, According to New Research by Upstream Security," *PR Newswire*, Feb. 18, 2026. [Online]. Available: https://www.prnewswire.com/il/news-releases/ransomware-attacks-on-automotive-and-smart-mobility-more-than-doubled-in-2025-according-to-new-research-by-upstream-security-302691468.html
 
 </div>
