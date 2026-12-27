@@ -15,7 +15,7 @@ tags: [FTZ, HackerSchool, Linux, Security]
 
 </div>
 
-<p align="center"><img src="/_preview/ftz02_1_map.gif" alt="level_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1AcLgZEVIaiRp5P-eE9-oKqAWf1j1haGg" alt="level_map"></p>
 
 ## 0x01. Logging In as level2
 
@@ -61,7 +61,7 @@ Level 01의 `ExecuteMe`와 똑같은 모양이죠? `x` 자리에 **`s`(setuid)**
 
 그런데 바로 이 `vi`에 **셸로 빠져나가는 문**이 숨어 있습니다.
 
-<p align="center"><img src="/_preview/ftz02_3_vimode.gif" alt="vi_mode"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1rujvuJbGlE0xxlKxyeRz6ThJPsX6CKAO" alt="vi_mode"></p>
 
 `vi`에서 `ESC`를 눌러 일반 모드로 간 뒤, `:`을 누르면 화면 맨 아래에 명령을 입력할 수 있습니다. 여기서 `!` 뒤에 명령어를 적으면, 그 명령이 **셸에서 그대로 실행**돼요. 편집하던 글을 잠깐 멈추고 다른 명령을 쓰라고 만든 편리한 기능입니다. 그런데 지금 이 `vi`는 `level3`의 사원증을 걸고 있죠? 그러니 여기서 부르는 셸도 `level3`이 됩니다! 😮
 
@@ -69,7 +69,7 @@ Level 01의 `ExecuteMe`와 똑같은 모양이죠? `x` 자리에 **`s`(setuid)**
 
 > 비밀 통로로 나가자! 🚪
 
-<p align="center"><img src="/_preview/ftz02_2_door.gif" alt="secret_door"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1dye10IaWVGI3ar64Qf6g765XwABYKg5U" alt="secret_door"></p>
 
 그럼 직접 열어봅시다. `editor`를 실행하면 `vi`가 뜨고, 거기서 이렇게 입력합니다.
 
