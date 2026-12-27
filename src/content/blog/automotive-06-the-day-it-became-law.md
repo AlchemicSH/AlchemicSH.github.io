@@ -16,7 +16,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto06_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1AGn5D_OKUWy_luNmce2JpZbQYWgJnew4" alt="series_map"></p>
 
 ## 0x01. "A Take-Home Exam for Failing Students"
 
@@ -40,7 +40,7 @@ draft: true
 
 왜 유엔까지 가야 했을까요? 자동차는 **국경을 넘어 팔리는 물건**이기 때문입니다. 나라마다 시험이 다르면 같은 차로 시험을 몇 번이고 다시 봐야 하잖아요. 그래서 1958년에 맺은 협정에서 이렇게 약속했습니다 [3].  
 
-<p align="center"><img src="/_preview/auto06_2_stamp.gif" alt="mutual_recognition"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1V6F6RI6WhBxe8p9MgUDIEZWzy3f8Hg9A" alt="mutual_recognition"></p>
 
 **같은 규정을 쓰는 나라끼리는, 한 나라에서 받은 승인을 서로 인정해주자!** 🤝  
 
@@ -68,7 +68,7 @@ draft: true
 
 R155의 핵심은 시험이 **두 개**라는 점입니다. 식당에 비유해볼게요. 맛있는 요리 한 접시만 보고 합격을 주는 것이 아니라, **주방이 늘 깨끗하게 관리되는지**부터 확인하는 방식입니다. 🍳  
 
-<p align="center"><img src="/_preview/auto06_3_exams.gif" alt="two_exams"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1ag5CtC33IMa9n7UiSn5UzuSNm6cAXCeI" alt="two_exams"></p>
 
 ### 0x03 - 1. Exam One: The Company
 
