@@ -1,7 +1,7 @@
 ---
 title: "[Automotive] 07. The Update That Comes at Night"
 description: "자고 일어나면 차가 새로워져 있는 시대. 그런데 그 업데이트가 가짜라면? 진짜인데 실수가 있다면? 2016년 테슬라, 2023년 리비안, 2025년 지프의 이야기로 무선 업데이트의 두 얼굴을 보고, UN R156이 무엇을 요구하는지 쉽게 풀어봅니다."
-date: 2026-12-27
+date: 2026-12-28
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, Regulation, UN R156, SUMS, OTA]
@@ -38,7 +38,7 @@ draft: true
 
 방금 그 테슬라 이야기에는 뒷이야기가 있습니다. 킨랩은 차 안의 통신망 사이에서 소식을 전해주는 `게이트웨이`의 소프트웨어를 **자기들이 만든 것으로 바꿔치기**했어요. 1편에서 게이트웨이를 회사의 **안내 데스크**에 비유했죠? 안내 직원을 가짜로 바꿔버린 셈이에요. 😱  
 
-어떻게 가능했을까요? 그때 차는 업데이트 파일을 `CRC`라는 숫자로 확인했습니다 [1]. CRC는 파일이 오다가 **깨지지 않았는지** 보는 확인 번호예요. 문제는 계산법이 공개되어 있어서, 누구나 자기 파일에 맞는 번호를 만들 수 있다는 점입니다.  
+어떻게 가능했을까요? 그때도 차는 업데이트 파일을 이것저것 확인했지만, 핵심은 `CRC` 같은 **확인 번호**였습니다 [1]. CRC는 파일이 오다가 **깨지지 않았는지** 보는 확인 번호예요. 문제는 계산법이 공개되어 있어서, 누구나 자기 파일에 맞는 번호를 만들 수 있다는 점입니다.  
 
 택배로 치면 이렇습니다. 📦  
 
@@ -65,7 +65,7 @@ draft: true
 
 ### 0x03 - 1. The Fat Finger
 
-2023년 11월, 전기차 회사 리비안(Rivian)이 업데이트를 보냈는데 화면이 까맣게 꺼지는 차들이 생겼습니다. 이유가 허무했어요. **잘못된 보안 인증서가 든, 잘못된 파일**을 보낸 것입니다. 회사 쪽에서는 손가락이 미끄러진 실수, "팻 핑거(fat finger)"였다고 인정했습니다 [4]. 🫣  
+2023년 11월, 전기차 회사 리비안(Rivian)이 업데이트를 보냈는데 화면이 까맣게 꺼지는 차들이 생겼습니다. 이유가 허무했어요. **잘못된 보안 인증서가 든, 잘못된 파일**을 보낸 것입니다. 리비안 직원은 손가락이 미끄러진 실수, "팻 핑거(fat finger)"였다고 설명했습니다 [4]. 🫣  
 
 그래도 다행인 점이 있습니다. 리비안은 문제를 알고 **90분 안에** 배포를 멈췄고, 피해는 고객의 **약 3%** 에 그쳤습니다. 주행에 꼭 필요한 기능은 따로 떨어져 있어서 차는 계속 달릴 수 있었어요. 그리고 며칠 지나지 않아 이전 상태로 되돌리는 무선 업데이트가 나왔습니다. 다만 정비가 필요한 차도 있을 수 있다고 했어요 [5].  
 
@@ -100,7 +100,7 @@ draft: true
 
 <p align="center"><img src="/_preview/auto07_3_journey.gif" alt="five_promises"></p>
 
-|차가 지켜야 할 약속|R156의 번호 [8]|
+|차가 지켜야 할 약속|R156의 번호 (2021년판) [8]|
 |:---:|:---:|
 |진짜이고 바뀌지 않은 업데이트만 받기|7.2.1.1|
 |설치 전에 목적, 바뀌는 점, 걸리는 시간 등을 알리기|7.2.2.2|
@@ -117,6 +117,8 @@ draft: true
 
 왜 필요할까요? 차는 시험을 통과한 **그 모습**으로 승인을 받습니다. 그런데 업데이트로 내용이 바뀌면, 시험 볼 때의 차와 지금의 차가 다를 수 있잖아요. 번호가 있으면 "이 차에 지금 무엇이 들어있는지"를 확인할 수 있습니다.  
 
+규칙도 업데이트됩니다! 2026년 6월 4일에는 R156의 **개정판(01 시리즈)** 이 효력을 시작했어요. 개정판으로 승인받은 차라면, 이미 등록된 뒤에 업데이트할 때 관련된 승인마다 RXSWIN이 있어야 합니다 [9]. 처음에는 쓸 수도 있고 안 쓸 수도 있던 번호가, 이제 업데이트의 **입장권**이 되어가는 셈입니다. 🎫  
+
 (유럽에서 R156이 적용되는 날짜는 차의 종류와 상황에 따라 R155보다 복잡합니다. 나라별 이야기와 함께 9편에서 정리해보겠습니다!)  
 
 ## 0x05. What If the Key Is Stolen?
@@ -125,16 +127,16 @@ draft: true
 
 여기까지 읽으셨다면 이런 걱정이 들 수 있습니다. "회사의 서버가 통째로 뚫려서, 공격자가 **진짜 도장**을 찍어버리면?" 5편을 보고 나면 충분히 할 만한 걱정이죠!  
 
-그래서 나온 것이 자동차를 위한 업데이트 보안 설계, `업테인(Uptane)`입니다. 생각은 간단해요. **한 곳만 믿지 말자!** 업테인은 업데이트를 책임지는 곳을 둘로 나눕니다 [9].  
+그래서 나온 것이 자동차를 위한 업데이트 보안 설계, `업테인(Uptane)`입니다. 생각은 간단해요. **한 곳만 믿지 말자!** 업테인은 업데이트를 책임지는 곳을 둘로 나눕니다 [10].  
 
 - 🏬 **창고(이미지 저장소)**: 어떤 파일이 진짜인지 서명해둔다. 주로 사람이 관리하고 자주 바뀌지 않는다.
 - 🧭 **안내소(디렉터 저장소)**: 이 차에 무엇을 설치할지 그때그때 알려준다. 주로 자동으로 움직인다.
 
 <p align="center"><img src="/_preview/auto07_4_keepers.gif" alt="uptane"></p>
 
-차는 두 곳의 말이 **서로 맞을 때만** 설치합니다. 은행 금고를 열쇠 두 개로 여는 것과 비슷해요. 안내소 한 곳이 뚫려도, 창고에 없는 가짜 파일은 설치할 수 없습니다. 🏦  
+꼼꼼하게 확인하는 컴퓨터는 두 곳의 말이 **서로 맞을 때만** 설치합니다. (힘이 약한 작은 컴퓨터는 더 간단히 확인하기도 해요 [10].) 은행 금고를 열쇠 두 개로 여는 것과 비슷해요. 안내소 한 곳이 뚫려도, 창고에 없는 가짜 파일은 설치할 수 없습니다. 🏦  
 
-업테인이 막으려는 공격 중에는 이런 것도 있습니다. **진짜지만 낡은 업데이트**를 보내는 것! 서명은 진짜인데, 약점이 있던 옛날 버전으로 되돌려놓는 거죠. 이것을 `롤백 공격(Rollback Attack)`이라고 부릅니다. 업테인은 버전 번호를 확인해서, 더 옛날 것이면 거절하도록 합니다 [9]. ⏪  
+업테인이 막으려는 공격 중에는 이런 것도 있습니다. **진짜지만 낡은 업데이트**를 보내는 것! 서명은 진짜인데, 약점이 있던 옛날 버전으로 되돌려놓는 거죠. 이것을 `롤백 공격(Rollback Attack)`이라고 부릅니다. 업테인은 버전 번호를 확인해서, 더 옛날 것이면 거절하도록 합니다 [10]. ⏪  
 
 (어? 아까는 실패하면 이전 버전으로 되돌리라면서요? 맞습니다! **회사가 정한 안전한 되돌리기**와 **공격자가 시키는 되돌리기**는 다릅니다. 이 둘을 구분하는 것이 진짜 실력이에요. 😎)  
 
@@ -180,6 +182,7 @@ draft: true
 [6] FCA US LLC, "Part 573 Safety Recall Report 25V-710," *NHTSA*, Oct. 17, 2025. [Online]. Available: https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V710-7238.pdf<br>
 [7] B. Hurd, "Jeep Issues Emergency Recall for OTA-Bricked Wrangler 4xes," *The Drive*, Oct. 24, 2025. [Online]. Available: https://www.thedrive.com/news/jeep-issues-emergency-recall-for-ota-bricked-wrangler-4xes<br>
 [8] "UN Regulation No 156 – Uniform provisions concerning the approval of vehicles with regards to software update and software updates management system [2021/388]," *Official Journal of the European Union*, L 82, pp. 60–74, Mar. 9, 2021. [Online]. Available: https://eur-lex.europa.eu/eli/reg/2021/388/oj<br>
-[9] Uptane Alliance, "Uptane Standard for Design and Implementation," ver. 1.0.0. [Online]. Available: https://uptane.org/docs/1.0.0/standard/uptane-standard
+[9] V. Eliasson, "UN R156 01 series: an RXSWIN for every approval you update," *Diadrom*, Oct. 12, 2026. [Online]. Available: https://diadrom.com/insights/un-r156-01-series-rxswin/<br>
+[10] Uptane Alliance, "Uptane Standard," ver. 2.1.0. [Online]. Available: https://uptane.org/docs/2.1.0/standard/uptane-standard
 
 </div>
