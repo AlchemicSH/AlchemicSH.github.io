@@ -15,7 +15,7 @@ tags: [FTZ, HackerSchool, Linux, Security]
 
 </div>
 
-<p align="center"><img src="/_preview/ftz03_1_map.gif" alt="level_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1Y57oFJw6C9-9C591zOWcUZQf5i0A0glF" alt="level_map"></p>
 
 ## 0x01. The Hint Is the Source Code
 
@@ -70,7 +70,7 @@ more hints.
 
 그럼 내가 입력하는 `argv[1]` 자리에 `;`을 몰래 끼워 넣으면 어떻게 될까요? 힌트의 첫 번째 질문, "동시에 여러 명령어를 사용하려면?"의 답이 바로 이것입니다.
 
-<p align="center"><img src="/_preview/ftz03_2_inject.gif" alt="injection"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1naAKANK-T71026kHNehZ4-cui7TyURAq" alt="injection"></p>
 
 내가 `A;my-pass`를 입력하면, 상자 안의 문자열은 이렇게 됩니다.
 
@@ -86,7 +86,7 @@ dig @A;my-pass version.bind chaos txt
 
 여기서 힌트의 두 번째 질문, "문자열 형태로 명령어를 전달하려면?"이 중요해집니다. 그냥 `autodig A;my-pass`라고 치면 안 되거든요.
 
-<p align="center"><img src="/_preview/ftz03_3_quotes.gif" alt="quotes"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1SsFj2utCBUhUQyJ4c41ARdLVA_1bxNaH" alt="quotes"></p>
 
 왜냐하면 `;`는 **지금 내 셸(level3)에서도** 특별한 기호이기 때문입니다. 따옴표 없이 입력하면, 내 셸이 `;`를 먼저 가로채서 "아, `autodig A` 실행하고, 그다음 `my-pass` 실행하라는 거구나" 하고 해석해버려요. 그러면 `my-pass`는 `autodig`과 상관없이 **내 권한(level3)으로** 실행돼서, `level4`가 아니라 `level3`의 비밀번호만 나옵니다. 헛수고죠. 😵
 
