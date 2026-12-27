@@ -165,7 +165,7 @@ tags: [Automotive, Security, Regulation, UN R156, SUMS, OTA]
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1wMdECl2epQkAKn7VmYlB0OcRTdWkh4CX" alt="clapping_01"></p>
 
-이제 우리는 두 개의 규칙을 알게 되었습니다. 그런데 둘 다 "무엇을 해야 하는지"를 주로 말할 뿐, **"어떻게 하는지"** 는 자세히 알려주지 않아요. 자동차를 만드는 수많은 엔지니어들은 월요일 아침에 출근해서 무엇부터 해야 할까요? 다음 포스팅에서는 그 답을 담은 안내서, 국제 표준 **ISO/SAE 21434**를 만나보겠습니다! ╰(*°▽°*)╯  
+이제 우리는 두 개의 규칙을 알게 되었습니다. 그런데 둘 다 "무엇을 해야 하는지"를 주로 말할 뿐, **"어떻게 하는지"** 는 자세히 알려주지 않아요. 자동차를 만드는 수많은 엔지니어들은 무엇부터 해야 할까요? 다음 포스팅에서는 그 답을 담은 안내서, 국제 표준 **ISO/SAE 21434**를 만나보겠습니다! ╰(*°▽°*)╯  
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
 
