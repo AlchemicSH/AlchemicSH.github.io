@@ -47,22 +47,22 @@ draft: true
 
 > 부품에게도 일생이 있다! 👶
 
-ISO/SAE 21434의 가장 큰 특징은 부품의 **일생 전체**를 다룬다는 점입니다. 우리가 만든 가상의 부품, `스마트키 문 열림 장치`의 일생을 따라가 볼게요. 🔑  
+ISO/SAE 21434는 부품의 **일생 전체**를 다룹니다. 우리가 만든 가상의 부품, `스마트키 문 열림 장치`의 일생을 따라가 볼게요. 🔑  
 
 <p align="center"><img src="/_preview/auto08_2_life.gif" alt="life_of_a_part"></p>
 
-|일생|장 번호 [5]|이 시기에 하는 일 [7], [8]|이 시리즈에서 떠오르는 장면|
+|일생|장 번호 [5]|이 시기에 하는 일 [5], [7], [8]|이 시리즈에서 떠오르는 장면|
 |:---:|:---:|:---:|:---:|
 |기획|9장|무엇을 만드는지 정하고, 위험을 찾아 목표를 세운다|4편: 열쇠 신호가 멀리 전달된다면?|
 |개발|10장|목표를 이루는 방법을 넣고, 제대로 됐는지 시험한다|7편: 디지털 서명을 넣자|
 |실제 차로 확인|11장|완성된 차에서 목표가 지켜지는지 본다|2편: 연구팀이 진짜 차로 실험했다|
 |생산|12장|공장에서도 정해진 보안 조치를 지킨다|3편: 필요 없는 문은 닫고 내보내자|
 |운행|13장|사고에 대응하고 업데이트한다|7편: 10일 만에 고친 테슬라|
-|은퇴|14장|지원이 끝남을 알리고, 안전하게 폐기한다|아래 보안 한 스푼에서!|
+|은퇴|14장|지원이 끝남을 알리고, 폐기할 때의 보안도 챙긴다|아래 보안 한 스푼에서!|
 
 (장면 짝짓기는 이해를 돕기 위해 제가 골라본 것이에요. 표준에 이런 사건 이름이 적혀 있는 것은 아닙니다.)  
 
-그리고 일생 내내 옆에서 함께 가는 일들이 있습니다. 회사 전체가 보안을 챙기는 문화와 관리(5장, 6장), 협력사와 역할 나누기(7장), 새로운 약점이 나오는지 **계속 지켜보기**(8장), 그리고 필요할 때마다 꺼내 쓰는 **위험 분석 방법**(15장)이에요 [5].  
+그리고 일생 내내 옆에서 함께 가는 일들이 있습니다. 회사 전체의 보안 문화와 규칙(5장), 그 규칙을 프로젝트마다 적용하는 계획(6장), 협력사와 역할 나누기(7장), 지원이 끝날 때까지 새로운 약점을 **계속 지켜보기**(8장), 그리고 필요할 때마다 꺼내 쓰는 **위험 분석 방법**(15장)이에요 [5].  
 
 15장에 나오는 위험 분석이 바로 그 유명한 `TARA(Threat Analysis and Risk Assessment)`입니다. 자동차 보안을 이야기할 때 빠지지 않는 단어죠! 10편에서 우리가 **직접 손으로** 해볼 거예요. ✍️  
 
@@ -157,7 +157,7 @@ ISO/SAE 21434는 부품의 **은퇴**까지 챙깁니다. 그럼 우리 차는 �
 [5] "ISO/SAE 21434:2021 (preview)," *ANSI Webstore*. [Online]. Available: https://webstore.ansi.org/preview-pages/ISO/preview_ISO%2BSAE%2B21434-2021.pdf<br>
 [6] "SAE Standards News," *SAE Mobilus*, 2020. [Online]. Available: https://saemobilus.sae.org/articles/sae-standards-news-20autp03_06<br>
 [7] "What Is ISO 21434? Automotive Cybersecurity Engineering Explained," *Jama Software*. [Online]. Available: https://www.jamasoftware.com/requirements-management-guide/automotive-engineering/iso-21434/<br>
-[8] "ISO/SAE 21434 Guide," *NHI Management Group*. [Online]. Available: https://nhimg.org/iso-sae-21434-guide<br>
+[8] "ISO/SAE 21434 Guide: Automotive Cybersecurity Engineering," *NHI Mgmt Group*, Oct. 27, 2026. [Online]. Available: https://nhimg.org/iso-sae-21434-guide<br>
 [9] "ISO/SAE 21434:2021 (sample)," *iTeh Standards*. [Online]. Available: https://cdn.standards.iteh.ai/samples/70918/aa7103c3560f406c86ccdbfec4a0d8de/ISO-SAE-21434-2021.pdf<br>
 [10] "ISO/SAE AWI 21434 Road vehicles — Cybersecurity engineering," *ISO*. [Online]. Available: https://www.iso.org/standard/95437.html<br>
 [11] "ISO/SAE PAS 8475 Road vehicles — Cybersecurity assurance levels (CAL) and targeted attack feasibility (TAF)," *ISO*. [Online]. Available: https://www.iso.org/standard/83187.html<br>
