@@ -5,7 +5,6 @@ date: 2026-12-28
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, Regulation, UN R156, SUMS, OTA]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto07_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/18-r752UDJl6s1F7REtkhi3_tdR5wWa9Q" alt="series_map"></p>
 
 ## 0x01. The Night Shift Mechanic
 
@@ -49,7 +48,7 @@ draft: true
 
 그래서 테슬라는 약점만 고치고 끝내지 않았습니다. **회사만 가진 비밀 열쇠로 서명한 소프트웨어만** 설치되도록 `코드 서명(Code Signing)`을 넣었어요 [1], [2].  
 
-<p align="center"><img src="/_preview/auto07_2_seal.gif" alt="code_signing"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1o-ymAn2Nt-uTUeyaCm5l8NUyh_mRRAVO" alt="code_signing"></p>
 
 ### 0x02 - 2. One Lock Is Not the End
 
@@ -98,7 +97,7 @@ draft: true
 
 차도 할 일이 있습니다. 무선 업데이트를 받는 차라면 이런 약속을 지켜야 해요 [8].  
 
-<p align="center"><img src="/_preview/auto07_3_journey.gif" alt="five_promises"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1YyxNsR36XvJCMBO2pDev4ATz9oLOcnZt" alt="five_promises"></p>
 
 |차가 지켜야 할 약속|R156의 번호 (2021년판) [8]|
 |:---:|:---:|
@@ -132,7 +131,7 @@ draft: true
 - 🏬 **창고(이미지 저장소)**: 어떤 파일이 진짜인지 서명해둔다. 주로 사람이 관리하고 자주 바뀌지 않는다.
 - 🧭 **안내소(디렉터 저장소)**: 이 차에 무엇을 설치할지 그때그때 알려준다. 주로 자동으로 움직인다.
 
-<p align="center"><img src="/_preview/auto07_4_keepers.gif" alt="uptane"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/129bjIre0nQcVIEvhFrLt3i9ydhjRW4Ck" alt="uptane"></p>
 
 꼼꼼하게 확인하는 컴퓨터는 두 곳의 말이 **서로 맞을 때만** 설치합니다. (힘이 약한 작은 컴퓨터는 더 간단히 확인하기도 해요 [10].) 은행 금고를 열쇠 두 개로 여는 것과 비슷해요. 안내소 한 곳이 뚫려도, 창고에 없는 가짜 파일은 설치할 수 없습니다. 🏦  
 
