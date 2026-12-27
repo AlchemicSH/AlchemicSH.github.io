@@ -5,7 +5,6 @@ date: 2026-12-27
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, CAN, Keyless]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto04_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1vNduKT1lCt63W36jzKhXkf1osHNBSeuD" alt="series_map"></p>
 
 ## 0x01. The Expert Whose Car Was Stolen
 
@@ -52,7 +51,7 @@ draft: true
 
 ### 0x02 - 2. Two Thieves and a Radio
 
-<p align="center"><img src="/_preview/auto04_2_relay.gif" alt="relay_attack"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1_ky6KUYh0lm7llLHDCkHC_e6t10Z82vo" alt="relay_attack"></p>
 
 도둑 한 명은 차 옆에, 다른 한 명은 집 앞에 섭니다. 그리고 차의 작은 목소리를 받아서 집 앞까지 **그대로 전달**합니다. 식탁 위의 진짜 열쇠는 차가 옆에 있는 줄 알고 성실하게 대답하죠. 이것을 `릴레이 공격(Relay Attack)`이라고 부릅니다. 릴레이 경주에서 바통을 넘기듯 신호를 넘겨주는 거예요. 🏃  
 
@@ -83,7 +82,7 @@ draft: true
 
 장치는 **블루투스 스피커** 속에 숨어 있었습니다. 경찰이 물어봐도 "스피커인데요?" 하면 그만이죠. 부품값은 10달러 정도인데, 이런 도난 장치를 파는 사이트에는 최대 5,000유로짜리까지 올라와 있었습니다 [1]. 💸  
 
-<p align="center"><img src="/_preview/auto04_3_headlight.gif" alt="can_injection"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1XCnR-uPO1SbN39gs21ypP2krvbNsLKQK" alt="can_injection"></p>
 
 헤드라이트가 표적이 된 이유는 간단합니다. 요즘 헤드라이트는 스스로 방향을 바꾸고 고장도 알리는 똑똑한 장치라서 **CAN 버스에 연결**되어 있습니다. 그런데 차 밖에서 손이 닿기도 쉽죠. 도둑에게 필요한 것은 헤드라이트가 아니라, 그 뒤에 있는 **전선**이었습니다 [1].  
 
@@ -122,7 +121,7 @@ draft: true
 
 릴레이 공격은 "신호가 들리면 가까이 있다"는 생각을 노렸습니다. 그렇다면 **진짜 거리**를 재면 되지 않을까요?  
 
-<p align="center"><img src="/_preview/auto04_4_distance.gif" alt="distance_check"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/10UAQpzFamdLhBUUwci1-qRJR8kFPhjDh" alt="distance_check"></p>
 
 전파는 1나노초(10억분의 1초)에 약 30cm를 달립니다. 열쇠가 2미터 앞에 있으면 전파가 갔다 오는 데 약 13나노초, 30미터 밖에 있으면 약 200나노초가 걸려요. 도둑이 신호를 아무리 크게 키워도 **빛보다 빨리 보낼 수는 없습니다.** 거리를 속일 방법이 사라지는 거죠. ⚡  
 
