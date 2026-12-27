@@ -5,7 +5,6 @@ date: 2026-12-27
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, Regulation, UN R155, CSMS]
-draft: true
 ---
 
 <div class="notice">
@@ -100,7 +99,7 @@ R155의 핵심은 시험이 **두 개**라는 점입니다. 식당에 비유해�
 
 R155에는 부속서 5라는 긴 목록이 붙어 있습니다. 자동차 회사가 위험을 찾을 때 **빠뜨리면 안 되는 위협과 약점**을 모아둔 것이에요. 그런데 이 시리즈를 따라오신 분이라면, 목록을 읽다가 깜짝 놀라실 겁니다.  
 
-<p align="center"><img src="/_preview/auto06_4_annex.gif" alt="annex_5"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/15iIlSrmXZj8z5pOGmlSMARNnPyNXBi63" alt="annex_5"></p>
 
 |우리가 만난 이야기|부속서 5에서 가장 가까운 번호 [9]|
 |:---:|:---:|
