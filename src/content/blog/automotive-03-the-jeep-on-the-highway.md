@@ -5,7 +5,6 @@ date: 2026-12-27
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, CAN, Recall]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto03_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/15RG9ehn9kkF8d8OZlwwVb0bPTpYaiW77" alt="series_map"></p>
 
 ## 0x01. 110 km/h on the Highway
 
@@ -24,7 +23,7 @@ draft: true
 
 2015년 여름, 미국 세인트루이스의 고속도로. IT 잡지 와이어드(WIRED)의 기자 앤디 그린버그(Andy Greenberg)가 지프 체로키(Jeep Cherokee)를 시속 70마일(약 110km)로 몰고 있었습니다. 그런데 갑자기 이상한 일이 벌어지기 시작합니다 [1].  
 
-<p align="center"><img src="/_preview/auto03_2_highway.gif" alt="highway"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1iQtTdVI-PDvL7MGiz_yNjCPXR9KzYuAi" alt="highway"></p>
 
 1. 송풍구에서 **찬 바람**이 최대로 쏟아집니다. 🥶
 2. 라디오에서 **음악이 쾅쾅** 울립니다. 손잡이를 돌려도 소리가 줄지 않습니다. 🎵
@@ -47,7 +46,7 @@ draft: true
 
 어떻게 가능했을까요? 한 걸음씩 따라가 봅시다!  
 
-<p align="center"><img src="/_preview/auto03_3_chain.gif" alt="attack_chain"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1oOKAS-u_md6wF1VaFxSD0k_htvULFXMw" alt="attack_chain"></p>
 
 ### 0x02 - 1. The Door Nobody Meant to Open
 
@@ -84,7 +83,7 @@ draft: true
 
 > 그런데, 언제부터 알고 있었을까? 📅
 
-<p align="center"><img src="/_preview/auto03_4_timeline.gif" alt="timeline"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1TV4FfqejHrWIxgbYvPHDQY6LaxOjVWTJ" alt="timeline"></p>
 
 제조사인 피아트 크라이슬러(FCA)가 미국 정부에 낸 기록을 보면, 이 약점은 **2014년 1월**, 외부 업체에 맡긴 모의 해킹에서 이미 발견되었습니다 [6]. 그해 7월부터 새로 만드는 2015년식 차에는 문을 닫는 수정이 들어갔습니다 [6]. 밀러와 발라섹이 제조사에 알린 것은 그보다 뒤인 2014년 10월이었고요 [7].  
 
