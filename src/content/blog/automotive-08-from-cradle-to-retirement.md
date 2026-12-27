@@ -5,7 +5,6 @@ date: 2026-12-28
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, Standard, ISO 21434, TARA]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto08_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1vxJJkyaN1pW3zAD869cTFdUdLDasqp9A" alt="series_map"></p>
 
 ## 0x01. Monday, 9 A.M.
 
@@ -59,7 +58,7 @@ draft: true
 
 차 한 대에는 이런 기능이 아주 많습니다. 기능 하나하나를 꼼꼼히 살핀 결과가 모여서 **차 전체의 안전**이 되는 거예요. 그럼 가상의 차에 들어갈 `스마트키 문 열림 기능`의 일생을 함께 따라가 볼까요? 그림에서 **단계마다 무엇이 나오는지** 눈여겨봐 주세요. 기획 단계에는 아직 차가 없습니다. **문서와 생각**만 있을 뿐이에요! 🔑📄  
 
-<p align="center"><img src="/_preview/auto08_2_life.gif" alt="life_of_a_car_function"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1UE4zEGsZ0Fv-99euXKdUKRXkTzqMz9Ae" alt="life_of_a_car_function"></p>
 
 |일생|표준의 장 이름 [5]|이 시기에 하는 일 [1], [7], [8]|이 시리즈에서 떠오르는 장면|
 |:---:|:---:|:---:|:---:|
@@ -111,7 +110,7 @@ draft: true
 
 ISO/SAE 21434대로 일하면 모든 자물쇠에 **이유**가 따라다닙니다. 스마트키를 예로 들어볼게요.  
 
-<p align="center"><img src="/_preview/auto08_3_vmodel.gif" alt="v_model"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1hrrK-ElPQNZT3q7BwafAQtKzQ8ADKtlA" alt="v_model"></p>
 
 1. **위험**: 가짜 신호로 문이 열릴 수 있다. 😱
 2. **목표**: 허락된 열쇠만 문을 열 수 있어야 한다. 🎯
@@ -135,7 +134,7 @@ ISO/SAE 21434대로 일하면 모든 자물쇠에 **이유**가 따라다닙니�
 
 자동차도 똑같습니다. 자동차 회사와 부품 회사가 서로 "저쪽이 하겠지" 하고 있으면, 중요한 보안 작업이 **틈새로** 떨어집니다.  
 
-<p align="center"><img src="/_preview/auto08_4_gap.gif" alt="interface_agreement"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1tN07AyosJRV96MSjVS3z6P8v3RlPfd1L" alt="interface_agreement"></p>
 
 그래서 7장에서는 두 가지를 이야기합니다. 먼저 협력사가 보안을 할 수 있는 회사인지 **살펴볼 것**. 그리고 누가 무엇을 맡을지 **미리 문서로 약속할 것** [1], [8]. 이 약속 문서를 `사이버보안 인터페이스 계약(Cybersecurity Interface Agreement)`이라고 부릅니다. 이름은 거창하지만, 결국 **조별 과제 역할 분담표**예요! 📋  
 
