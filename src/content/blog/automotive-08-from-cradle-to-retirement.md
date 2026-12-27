@@ -1,0 +1,166 @@
+---
+title: "[Automotive] 08. From Cradle to Retirement"
+description: "법은 '무엇을' 하라고 말합니다. 그럼 월요일 아침, 엔지니어는 무엇부터 해야 할까요? 자동차 사이버보안의 작업 안내서 ISO/SAE 21434를 부품 하나의 일생, 이유를 따라가는 실, 그리고 '그쪽이 하는 줄 알았는데요?'로 쉽게 풀어봅니다."
+date: 2026-12-28
+category: Security
+subcategory: Automotive
+tags: [Automotive, Security, Standard, ISO 21434, TARA]
+draft: true
+---
+
+<div class="notice">
+
+안녕하세요! 🙋‍♂️ C0D3_S 입니다! <br>
+[지난 7편](/blog/automotive-07-the-update-that-comes-at-night/)까지 우리는 두 개의 규칙, `UN R155`와 `UN R156`을 만났습니다. 규칙은 "무엇을 해야 하는지"를 알려줬지만, 끝에 이런 질문이 남았죠. **"그래서 월요일 아침에 뭐부터 하면 돼요?"** ☕ <br>
+본 포스팅에서는 그 답을 담은 자동차 사이버보안의 작업 안내서, `ISO/SAE 21434`를 알아보도록 하겠습니다! 🧭
+
+</div>
+
+<p align="center"><img src="/_preview/auto08_1_map.gif" alt="series_map"></p>
+
+## 0x01. Monday, 9 A.M.
+
+> 법은 읽었는데... 이제 뭐 하지? 😶
+
+### 0x01 - 1. The Law and the Handbook
+
+식당을 떠올려볼까요? 법은 이렇게 말합니다. "음식을 위생적으로 만드세요." 맞는 말이지만, 주방에 처음 들어온 직원에게는 조금 막막합니다. 손은 언제 씻고, 냉장고는 누가 확인하고, 기록은 어디에 남기죠? 그래서 주방에는 **작업 안내서**가 필요합니다. 📒  
+
+자동차 사이버보안에서 그 안내서 역할을 하는 것이 `ISO/SAE 21434`입니다. 정식 이름은 "도로 차량 - 사이버보안 엔지니어링"이고, **2021년 8월 31일**에 나왔습니다 [1].  
+
+|구분|UN R155 (6편)|ISO/SAE 21434|
+|:---:|:---:|:---:|
+|정체|규정|국제 표준|
+|꼭 지켜야 하나?|적용하는 나라에서는 **의무**|그 자체로는 **의무가 아님** [2]|
+|주로 말하는 것|무엇을 보여줘야 하는가|어떤 순서와 방법으로 일하는가|
+|식당으로 치면|위생법|주방 작업 안내서|
+
+의무가 아닌데 왜 중요할까요? R155의 해설 문서가 ISO/SAE 21434를 `CSMS`(회사의 보안 관리 체계)를 갖추는 **한 가지 방법**으로 소개하기 때문입니다 [3]. "저희는 이 안내서대로 일하고 있습니다"라고 하면, 시험관과 말이 훨씬 잘 통하겠죠? 🤝  
+
+### 0x01 - 2. A Common Language
+
+이 안내서는 하늘에서 뚝 떨어지지 않았습니다. 미국 자동차공학회(SAE)는 지프 해킹 다음 해인 **2016년 1월**에 `J3061`이라는 사이버보안 안내서를 냈습니다 [4]. ISO/SAE 21434는 그 책을 대신하면서, 내용과 구성을 **완전히 새로 짠** 것입니다 [5].  
+
+새로 짜는 일에는 82개 단체에서 **100명이 넘는 전문가**가 함께했습니다 [6]. 왜 이렇게 많은 사람이 필요했을까요? 자동차 한 대에는 수많은 회사의 부품이 들어갑니다. 그런데 "위험", "목표", "확인" 같은 말의 뜻이 회사마다 다르면 대화가 안 되잖아요. 그래서 이 표준은 일하는 방법뿐 아니라 **함께 쓰는 말**도 정해줍니다 [5]. 🗣️  
+
+## 0x02. The Life of a Part
+
+> 부품에게도 일생이 있다! 👶
+
+ISO/SAE 21434의 가장 큰 특징은 부품의 **일생 전체**를 다룬다는 점입니다. 우리가 만든 가상의 부품, `스마트키 문 열림 장치`의 일생을 따라가 볼게요. 🔑  
+
+<p align="center"><img src="/_preview/auto08_2_life.gif" alt="life_of_a_part"></p>
+
+|일생|장 번호 [5]|이 시기에 하는 일 [7], [8]|이 시리즈에서 떠오르는 장면|
+|:---:|:---:|:---:|:---:|
+|기획|9장|무엇을 만드는지 정하고, 위험을 찾아 목표를 세운다|4편: 열쇠 신호가 멀리 전달된다면?|
+|개발|10장|목표를 이루는 방법을 넣고, 제대로 됐는지 시험한다|7편: 디지털 서명을 넣자|
+|실제 차로 확인|11장|완성된 차에서 목표가 지켜지는지 본다|2편: 연구팀이 진짜 차로 실험했다|
+|생산|12장|공장에서도 정해진 보안 조치를 지킨다|3편: 필요 없는 문은 닫고 내보내자|
+|운행|13장|사고에 대응하고 업데이트한다|7편: 10일 만에 고친 테슬라|
+|은퇴|14장|지원이 끝남을 알리고, 안전하게 폐기한다|아래 보안 한 스푼에서!|
+
+(장면 짝짓기는 이해를 돕기 위해 제가 골라본 것이에요. 표준에 이런 사건 이름이 적혀 있는 것은 아닙니다.)  
+
+그리고 일생 내내 옆에서 함께 가는 일들이 있습니다. 회사 전체가 보안을 챙기는 문화와 관리(5장, 6장), 협력사와 역할 나누기(7장), 새로운 약점이 나오는지 **계속 지켜보기**(8장), 그리고 필요할 때마다 꺼내 쓰는 **위험 분석 방법**(15장)이에요 [5].  
+
+15장에 나오는 위험 분석이 바로 그 유명한 `TARA(Threat Analysis and Risk Assessment)`입니다. 자동차 보안을 이야기할 때 빠지지 않는 단어죠! 10편에서 우리가 **직접 손으로** 해볼 거예요. ✍️  
+
+## 0x03. Follow the Thread
+
+> 이 자물쇠, 왜 달았어요? 🧵
+
+일을 하다 보면 이런 질문을 받을 때가 있습니다. "이 기능, 꼭 있어야 해요? 빼면 원가가 줄어드는데." 이때 "음... 원래 있던 건데요?"라고 답하면 큰일입니다. 😅  
+
+ISO/SAE 21434대로 일하면 모든 자물쇠에 **이유**가 따라다닙니다. 스마트키를 예로 들어볼게요.  
+
+<p align="center"><img src="/_preview/auto08_3_vmodel.gif" alt="v_model"></p>
+
+1. **위험**: 가짜 신호로 문이 열릴 수 있다. 😱
+2. **목표**: 허락된 열쇠만 문을 열 수 있어야 한다. 🎯
+3. **요구사항**: 한 번 쓴 신호는 다시 쓸 수 없게 한다. 📝
+4. **만들기**: 그렇게 동작하는 자물쇠를 넣는다. 🔧
+
+여기까지가 **내려가는 길**입니다. 이제 반대로 올라가면서 확인해요. 요구사항대로 만들어졌나? 완성된 차에서 목표가 지켜지나? 그림이 알파벳 V처럼 생겼죠? 그래서 엔지니어들은 이것을 `V 모델`이라고 부릅니다.  
+
+두 번의 확인은 비슷해 보이지만 다릅니다. 😲  
+
+- **시험 (Verification)**: 주문서대로 만들었나? 👉 "신호를 다시 쓸 수 없게 했나요?"
+- **실제 차로 확인 (Validation)**: 애초에 바라던 것이 이루어졌나? 👉 "그래서 이제 정말 남의 열쇠로 안 열리나요?"
+
+주문서대로 완벽하게 만들었는데도 두 번째 질문에서 떨어질 수 있습니다. 4편의 **릴레이 공격**을 떠올려보세요. 도둑은 신호를 다시 쓴 것이 아니라, 진짜 신호를 **멀리 전달**했을 뿐이었죠. "다시 쓰기 금지"라는 주문서만으로는 막을 수 없는 공격입니다. 그래서 다시 위로 올라가 "새 위험은 없을까?"를 살피는 거예요. 🔄  
+
+## 0x04. "I Thought You Were Doing It"
+
+> 그쪽이 하는 줄 알았는데요? 🫢
+
+학교 조별 과제를 해보신 분이라면 이 장면을 아실 겁니다. 발표 전날 밤, 단체 채팅방에 올라온 한마디. "어? 발표 자료 네가 만드는 거 아니었어?" 😱  
+
+자동차도 똑같습니다. 자동차 회사와 부품 회사가 서로 "저쪽이 하겠지" 하고 있으면, 중요한 보안 작업이 **틈새로** 떨어집니다.  
+
+<p align="center"><img src="/_preview/auto08_4_gap.gif" alt="interface_agreement"></p>
+
+그래서 7장에서는 두 가지를 이야기합니다. 먼저 협력사가 보안을 할 수 있는 회사인지 **살펴볼 것**. 그리고 누가 무엇을 맡을지 **미리 문서로 약속할 것** [8]. 이 약속 문서를 `사이버보안 인터페이스 합의서(Cybersecurity Interface Agreement)`라고 부릅니다. 이름은 거창하지만, 결국 **조별 과제 역할 분담표**예요! 📋  
+
+6편에서 R155가 자동차 회사에게 "협력사의 위험까지 어떻게 관리하는지 보여달라"고 했던 것, 기억하시나요? 법이 던진 질문에 안내서가 답을 주는 장면이 바로 여기입니다. 🧩  
+
+## 0x05. What the Handbook Does Not Say
+
+> 안내서만 있으면 완벽할까? 🤔
+
+기대가 너무 커지기 전에 솔직한 이야기도 해볼게요.  
+
+**첫째, 어떤 자물쇠를 살지는 알려주지 않습니다.** ISO/SAE 21434는 특정한 기술이나 제품을 정해주지 않는다고 스스로 밝히고 있어요 [9]. "위험을 찾고, 목표를 세우고, 확인하라"는 **일하는 순서**는 알려주지만, 어떤 암호를 쓸지는 우리가 정해야 합니다. 실제로 쓰이는 자물쇠들은 11편에서 만나볼게요! 🔐  
+
+**둘째, 안내서도 나이를 먹습니다.** ISO는 이 표준을 "개정할 예정"으로 표시했고, **2026년 10월 2일**에 2판을 만드는 작업이 정식으로 등록되었습니다 [1], [10]. 아직 첫걸음을 뗀 단계라, 언제 나올지 ISO가 약속한 날짜는 없어요.  
+
+**셋째, 빈칸을 채우는 형제들이 오고 있습니다.** "이 부품은 얼마나 깐깐하게 확인해야 할까?"를 등급으로 정하는 `CAL(사이버보안 보증 수준)`이라는 생각이 있는데, 이것을 자세히 다루는 문서 `ISO/SAE PAS 8475`가 **2027년 1월**에 나올 예정입니다 [11]. (2026년 12월 말에 확인한 내용이에요!)  
+
+<div class="notice warning">
+
+🔐 **보안 한 스푼!** <br>
+ISO/SAE 21434는 부품의 **은퇴**까지 챙깁니다. 그럼 우리 차는 어떨까요? 차를 팔거나 폐차할 때, 차 안에는 생각보다 많은 **내 정보**가 남아 있을 수 있어요. 미국 연방거래위원회(FTC)도 차를 넘기기 전에 정보를 지우라고 안내합니다 [12]. <br><br>
+👉 차에 **공장 초기화** 기능이 있다면 실행하고, 남은 것이 없는지 한 번 더 확인하세요. <br>
+👉 블루투스로 옮겨진 **연락처**와 내비게이션의 **집, 회사 주소**를 지우세요. <br>
+👉 차를 조종하거나 위치를 볼 수 있는 **제조사 앱의 연결**을 끊으세요. <br>
+👉 반대로 **중고차를 샀다면**, 전 주인의 앱이 아직 연결되어 있지 않은지 제조사에 확인해보세요! <br><br>
+좋은 만남만큼 **좋은 이별**도 중요합니다. 👋🚗
+
+</div>
+
+## 0x06. Conclusion
+
+이번 포스팅에서는 자동차 사이버보안의 작업 안내서, ISO/SAE 21434를 만나보았습니다! 정리해보면 다음과 같습니다.  
+
+- R155가 위생법이라면, ISO/SAE 21434는 **주방 작업 안내서**! 📒
+- 부품의 **기획부터 은퇴까지** 일생 전체를 챙긴다! 👶👴
+- 모든 자물쇠에는 **이유**가 있다! 위험에서 목표로, 목표에서 시험으로! 🧵
+- 협력사와는 **역할 분담표**를 미리 만든다! "그쪽이 하는 줄 알았는데요" 금지! 📋
+- 어떤 기술을 쓸지는 알려주지 않는다! 그건 **우리의 몫**! 💪
+
+월요일 아침부터 은퇴식까지 함께해주신 여러분, 정말 수고 많으셨습니다. 박수!!! (짝짝짝!!!)  
+
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1wMdECl2epQkAKn7VmYlB0OcRTdWkh4CX" alt="clapping_01"></p>
+
+이제 규칙과 안내서가 모두 모였습니다! 그런데 이 규칙들, 지금 세계에서는 어디까지 지켜지고 있을까요? 유럽은? 미국은? 중국은? 그리고 **우리나라**는? 다음 포스팅에서는 세계 지도를 펼쳐놓고, 자동차 사이버보안의 **현재 상황**을 한눈에 정리해보겠습니다! ╰(*°▽°*)╯  
+
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1gm2wHCGtNm8CJTbpoF77oRdeRsgutonj" alt="bye_bye_01"></p>
+
+## 0x07. References
+
+<div class="references">
+
+[1] "ISO/SAE 21434:2021 Road vehicles — Cybersecurity engineering," *ISO*. [Online]. Available: https://www.iso.org/standard/70918.html<br>
+[2] G. Costantino, M. De Vincenzi, and I. Matteucci, "A Comparative Analysis of UNECE WP.29 R155 and ISO/SAE 21434," in *Proc. IEEE EuroS&PW*, 2022. [Online]. Available: https://iris.cnr.it/retrieve/8ce973fd-a139-4021-b060-37c2124f8567/prod_474034-doc_193290.pdf<br>
+[3] C. Schmittner, "Automotive Cybersecurity – From Standards to Regulations," presented at *IVDS 2022*, Jun. 24, 2022. [Online]. Available: https://ivds.dependability.org/ivds2022/IVDS2022Presentations/SCHMITTNER.pdf<br>
+[4] SAE International, "J3061_201601: Cybersecurity Guidebook for Cyber-Physical Vehicle Systems," Jan. 14, 2016. [Online]. Available: https://saemobilus.sae.org/content/J3061_201601/<br>
+[5] "ISO/SAE 21434:2021 (preview)," *ANSI Webstore*. [Online]. Available: https://webstore.ansi.org/preview-pages/ISO/preview_ISO%2BSAE%2B21434-2021.pdf<br>
+[6] "SAE Standards News," *SAE Mobilus*, 2020. [Online]. Available: https://saemobilus.sae.org/articles/sae-standards-news-20autp03_06<br>
+[7] "What Is ISO 21434? Automotive Cybersecurity Engineering Explained," *Jama Software*. [Online]. Available: https://www.jamasoftware.com/requirements-management-guide/automotive-engineering/iso-21434/<br>
+[8] "ISO/SAE 21434 Guide," *NHI Management Group*. [Online]. Available: https://nhimg.org/iso-sae-21434-guide<br>
+[9] "ISO/SAE 21434:2021 (sample)," *iTeh Standards*. [Online]. Available: https://cdn.standards.iteh.ai/samples/70918/aa7103c3560f406c86ccdbfec4a0d8de/ISO-SAE-21434-2021.pdf<br>
+[10] "ISO/SAE AWI 21434 Road vehicles — Cybersecurity engineering," *ISO*. [Online]. Available: https://www.iso.org/standard/95437.html<br>
+[11] "ISO/SAE PAS 8475 Road vehicles — Cybersecurity assurance levels (CAL) and targeted attack feasibility (TAF)," *ISO*. [Online]. Available: https://www.iso.org/standard/83187.html<br>
+[12] "Selling your car? Clear your personal data first," *FTC Consumer Advice*, Aug. 2018. [Online]. Available: https://consumer.ftc.gov/blog/2018/08/selling-your-car-clear-your-personal-data-first
+
+</div>
