@@ -5,7 +5,6 @@ date: 2026-12-27
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, API, Privacy]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto05_1_map.gif" alt="series_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1TFDnF04gwYOhabA2JrgYEtOyz-IGkqI1" alt="series_map"></p>
 
 ## 0x01. Thirty Seconds and a License Plate
 
@@ -64,7 +63,7 @@ draft: true
 
 다시 기아로 돌아와 볼까요?  
 
-<p align="center"><img src="/_preview/auto05_2_remote.gif" alt="kia_flow"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1ysKCmiazkhUzr4-zthv2OaziKaMf5YD0" alt="kia_flow"></p>
 
 자동차 회사에는 고객용 사이트 말고도 **딜러(판매점) 전용 사이트**가 있습니다. 새 차를 판 딜러가 고객의 차를 등록해주는 곳이죠. 그런데 이 사이트에는 딜러가 아닌 사람도 **딜러 계정을 만들 수 있었습니다** [4]. 연구원들이 직접 해냈거든요.  
 
@@ -81,7 +80,7 @@ draft: true
 
 이렇게 들어간 직원용 화면에서는 미국, 캐나다, 일본의 모든 차와 고객 계정에 접근할 수 있었습니다. 원격 시동과 문 열기도 가능했고요. 그런데 샘 커리를 정말 놀라게 한 것은 따로 있었습니다. 자신이 어머니께 사드린 차를 조회하자, **지난 1년 동안의 위치 기록**이 쏟아져 나온 것입니다. 시동을 걸거나 원격 기능을 쓸 때마다 위치가 남아 있었어요 [6].  
 
-<p align="center"><img src="/_preview/auto05_3_trail.gif" alt="location_trail"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1YsO4QvyO8PMwOamsmqFmOF1QAAr9s1FK" alt="location_trail"></p>
 
 약 1,600개의 점, 오차는 5미터 이내 [6]. 점 하나는 그냥 위치지만, 1년 치가 모이면 어디에 살고, 어느 병원에 다니고, 누구를 만나는지가 보입니다. **일기장**이나 다름없죠. 📔  
 
@@ -103,7 +102,7 @@ draft: true
 
 사건은 달라 보여도 뿌리는 비슷합니다. 서버는 부탁을 받을 때마다 **두 가지 질문**을 해야 해요.  
 
-<p align="center"><img src="/_preview/auto05_4_gates.gif" alt="two_questions"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1i9bzsmuM84H8HWumxv6_QgMo170sc1lC" alt="two_questions"></p>
 
 - **"당신은 누구죠?"** 👉 `인증(Authentication)`. 로그인이 바로 이것입니다.
 - **"이 일을 해도 되는 분인가요?"** 👉 `인가(Authorization)`. 로그인한 사람이라도, 이 차의 주인이 맞는지 다시 확인하는 것입니다.
