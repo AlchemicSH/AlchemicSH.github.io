@@ -15,7 +15,7 @@ tags: [FTZ, HackerSchool, Linux, Security]
 
 </div>
 
-<p align="center"><img src="/_preview/ftz01_1_map.gif" alt="level_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1Q7N3W9Vq498yFgkxNpdAYVfscN9us6XG" alt="level_map"></p>
 
 ## 0x01. The First Hint
 
@@ -50,7 +50,7 @@ level2 권한에 setuid가 걸린 파일을 찾는다.
 
 그래서 나온 것이 `setuid(Set User ID)`입니다. 이 표시가 붙은 프로그램은 실행한 사람이 아니라 **파일 주인의 사원증**을 걸고 움직입니다. 비밀번호를 바꾸는 `passwd` 명령어가 대표적이에요. 주인이 `root`라서, 우리가 실행해도 비밀번호 파일을 고칠 수 있습니다.  
 
-<p align="center"><img src="/_preview/ftz01_2_setuid.gif" alt="setuid"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/11yMG16YWZv8n1ioSade0irZJHSHMGWjF" alt="setuid"></p>
 
 이 아이디어를 낸 사람은 **데니스 리치(Dennis Ritchie)**, 바로 C 언어를 만든 그분입니다! 1973년에 특허까지 신청해서 1979년에 등록되었어요 [1]. 😲  
 
@@ -99,7 +99,7 @@ level2 권한에 setuid가 걸린 파일을 찾는다.
 
 맨 앞의 `-rwsr-x---`가 "누가 무엇을 할 수 있는지"를 적어둔 부분입니다. 세 글자씩 끊어서 읽으면 돼요!  
 
-<p align="center"><img src="/_preview/ftz01_3_perm.png" alt="permission"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1lwA5ZATQOK6ANx32qFemInkyyehnqVwF" alt="permission"></p>
 
 실행을 뜻하는 `x`가 있어야 할 자리에 **`s`** 가 있죠? 이것이 바로 setuid 표시입니다! 그리고 파일의 그룹이 `level1`이라서 **우리도 실행할 수 있습니다.** 대놓고 "실행해봐(ExecuteMe)!"라고 차려놓은 밥상이네요. 🍚  
 
@@ -131,7 +131,7 @@ level2 권한에 setuid가 걸린 파일을 찾는다.
 
 네, 맞습니다. **"소원을 계속 빌게 해주세요!"** 😎  
 
-<p align="center"><img src="/_preview/ftz01_4_wish.gif" alt="wish"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1X47g0piTINnLDTTRm5UIeU5b3ca0CJbl" alt="wish"></p>
 
 리눅스에도 그런 소원이 있습니다. 우리가 명령어를 입력하던 그 창, 바로 `셸(Shell)`이에요. 셸도 사실은 `/bin/bash`라는 **프로그램 하나**입니다. 그러니까 "명령 한 가지"로 셸을 실행하면, 그 안에서 명령을 몇 번이든 내릴 수 있습니다!  
 
