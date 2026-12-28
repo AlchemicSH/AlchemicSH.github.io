@@ -569,6 +569,34 @@
 }
 @media screen and (max-width:370px){.crp .cdf .nd{width:46px}.crp .cdf .nd svg{width:38px;height:38px}.crp .cdf .nd em{font-size:11px}.crp .cdf .ar u{font-size:11.5px;padding:3px 5px;max-width:calc(100% - 16px)}}
 
+/* CVSS 점수 계산기 */
+.crp .cvk{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:0}
+.crp .cvx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.crp .cvx button{text-align:left;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;color:var(--ink);transition:border-color .2s,transform .2s}.crp .cvx button:hover{border-color:var(--pink);transform:translateY(-2px)}.crp .cvx b{display:block;line-height:1.35}.crp .cvx small{display:block;color:var(--muted);font-size:14px;margin-top:4px;line-height:1.45}
+.crp .cvp{margin-top:12px}.crp .cvp summary{cursor:pointer;font-weight:700;color:var(--pink);min-height:44px;display:flex;align-items:center}.crp .cvp summary::before{content:"+";margin-right:8px}.crp .cvp[open] summary::before{content:"-"}.crp .cvp summary::-webkit-details-marker{display:none}.crp .cvpi{display:flex;gap:8px}.crp .cvpi input{flex:1;min-width:0;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);min-height:44px}.crp .cvpi input:focus{outline:none;border-color:var(--pink)}.crp .cver{margin:8px 0 0;color:var(--red);font-weight:600}.crp .cver:empty{display:none}
+.crp .cvfig{padding:0;overflow:hidden}.crp .cvfig figcaption{padding:12px 18px 14px;margin:0;min-height:50px}
+.crp .cvsv{display:block;width:100%;height:auto}.crp .cvsv text{font-size:14px;font-weight:700;fill:#24323d;text-anchor:middle}
+.crp .cvsv .cvmn text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.crp .cvsv .cvat{fill:none;stroke:#e03131;stroke-width:4;stroke-linecap:round;stroke-dasharray:9 9;animation:crp-cvda .8s linear infinite}@keyframes crp-cvda{to{stroke-dashoffset:-18}}
+.crp .cvsv.av-P .cvat{stroke:#24323d;stroke-dasharray:none;animation:none;stroke-width:5}
+.crp .cvsv .cvwv path{fill:none;stroke:#e03131;stroke-width:5;stroke-linecap:round;opacity:.25;animation:crp-cvwa 1.5s calc(var(--i)*.25s) infinite}@keyframes crp-cvwa{40%{opacity:1}}
+.crp .cvsv .cvcl{opacity:.75}.crp .cvsv.av-N .cvcl{opacity:1}
+.crp .cvsv .cvot{display:none}.crp .cvsv .cvot.l-L,.crp .cvsv .cvot.l-H{display:block}.crp .cvsv .cvot circle{fill:#e8590c;stroke:#fff;stroke-width:3}.crp .cvsv .cvot.l-H circle{fill:#c8323c}.crp .cvsv .cvot path{stroke:#fff;stroke-width:3.500;stroke-linecap:round}
+.crp .cvsv .cvlk circle{fill:#0b7a5c;stroke:#fff;stroke-width:3}.crp .cvsv .cvlk.p-N circle{fill:#c8323c}.crp .cvsv .cvlk path{fill:none;stroke:#fff;stroke-width:3.500;stroke-linecap:round}.crp .cvsv .cvlk rect{fill:#fff}.crp .cvsv .cvlk .b{fill:#f0b429}.crp .cvsv .cvlk .s{stroke-width:2.500}
+.crp .cvsv .cvim rect{fill:#fff;stroke:#c5d0db;stroke-width:2;transition:fill .3s}.crp .cvsv .cvim svg{fill:none;stroke:#7a8994;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}.crp .cvsv .cvim text{font-size:13px;fill:#5b6b73}
+.crp .cvsv .cvim.l-N rect{fill:#e6f6ef;stroke:#0b7a5c}.crp .cvsv .cvim.l-N text{fill:#0b6b4f}.crp .cvsv .cvim.l-N svg{stroke:#0b7a5c}
+.crp .cvsv .cvim.l-L rect{fill:#e8590c;stroke:#fff}.crp .cvsv .cvim.l-H rect{fill:#b4232c;stroke:#fff}.crp .cvsv .cvim.l-L text,.crp .cvsv .cvim.l-H text{fill:#fff}.crp .cvsv .cvim.l-L svg,.crp .cvsv .cvim.l-H svg{stroke:#fff}.crp .cvsv .cvim.l-L rect{fill:#c24a08}
+.crp .cvr .cvk{display:inline-block}.crp .cvr small{min-height:21px}
+.crp #cv-res>*{margin-bottom:14px}.crp .cvnum{display:flex;align-items:center;gap:18px;margin:10px 0 16px}.crp .cvnum .nw{white-space:nowrap}.crp .cvr:first-of-type{margin-top:12px}.crp .cvnum>b{white-space:nowrap;flex:none;font-size:46px;font-weight:800;line-height:1;color:#fff;background:var(--c);border-radius:16px;padding:14px 20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.crp .cvnum strong{display:block;font-size:22px;font-weight:800;color:var(--c)}.crp .cvnum em{font-style:normal;font-size:15px;font-weight:600}.crp .cvnum small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.crp .cvg{position:relative;display:flex;gap:3px;margin:0 0 18px;padding-top:14px}.crp .cvg span{background:var(--b);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:4px 2px;min-width:0;white-space:nowrap;overflow:hidden}.crp .cvg span:nth-of-type(1){border-radius:8px 0 0 8px}.crp .cvg span:last-child{border-radius:0 8px 8px 0}.crp .cvg i{position:absolute;top:0;margin-left:-8px;border:8px solid transparent;border-top:11px solid var(--ink);border-bottom:0}
+.crp .cvv{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--noSoft)}.crp .cvv span{display:block;font-size:13.5px;color:var(--muted);font-weight:600}.crp .cvv code{font-size:15px;font-weight:600;word-break:normal;overflow-wrap:anywhere}.crp .cvres .cvv+.help{margin:10px 0 0}
+.crp .cvt{display:grid}.crp .cvt>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;gap:4px 16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}.crp .cvt span{color:var(--muted);font-size:15px}.crp .cvt em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.crp .cvt strong{font-size:18px}
+.crp #cv-bar{position:sticky;bottom:12px;z-index:5;margin-top:16px;pointer-events:none}.crp .cvb{--c:#7a8994;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(60px,30%);gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:9px 16px 9px 9px;box-shadow:0 10px 26px -10px rgb(20 35 46/.35)}.crp .cvb>b{min-width:62px;text-align:center;font-size:24px;font-weight:800;color:#fff;background:var(--c);border-radius:10px;padding:7px 10px;line-height:1.15;font-variant-numeric:tabular-nums;transition:background .3s}.crp .cvb strong{display:block;line-height:1.3}.crp .cvb.ok strong{color:var(--c)}.crp .cvb small{display:block;color:var(--muted);font-size:13.5px}.crp .cvb>i{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.crp .cvb u{display:block;height:100%;background:var(--pink);transition:width .3s}.crp .cvb.ok u{background:var(--c)}
+.crp .cvs{list-style:none;padding:0!important}.crp .cvs li{display:grid;grid-template-columns:14px 84px minmax(0,1fr);gap:8px;align-items:center;margin:0 0 8px}.crp .cvs i{width:14px;height:14px;border-radius:4px}
+.crp .td-sev+small{display:block;font-weight:600;font-size:12.5px;color:#586475;margin-top:5px;overflow-wrap:anywhere}.crp .dcf .cvgo{font-weight:700;color:var(--pink);margin-left:8px;font-size:14px}
+@media(max-width:640px){.crp .cvx{grid-template-columns:minmax(0,1fr)}.crp .cvk{display:block;margin:2px 0 0}.crp .cvr{display:block}.crp .cvr .cvk{display:block}.crp .cvr .seg{display:flex;margin-top:10px}.crp .cvr .seg button{flex:1;min-width:0}.crp .cvt>div{grid-template-columns:minmax(0,1fr) auto}.crp .cvt b{grid-column:1/-1}.crp .cvb{grid-template-columns:auto minmax(0,1fr)}.crp .cvb>i{display:none}.crp .cvfig .cvsv{width:125%;margin-left:-12%}.crp .cvg span{font-size:12px}.crp .cvg span:last-child{font-size:0}.crp .cvnum{gap:14px}.crp .cvnum>b{font-size:36px;padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.crp .cvsv .cvat,.crp .cvsv .cvwv path{animation:none;opacity:1}}
+@media print{.crp #cv-bar{display:none}}
+
 /* ---------- 홈페이지 스타일 ---------- */
 .crp { font-size: 1rem; overflow-x: visible; }
 .crp .back { font-size: .85rem; color: var(--accent); text-decoration: none; }
@@ -641,6 +669,8 @@
 .crp .btn.warn, .crp .btn.warn:hover { border-color: #b91c1c; background: #b91c1c; color: #fff; }
 .crp .sfbar .btn[aria-pressed='true'] { border-color: #b91c1c; background: #b91c1c; color: #fff; }
 .crp .lvl.l3 { color: var(--onAccent); }
+/* CVSS 계산기: 점수 색은 어두운 색이라 다크 모드 글자에서는 밝게 */
+:root[data-theme='dark'] .crp :is(.cvnum strong, .cvb.ok strong, .cvt strong) { filter: brightness(2.3); }
 .crp .q, .crp .hcard, .crp .pcard, .crp .kd, .crp .gfig, .crp .ghero { border-width: 1px; border-color: var(--border); }
 .crp .hcard:hover, .crp .pcard:hover, .crp .kd:hover, .crp .cat:hover, .crp .opt:hover, .crp .chip:hover, .crp .ltoc a:hover, .crp .rtabs a:hover, .crp .lres:hover { border-color: var(--accent); }
 .crp .opt.sel, .crp .cat.sel, .crp .pcard.cur, .crp .rtabs a.on { border-color: var(--accent); }
