@@ -78,7 +78,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 
 |나라|현재 상황|
 |:---:|:---|
-|일본|무선 업데이트가 되는 차는 새 차종 2022년 7월, 기존 차종 2024년 7월부터 [6]. 그렇지 않은 차는 새 차종 2024년 1월, 기존 차종 2026년 5월로 계획 [7]|
+|일본|무선 업데이트가 되는 차는 새 차종 2022년 7월, 기존 차종 2024년 7월부터 [6]. 그렇지 않은 차는 새 차종 2024년 1월, 기존 차종 2026년 5월부터 [7]|
 |영국 (북아일랜드 제외)|새 차종 **2026년 6월 1일**, 새로 등록하는 완성차 **2027년 6월 1일** [8]|
 |인도|UN R155와 비슷한 규칙의 **초안**을 2026년 6월에 공개. 아직 확정되지 않음 [9]|
 
@@ -102,7 +102,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 
 한 번 인증받으면 끝일까요? 아닙니다! 매년 사후 심사를 받고, **3년마다** 갱신해야 합니다 [11]. 2026년 10월 기준으로 **16개 회사**가 인증 심사를 마쳤다고 해요 [12].  
 
-업데이트에 대한 규칙도 있습니다. 제조사는 업데이트한 뒤에도 차가 안전 기준에 맞게 하고, **업데이트 전후의 정보를 차 주인에게 알려줘야** 합니다 [10]. 7편에서 배운 내용 그대로죠?  
+업데이트에 대한 규칙도 있습니다. 제조사는 업데이트한 뒤에도 차가 안전 기준에 맞게 하고, **업데이트 전후의 정보를 차를 쓰는 사람에게 알려줘야** 합니다 [10]. 7편에서 배운 내용 그대로죠?  
 
 ### 0x02 - 4. China: Our Own Exam
 
@@ -114,7 +114,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 - 차에 열려 있는 통신 문을 **전부 찾아서**, 꼭 필요한 문만 열려 있는지 본다 🚪
 - 원격 명령의 기록을 **6개월 이상** 보관하는지 본다 📒
 
-시작 날짜에는 사연이 있습니다. 원래는 2026년 1월 1일 시행이었는데, 수정안이 나오면서 새로 승인을 신청하는 차종은 **2026년 7월 1일**부터로 바뀌었어요 [14], [15]. 이미 승인받은 차종은 **2028년 1월 1일** 전까지 맞춰야 한다고 알려져 있습니다 [16].  
+시작 날짜에는 사연이 있습니다. 원래는 2026년 1월 1일 시행이었는데, 수정안이 나오면서 새로 승인을 신청하는 차종은 **2026년 7월 1일**부터로 바뀌었어요 [14], [15]. 이미 승인받은 차종은 **2028년 1월 1일** 전까지 맞춰야 한다고 알려져 있습니다 [15], [16].  
 
 (중국 날짜는 정부의 최종 공고문 대신 업계와 전문 사이트의 정리를 참고했습니다. 중요한 일정이라면 원문을 꼭 확인하세요!)  
 
@@ -128,7 +128,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 
 그런데 미국은 다른 쪽에서 아주 강한 규칙을 꺼냈습니다. 바로 **"누가 만들었나요?"** 예요.  
 
-2025년에 나온 미국 상무부의 규칙은 중국이나 러시아와 관련된 회사가 만든 **차량 통신 장치와 소프트웨어**를 막습니다 [18].  
+2025년에 나온 미국 상무부의 규칙은 중국이나 러시아와 관련된 회사가 만든 **차량 통신 장치와 소프트웨어**를 막습니다. 이 규칙의 대상은 무게가 약 4.5톤보다 가벼운 **승용차**예요. 트럭과 버스는 나중에 따로 다루겠다고 했습니다 [18], [19].  
 
 |언제부터|무엇을 막나|
 |:---:|:---:|
@@ -145,7 +145,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 
 이 질문은 미국만의 것이 아닙니다. 유럽도 2026년 1월에 연결된 차의 위험을 분석한 보고서를 냈어요. 위험 **107개**를 찾았고, 그중 **14개**를 가장 큰 위험으로 꼽았습니다 [21].  
 
-보고서의 이야기를 쉽게 풀면 이렇습니다. "지금의 형식승인은, **믿을 수 없는 공급사가 일부러 나쁜 업데이트를 보내는 상황**까지는 충분히 막아주지 못한다." 다만 이 보고서는 권고일 뿐, 법처럼 강제하는 문서는 아닙니다 [21].  
+보고서의 이야기를 쉽게 풀면 이렇습니다. "지금의 형식승인은 주로 교통안전을 위해 만들어졌다. 그래서 **공급사가 압력을 받아 차에 몰래 접근하거나, 평범해 보이는 업데이트로 공격하는 상황**까지는 충분히 막아주지 못한다." 다만 이 보고서는 권고일 뿐, 법처럼 강제하는 문서는 아닙니다 [21].  
 
 7편을 떠올려보세요. 우리는 **디지털 서명**으로 "진짜 제조사가 보낸 업데이트"인지 확인했습니다. 그런데 만약 **진짜 서명을 가진 사람**이 나쁜 마음을 먹는다면요? 서명은 진짜니까 통과해버립니다. 😨 그래서 "어떻게 만들었나"에 이어 "누가 만들었나"를 묻기 시작한 것이에요.  
 
@@ -171,7 +171,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-규칙은 자동차 회사만의 이야기 같지만, 사실 **차 주인의 권리**이기도 합니다. 우리나라에서 제조사는 업데이트 전후의 정보를 차 주인에게 알려줘야 하거든요 [10]. 이 권리, 제대로 써볼까요? <br><br>
+규칙은 자동차 회사만의 이야기 같지만, 사실 **차를 타는 우리의 권리**이기도 합니다. 우리나라에서 제조사는 업데이트 전후의 정보를 `자동차 사용자`에게 알려줘야 하거든요 [10]. 이 권리, 제대로 써볼까요? <br><br>
 👉 업데이트가 끝나면 **무엇이 바뀌었는지** 안내를 꼭 읽어보세요. <br>
 👉 안내가 없거나 이해하기 어렵다면 **제조사에 물어보세요**. 당당하게 물어도 됩니다! <br>
 👉 `자동차리콜센터(car.go.kr)`에서 **내 차가 리콜 대상인지** 가끔 확인해보세요. 3편의 지프처럼, 보안 약점도 리콜 이유가 될 수 있습니다. <br>
@@ -206,10 +206,10 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 [1] J. C. Owens, "NHTSA and the Future of Automotive Technology," *NHTSA*. [Online]. Available: https://www.nhtsa.gov/sites/nhtsa.gov/files/documents/nhtsa_and_the_future_of_automotive_technology.pdf<br>
 [2] 원병철, "국내 자동차 사이버보안 법규 대응 가이드 ①: 조직 체계부터 개별 차량까지 '통합적 접근'이 핵심," *보안뉴스*, Oct. 31, 2025. [Online]. Available: http://www.boannews.com/news/articleView.html?idxno=140057<br>
 [3] European Union, "Regulation (EU) 2019/2144, Annex II," 2019. [Online]. Available: https://legislation.gov.uk/eur/2019/2144/annexes/data.pdf<br>
-[4] "Cyber Security and Software Updating," *Vehicle Certification Agency (UK)*. [Online]. Available: https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/<br>
+[4] "Cyber Security and Software Updating," *Vehicle Certification Agency (UK)*. [Online]. Available: https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/ (R156 날짜의 EU 원문 C(2022) 3823: https://data.consilium.europa.eu/doc/document/ST-10559-2022-INIT/en/pdf)<br>
 [5] European Commission, "Delegated Regulation (EU) 2025/1455," *Official Journal of the European Union*, Oct. 29, 2025. [Online]. Available: https://eur-lex.europa.eu/eli/reg_del/2025/1455/oj/eng<br>
 [6] "Addressing to Automotive Cybersecurity – Requirements and Countermeasures for Parts Suppliers," *Japan Auto Parts Industries Association*, 2022. [Online]. Available: https://www.japia.or.jp/files/user/japia/G7%20Kaica/A%20Special%20Feature%20Article_2022issue2.pdf<br>
-[7] 国土交通省, "令和2年度 第2回車両安全対策検討会 資料," Nov. 20, 2020. [Online]. Available: https://www.mlit.go.jp/jidosha/content/001844079.pdf<br>
+[7] "UN-R155とCSMSの全体像、及びCSMS構築・運用のポイント," *EY Japan*. [Online]. Available: https://www.ey.com/ja_jp/insights/technology-risk/overview-of-un-r155-and-csms<br>
 [8] UK Department for Transport, "GB type approval scheme: cyber-security and software update requirements – government response." [Online]. Available: https://www.gov.uk/government/consultations/gb-type-approval-scheme-cyber-security-and-software-update-requirements/outcome/gb-type-approval-scheme-cyber-security-and-software-update-requirements-government-response<br>
 [9] "India's automotive cybersecurity timeline: the draft dates, and what's still open," *AutoSifu*, Dec. 8, 2026. [Online]. Available: https://www.autosifu.com/insights/india-automotive-cybersecurity-timeline (UN R155와의 관계: https://www.autosifu.com/insights/ais-189-explained)<br>
 [10] 대한민국, "자동차관리법," 제30조의9, 제34조의5. [Online]. Available: https://lawplayer.com/kr/act/001747<br>
@@ -217,7 +217,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 [12] 이충우, "차량 사이버보안 인증에 걸린 기간 최대 2.6배 차이," *머니투데이방송 MTN*, Oct. 16, 2026. [Online]. Available: https://news.mtn.co.kr/article/2026101616120985856<br>
 [13] "GB 44495-2024: Technical requirements for vehicle cybersecurity (English preview)," *Chinese Standard*. [Online]. Available: https://www.chinesestandard.net/PDF.aspx/GB44495-2024<br>
 [14] "Chinese Automated Driving Standards," *NewlyPossible*. [Online]. Available: https://www.newlypossible.org/wiki/Chinese_Automated_Driving_Standards<br>
-[15] "智能网联汽车安全：从合规到攻防的全景图," *Hzon*, May 18, 2026. [Online]. Available: https://www.hzon.com/securityStudies/dynamic/93121620210758146.html<br>
+[15] "GB 44495汽车信息安全认证 2026-2028关键时间节点与政策," *Blue Asia*. [Online]. Available: https://www.cblueasia.com/xingyexinwen/10141.html<br>
 [16] "解读丨GB 44495-2024《汽车整车信息安全技术要求》新车型2026-07-01起执行," *AutoMDS*. [Online]. Available: https://www.automds.cn/page148?article_id=33460<br>
 [17] NHTSA, "Cybersecurity Best Practices for the Safety of Modern Vehicles," Sep. 2022. [Online]. Available: https://www.nhtsa.gov/sites/nhtsa.gov/files/2022-09/cybersecurity-best-practices-safety-modern-vehicles-2022-pre-final-tag_0.pdf<br>
 [18] "Connected Vehicles," *Bureau of Industry and Security*, U.S. Department of Commerce. [Online]. Available: https://www.bis.gov/connected-vehicles<br>
