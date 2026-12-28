@@ -1,6 +1,6 @@
 ---
 title: "[Python] 03. Variable and Data Type"
-description: "상자가 아니라 이름표! Python의 변수와 다섯 가지 기본 자료형, 0.1 + 0.2가 0.3이 아닌 이유, 'False'가 참이 되는 함정, 그리고 긴 숫자 하나로 서버를 멈추게 하던 취약점 이야기까지."
+description: "상자가 아니라 이름표! Python의 변수와 다섯 가지 기본 자료형, 0.1 + 0.2가 0.3이 아닌 이유, 'False'가 참이 되는 함정, 그리고 긴 숫자로 서버를 느려지게 만들던 취약점 이야기까지."
 date: 2026-12-28
 category: Programming
 subcategory: Python
@@ -312,6 +312,8 @@ print(is_admin)
 False
 ```
 
+<p align="center"><img src="/_preview/python03_3_bool.png" alt="bool_trap"></p>
+
 `answer`가 정확히 `"True"`일 때만 참이 됩니다. 확실하지 않으면 **거짓**이 되니까 훨씬 안전하죠! 🛡️  
 
 ## 0x04. Dynamic Typing
@@ -368,8 +370,8 @@ ValueError: Exceeds the limit (4300 digits) for integer string conversion: value
 <div class="notice warning">
 
 🔐 **보안 한 스푼!** <br>
-글자로 된 10진수를 진짜 숫자로 바꾸는 일은 생각보다 힘든 계산입니다. 예전 방식에서는 자릿수가 **2배** 길어지면 시간이 **약 4배** 걸렸어요. <br><br>
-공격자가 이것을 노리면 어떻게 될까요? 웹 서버에 `나이: 9999999...`처럼 엄청나게 긴 숫자를 보내면, 서버는 `int()` 한 줄을 처리하느라 다른 손님을 받지 못합니다. 😵 이렇게 서비스를 못 쓰게 만드는 공격을 `서비스 거부(Denial of Service, DoS)` 공격이라고 하고, 이 문제에는 `CVE-2020-10735`라는 번호가 붙었습니다 [4][5]. <br><br>
+글자로 된 10진수를 진짜 숫자로 바꾸는 일은 생각보다 힘든 계산입니다. 예전 방식에서는 자릿수가 **2배** 길어지면 시간이 **약 4배** 걸렸어요. 10만 자리는 0.05초면 끝나지만, 100만 자리는 5초나 걸릴 수 있었다고 합니다 [6]. <br><br>
+공격자가 이것을 노리면 어떻게 될까요? 웹 서버에 `나이: 9999999...`처럼 엄청나게 긴 숫자를 보내면, 서버는 `int()` 한 줄을 처리하느라 바빠져서 다른 손님을 제때 받지 못할 수 있어요. 😵 이렇게 서비스를 못 쓰게 만드는 공격을 `서비스 거부(Denial of Service, DoS)` 공격이라고 하고, 이 문제에는 `CVE-2020-10735`라는 번호가 붙었습니다 [4][5]. <br><br>
 그래서 2022년 9월에 나온 Python 3.10.7, 3.9.14 등부터 10진수 글자와 정수를 서로 바꿀 때 **기본 4,300자리**라는 제한이 생겼습니다 [4][5]. 방금 본 에러가 바로 이 안전장치예요! 큰 정수로 **계산**하는 것은 여전히 자유롭지만, 10진수 글자로 바꾸는 `print(10 ** 5000)`은 똑같이 거절당합니다. <br><br>
 C 언어의 정수는 **넘쳐서** 위험했고, Python의 정수는 **끝없이 커질 수 있어서** 위험했던 거예요. <br>
 👉 그래서 오늘의 원칙은 세 가지! <br>
@@ -413,6 +415,7 @@ C 언어의 정수는 **넘쳐서** 위험했고, Python의 정수는 **끝없�
 [2] Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/tutorial/floatingpoint.html<br>
 [3] Python Software Foundation, "Built-in Types," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/library/stdtypes.html<br>
 [4] J. Edge, "A Python security fix breaks (some) bignums," *LWN.net*, Sep. 14, 2022. [Online]. Available: https://lwn.net/Articles/907572/<br>
-[5] Python Software Foundation, "What's New In Python 3.11," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/whatsnew/3.11.html
+[5] Python Software Foundation, "What's New In Python 3.11," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/whatsnew/3.11.html<br>
+[6] Canonical, "CVE-2020-10735," *Ubuntu Security*. [Online]. Available: https://ubuntu.com/security/CVE-2020-10735
 
 </div>
