@@ -5,7 +5,6 @@ date: 2026-12-28
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, Regulation, UN R155, GB 44495]
-draft: true
 ---
 
 <div class="notice">
@@ -139,7 +138,7 @@ UN R155라는 같은 규칙을 가져다 쓰거나, 참고해서 비슷한 규�
 
 그리고 2026년 12월, 더 큰 소식이 나왔습니다! 12월 17일, 미국 의회가 `연결 차량 보안법(Connected Vehicle Security Act)`을 통과시켰어요. 대상 나라를 네 곳(중국, 러시아, 이란, 북한)으로 넓히고, 규칙을 적어도 **2042년**까지 이어가는 내용입니다 [20]. 다만 법이 되려면 대통령의 서명이 필요한데, 제가 확인한 12월 28일까지는 **서명했다는 소식을 찾지 못했습니다**.  
 
-<p align="center"><img src="/_preview/auto09_4_who.gif" alt="how_and_who"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1IGlLSduYC6cIhAMt9ELA-JwxDMjmFO_3" alt="how_and_who"></p>
 
 ### 0x03 - 2. Europe Asks Too
 
