@@ -70,6 +70,7 @@
    "year": 2024,
    "type": "SCIE",
    "badge": null,
+   "swReg": "C-2026-072854",
    "authors": "Se-Han Lee*, Kyungshin Kim, Youngsoo Kim and Ki-Woong Park†",
    "title": "MTD-Diorama: Moving Target Defense Visualization Engine for Systematic Cybersecurity Strategy Orchestration",
    "venue": "Sensors, Vol.24, No.13, 4369, 2024.07.",

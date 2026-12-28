@@ -107,6 +107,7 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
             <span class="muted">{p.year}</span>
             <span class={`ptype ${typeClass(p.type)}`}>{p.type}</span>
             {p.badge && <span class="badge">{p.badge}</span>}
+            {p.swReg && <span class="badge" title="한국저작권위원회 컴퓨터프로그램저작물 등록번호">SW 등록 제 {p.swReg} 호</span>}
           </div>
           <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
           <p class="muted authors" set:html={hl(p.authors)} />
