@@ -17,7 +17,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto09_1_map.gif" alt="series_road_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1Nkl3v262DPiqX7iW4e-Cg2BJKp-V2kqG" alt="series_road_map"></p>
 
 ## 0x01. One Car, Many Passports
 
@@ -29,7 +29,7 @@ draft: true
 
 자동차도 똑같습니다! 똑같이 만든 차라도 **어느 나라에서 파느냐**에 따라 받는 질문이 달라져요. 🚗💨  
 
-<p align="center"><img src="/_preview/auto09_2_passport.gif" alt="one_car_many_passports"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1UINUSRsIIh7uutRpmuJYUbm1jfFFEN3-" alt="one_car_many_passports"></p>
 
 |심사대|주로 묻는 것|
 |:---:|:---:|
@@ -57,7 +57,7 @@ draft: true
 
 먼저 전체 그림입니다. 흐린 막대는 **새로 심사받는 차종**, 진한 막대는 **새로 파는 모든 차**에 적용되는 시기예요.  
 
-<p align="center"><img src="/_preview/auto09_3_calendar.gif" alt="world_calendar"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1rXXW55oVqwj8kwaZTTJDe6SfCgMFWvb4" alt="world_calendar"></p>
 
 ### 0x02 - 1. Europe: The Big Wave
 
