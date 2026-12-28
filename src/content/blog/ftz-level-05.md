@@ -69,7 +69,7 @@ remove("/tmp/level5.tmp");                  // ③ 그 이름을 삭제
 
 > 비밀번호를 내 파일로 받아내기 🪝
 
-<p align="center"><img src="https://lh3.googleusercontent.com/d/1pytMdWFUbhmwjbbDfQijw3hfNKHgjK4f" alt="symlink_attack"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/113NvyEECTVVhT1R9nLWIa9QscCyyBd0o" alt="symlink_attack"></p>
 
 작전은 세 단계입니다.
 
