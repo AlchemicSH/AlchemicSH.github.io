@@ -69,7 +69,7 @@
    "id": "P-19",
    "year": 2024,
    "type": "SCIE",
-   "badge": null,
+   "badge": "SW 등록 완료",
    "authors": "Se-Han Lee*, Kyungshin Kim, Youngsoo Kim and Ki-Woong Park†",
    "title": "MTD-Diorama: Moving Target Defense Visualization Engine for Systematic Cybersecurity Strategy Orchestration",
    "venue": "Sensors, Vol.24, No.13, 4369, 2024.07.",
@@ -355,6 +355,14 @@
    "id": "DP-01",
    "url": "https://drive.google.com/file/d/1CE-gkVbXZ1HaEutgPcD11-Q3pXcoDW1d/view?usp=sharing",
    "text": "서희석, 김재원, 이세한, \"통합 이러닝 솔루션\", \"Total E-Learning Solution,\" 출원번호: 10-2017-0004198, 출원일자: 2017.01.11, 공개번호: 10-2018-0082827, 공개일자: 2018.07.19"
+  }
+ ],
+ "software": [
+  {
+   "group": "Domestic SW Registration",
+   "id": "DSW-01",
+   "url": "https://drive.google.com/file/d/1ohDqhPJCmz-bZTwgbwj3tMCM4HSR6U3Q/view?usp=sharing",
+   "text": "이세한, \"사이버 공격 정보 연계 MTD 전략 구성 데이터 시각화 엔진 (MTD-Diorama, 엠티디 디오라마)\", \"Data Visualization Engine for configuring MTD Strategy linked to Cyber Attack Information,\" 한국저작권위원회, 등록번호: C-2026-072854, 등록일자: 2026.12.28"
   }
  ],
  "news": [
