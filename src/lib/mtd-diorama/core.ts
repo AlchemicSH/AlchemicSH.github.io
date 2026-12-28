@@ -92,3 +92,27 @@ export function analyze(attack: Attack, mtds: Mtd[]): Result {
   });
   return { attack: attack.name, surfaces, rates, share };
 }
+
+export type Comparison = {
+  onlyA: string[];
+  both: string[];
+  onlyB: string[];
+  /** 두 공격에 대한 MTD별 대응률(%). 대응하지 않으면 0 */
+  rates: { mtd: string; a: number; b: number }[];
+};
+
+export function compare(a: Result, b: Result, mtds: Mtd[]): Comparison {
+  const inA = a.surfaces.map((s) => s.what), inB = b.surfaces.map((s) => s.what);
+  const rateIn = (r: Result, name: string) => r.rates.find((x) => x.mtd === name)?.rate ?? 0;
+  return {
+    onlyA: inA.filter((w) => !inB.includes(w)),
+    both: inA.filter((w) => inB.includes(w)),
+    onlyB: inB.filter((w) => !inA.includes(w)),
+    rates: mtds.map((m) => ({ mtd: m.name, a: rateIn(a, m.name), b: rateIn(b, m.name) })).filter((r) => r.a || r.b),
+  };
+}
+
+/** 데이터 줄을 CSV 한 줄로 (쉼표나 따옴표가 있으면 따옴표로 감싸요) */
+export function csvLine(cells: string[]): string {
+  return cells.map((c) => (/[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(',');
+}
