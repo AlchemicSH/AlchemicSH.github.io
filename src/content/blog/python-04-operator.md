@@ -105,7 +105,7 @@ print(-7 % 2)
 
 정답은 **-4**입니다! 😲 `//`는 소수점 아래를 그냥 자르는 것이 아니라, **더 작은 쪽의 정수로 내려가거든요.** -3.5보다 작은 쪽으로 내려가면 -4가 됩니다.  
 
-<p align="center"><img src="/_preview/python04_1_floor.png" alt="floor_division"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1s2Kbm0hs0m0zmNJZ8iCT40q7quMxeA9P" alt="floor_division"></p>
 
 C 언어의 `-7 / 2`는 -3, `-7 % 2`는 -1입니다. 두 언어의 답이 **서로 달라요!** 그래서 C 코드를 Python으로 옮길 때 음수가 나올 수 있다면 꼭 확인해야 합니다. (양수끼리라면 결과가 같으니 안심하세요! 참고로 03편에서 배운 `int()`는 소수점을 그냥 잘라내기 때문에 `int(-3.5)`는 -3이 됩니다.)  
 
@@ -320,7 +320,7 @@ root
 
 Python은 이 코드를 이렇게 읽습니다. "`user`가 `admin`과 같다" **또는** "`root`". 앞쪽이 거짓이면 `or`는 뒤쪽 값을 **그대로** 돌려줘요 [1]. 그런데 03편에서 비어 있지 않은 글자는 `bool()`로 바꾸면 전부 `True`라고 했죠? 그러니 `"root"`는 언제나 **참**으로 취급됩니다. 누가 와도 통과인 거예요! 😱 세 사람을 차례로 문 앞에 세워볼까요?  
 
-<p align="center"><img src="/_preview/python04_2_or.gif" alt="or_trap"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1m8ruNwIbO4cEdNwFx6S5wYzrOyEHcMCn" alt="or_trap"></p>
 
 제대로 쓰는 방법은 두 가지입니다.  
 
@@ -398,7 +398,7 @@ Python은 조건을 확인하는 자리에 `=`를 쓰면 `SyntaxError`로 막아
 
 </div>
 
-<p align="center"><img src="/_preview/python04_3_paren.gif" alt="one_parenthesis"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1hpoN7y6RClECFpURM-gEhBjOJHVyyr6Y" alt="one_parenthesis"></p>
 
 ## 0x06. Conclusion
 
