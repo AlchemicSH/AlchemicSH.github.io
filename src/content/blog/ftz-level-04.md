@@ -73,7 +73,7 @@ service finger
 
 확인해보면 `/home/level4/tmp/backdoor`라는 파일은 **아직 없습니다.** 지시서는 있는데 정작 실행할 프로그램은 비어 있는 거죠. 그리고 그 폴더는 `level4`인 내가 **파일을 만들 수 있습니다.**
 
-<p align="center"><img src="https://lh3.googleusercontent.com/d/1Z1v0Pr_UA8uIvdzJMUU8xdeUbNOoeJux" alt="backdoor_flow"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1uIEbQJ_nN82U99J6fE4Mqw3MhwVhK_7g" alt="backdoor_flow"></p>
 
 그럼 그 빈 자리에 **내가 원하는 프로그램**을 넣으면 되겠죠? `level5` 권한으로 실행될 테니, `level5`의 비밀번호를 알려줄 프로그램을 만들면 됩니다. 간단한 C 코드 하나면 돼요.
 
