@@ -1,0 +1,163 @@
+/* MTD-Diorama 화면 스타일. 모든 규칙은 .mtd 안에서만 적용돼요.
+   색과 글꼴은 global.css 의 사이트 변수를 그대로 써서 밝은/어두운 테마를 자동으로 따라가요. */
+.mtd {
+  --atk: #dc2626; --on-atk: #fff; --def: var(--accent); --on-def: #fff;
+  --N: #257de0; --S: #f47230; --O: #00b894; --A: #f2a600; --L: #ee7fac;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+:root[data-theme='dark'] .mtd {
+  --atk: #f87171; --on-atk: #1a0808; --on-def: #0b1020;
+  --N: #338ced; --S: #e76624; --O: #00a888; --A: #d28e05; --L: #e24d8b;
+}
+.mtd *, .mtd *::before { min-width: 0; }
+.mtd button { font: inherit; color: inherit; cursor: pointer; }
+.mtd :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mtd .prompt { margin: 1rem 0 0; }
+.mtd .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1rem; }
+.mtd h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: .2rem 0; line-height: 1.2; }
+.mtd h2 { font-size: 1.1rem; margin: 0 0 .7rem; }
+.mtd .intro { max-width: 72ch; margin: .4rem 0 1.6rem; }
+.mtd .note { font-size: .88rem; margin: -.4rem 0 .9rem; }
+.mtd .lang { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.mtd .lang button { border: 0; background: var(--surface); padding: .5rem .9rem; font-size: .88rem; min-height: 40px; }
+.mtd .lang button[aria-pressed='true'] { background: var(--accent); color: var(--on-def); }
+
+/* 창 */
+.mtd .win { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: clip; view-transition-name: mtd-diorama; }
+.mtd .bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: .8rem; color: var(--muted); }
+.mtd .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.mtd .bar i:nth-child(2) { background: #febc2e; } .mtd .bar i:nth-child(3) { background: #28c840; }
+.mtd .bar span { margin-left: .5rem; }
+.mtd .body { padding: 1.4rem; display: grid; gap: 1.6rem; }
+
+/* 공격 고르기 */
+.mtd .attacks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+.mtd .attack { display: grid; text-align: left; padding: .6rem .9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); transition: border-color .2s, background .2s; }
+.mtd .attack span { font-weight: 700; }
+.mtd .attack small { color: var(--muted); font-size: .82rem; }
+.mtd .attack:hover { border-color: var(--atk); }
+.mtd .attack[aria-pressed='true'] { background: var(--atk); border-color: var(--atk); color: var(--on-atk); }
+.mtd .attack[aria-pressed='true'] small { color: inherit; }
+
+/* 디오라마: 가운데 시스템과 다섯 영역 */
+.mtd .stage {
+  --stacked: 0;
+  position: relative; display: grid; gap: 3.4rem 1.4rem; align-items: stretch;
+  grid-template: 'n core s' auto 'o a l' auto / 1fr 1fr 1fr;
+  padding: 1.4rem; border-radius: 12px; border: 1px solid var(--border);
+  background: radial-gradient(circle, var(--border) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--bg);
+}
+.mtd .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mtd .wires path { fill: none; stroke-linecap: round; transition: opacity .2s; }
+.mtd .wires .atk { stroke: var(--atk); stroke-width: 3; }
+.mtd .wires .thin { stroke-width: 1.8; }
+.mtd .wires .def { stroke: var(--def); stroke-width: 1.8; opacity: .7; }
+.mtd .wires.draw path { stroke-dasharray: 1; animation: mtd-draw .5s ease-out var(--d) backwards; }
+@keyframes mtd-draw { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; } }
+.mtd .core {
+  grid-area: core; place-self: center; position: relative; display: grid; justify-items: center; gap: .3rem;
+  padding: 1rem 1.3rem; border-radius: 14px; background: var(--surface); border: 2px solid var(--atk);
+  box-shadow: 0 7px 0 color-mix(in srgb, var(--atk) 45%, var(--surface)), var(--shadow); font-size: .92rem;
+}
+.mtd .core svg { width: 46px; stroke: var(--text); }
+.mtd .core b { background: var(--atk); color: var(--on-atk); border-radius: 7px; padding: .15rem .7rem; }
+.mtd .core svg, .mtd h3 svg { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.mtd .island {
+  --c: var(--N);
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: .9rem 2.4rem;
+  padding: 1rem 1rem 1.1rem 2.2rem; min-height: 170px; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--border); box-shadow: 0 7px 0 var(--surface-2), 0 8px 0 var(--border);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s;
+}
+.mtd .island[data-section='N'] { grid-area: n; } .mtd .island[data-section='S'] { grid-area: s; --c: var(--S); }
+.mtd .island[data-section='O'] { grid-area: o; --c: var(--O); } .mtd .island[data-section='A'] { grid-area: a; --c: var(--A); }
+.mtd .island[data-section='L'] { grid-area: l; --c: var(--L); }
+.mtd .island.hit { border-color: var(--c); box-shadow: 0 7px 0 color-mix(in srgb, var(--c) 50%, var(--surface)), var(--shadow); }
+.mtd .island h3 { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .98rem; line-height: 1.3; }
+.mtd .island h3 svg { width: 24px; flex: none; stroke: var(--c); }
+.mtd .surfaces, .mtd .answers { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
+.mtd .surface { border: 1.5px solid var(--atk); border-radius: 8px; background: var(--surface); padding: .3rem .55rem; font-size: .84rem; font-weight: 600; line-height: 1.35; transition: opacity .2s; }
+.mtd .surface small { display: block; font-weight: 400; font-size: .76rem; color: var(--muted); }
+.mtd .answer { border: 0; border-radius: 8px; background: var(--def); color: var(--on-def); padding: .3rem .4rem; min-height: 32px; font-size: .8rem; font-weight: 700; transition: opacity .2s, transform .2s; }
+.mtd .island .idle { display: none; grid-column: 1 / -1; margin: 0; align-self: center; font-size: .86rem; color: var(--muted); }
+.mtd .island:not(.hit) { padding-left: 1rem; border-style: dashed; }
+.mtd .island:not(.hit) .idle { display: block; }
+.mtd .island:not(.hit) :is(.surfaces, .answers) { display: none; }
+@media (min-width: 961px) {
+  .mtd .island.hit:is([data-section='N'], [data-section='O']) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); padding: 1rem 2.2rem 1.1rem 1rem; }
+  .mtd .island:is([data-section='N'], [data-section='O']) .surfaces { order: 2; }
+}
+@media (max-width: 960px) {
+  .mtd .stage { --stacked: 1; grid-template: 'core' 'n' 's' 'o' 'a' 'l' / minmax(0, 1fr); gap: 1.5rem; padding: 1rem .7rem 1.4rem 1.5rem; }
+  .mtd .island { min-height: 0; }
+  .mtd .island.hit { padding-left: 2.1rem; }
+  .mtd .answer { min-height: 40px; }
+}
+@media (max-width: 480px) {
+  .mtd .body { padding: 1rem .8rem; }
+  .mtd .island.hit { padding-right: .7rem; column-gap: 1.7rem; }
+}
+
+/* 하나의 MTD를 따라갈 때 나머지는 흐리게 */
+.mtd.tracing :is(.surface, .answer, .rate, .wires .def, tbody tr):not(.on) { opacity: .22; }
+.mtd.tracing .answer.on { transform: scale(1.06); }
+.mtd.tracing .wires .def.on { opacity: 1; stroke-width: 3; }
+.mtd .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: .85rem; color: var(--muted); margin-top: -.9rem; }
+.mtd .legend > span { display: flex; align-items: center; gap: .45rem; }
+.mtd .k { width: 16px; height: 12px; border-radius: 4px; flex: none; }
+.mtd .k.atk { background: var(--atk); } .mtd .k.sur { border: 2px solid var(--atk); } .mtd .k.ans { background: var(--def); }
+.mtd .detail { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); padding: .8rem 1rem; font-size: .93rem; }
+.mtd .detail p { margin: 0; } .mtd .detail ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+/* 차트 */
+.mtd .charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem; }
+.mtd .share { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+.mtd .share circle { fill: none; stroke-width: 20; }
+.mtd .share text { text-anchor: middle; fill: var(--text); }
+.mtd .share .big { font-size: 30px; font-weight: 700; } .mtd .share .unit { font-size: 12px; fill: var(--muted); }
+.mtd .share ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.mtd .share li { display: flex; gap: .6rem; font-size: .92rem; line-height: 1.4; }
+.mtd .share li small { display: block; font-size: .82rem; } .mtd .share .pct { margin-left: .5rem; }
+.mtd .dot { width: 11px; height: 11px; border-radius: 3px; margin-top: .3rem; flex: none; }
+.mtd .sec-N { stroke: var(--N); } .mtd .dot.sec-N { background: var(--N); }
+.mtd .sec-S { stroke: var(--S); } .mtd .dot.sec-S { background: var(--S); }
+.mtd .sec-O { stroke: var(--O); } .mtd .dot.sec-O { background: var(--O); }
+.mtd .sec-A { stroke: var(--A); } .mtd .dot.sec-A { background: var(--A); }
+.mtd .sec-L { stroke: var(--L); } .mtd .dot.sec-L { background: var(--L); }
+.mtd .rate { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 3.6rem; align-items: center; gap: .6rem; width: 100%; border: 0; background: none; padding: .3rem 0; min-height: 32px; font-size: .88rem; text-align: left; transition: opacity .2s; }
+.mtd .rate b { text-align: right; font-variant-numeric: tabular-nums; }
+.mtd .track { height: 14px; background: linear-gradient(90deg, transparent calc(50% - .5px), var(--border) 0 calc(50% + .5px), transparent 0), var(--surface-2); border-radius: 0 4px 4px 0; }
+.mtd .track i { display: block; height: 100%; background: var(--def); border-radius: 0 4px 4px 0; transition: width .5s ease; }
+@media (max-width: 960px) { .mtd .charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .mtd .share { grid-template-columns: 120px minmax(0, 1fr); gap: 1rem; } }
+
+/* 표, 데이터 */
+.mtd .scroll { overflow-x: auto; }
+.mtd table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.mtd th, .mtd td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--border); }
+.mtd :is(th, td) { overflow-wrap: normal; } .mtd td.mono { white-space: nowrap; }
+.mtd th { background: var(--surface-2); font-size: .84rem; }
+.mtd tbody tr { cursor: pointer; transition: opacity .2s; } .mtd tbody tr.on { background: var(--surface-2); }
+@media (max-width: 480px) { .mtd table { font-size: .76rem; } .mtd th, .mtd td { padding: .5rem .3rem; } }
+.mtd .data { border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1rem; }
+.mtd .data summary { cursor: pointer; font-weight: 700; } .mtd .data .note { margin: .7rem 0; }
+.mtd .editors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.mtd .editors label:not(.file) { font-family: var(--font-mono); font-size: .85rem; }
+.mtd textarea { width: 100%; font: 16px/1.5 var(--font-mono); font-size: max(16px, .85rem); padding: .7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); white-space: pre; overflow: auto; resize: vertical; }
+.mtd .file { display: inline-block; position: relative; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid var(--border); border-radius: 8px; font-size: .86rem; cursor: pointer; }
+.mtd .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .mtd .file:focus-within { outline: 3px solid var(--accent); }
+.mtd .acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+:root[data-theme='dark'] .mtd .btn.primary { color: var(--on-def); }
+.mtd .btn:not(.primary) { color: var(--text); }
+.mtd .msg p { margin: .6rem 0 0; font-size: .9rem; } .mtd .err { color: var(--atk); } .mtd .ok { color: var(--text); }
+.mtd .about { margin-top: 2.4rem; max-width: 76ch; } .mtd .about p { margin: 0 0 .7rem; }
+.mtd .copy { margin: 2rem 0 0; font-size: .78rem; }
+
+/* 카드에서 창으로 커지는 효과 */
+::view-transition-group(mtd-diorama) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, 1.15, .35, 1); }
+::view-transition-old(mtd-diorama), ::view-transition-new(mtd-diorama) { height: 100%; object-fit: cover; object-position: top; overflow: clip; }
+@keyframes mtd-pop { from { opacity: 0; transform: translateY(40px) scale(.92); } to { opacity: 1; transform: none; } }
+.mtd-pop .mtd .win { animation: mtd-pop .55s cubic-bezier(.2, 1.15, .35, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(mtd-diorama), ::view-transition-old(mtd-diorama), ::view-transition-new(mtd-diorama) { animation: none !important; }
+}
