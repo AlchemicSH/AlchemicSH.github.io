@@ -637,6 +637,10 @@
 .crp .btn.big { font-size: .95rem; }
 .crp .btn:hover { border-color: var(--accent); text-decoration: none; }
 .crp .btn.pri, .crp .btn.pri:hover { border-color: transparent; background: linear-gradient(135deg, #6d28d9, #0e7490); color: #fff; }
+/* 위의 .btn 배경이 덮어써서 글자가 안 보이던 상태들: 삭제 확인, SBOM 취약점 버튼, 다크 모드 Critical */
+.crp .btn.warn, .crp .btn.warn:hover { border-color: #b91c1c; background: #b91c1c; color: #fff; }
+.crp .sfbar .btn[aria-pressed='true'] { border-color: #b91c1c; background: #b91c1c; color: #fff; }
+.crp .lvl.l3 { color: var(--onAccent); }
 .crp .q, .crp .hcard, .crp .pcard, .crp .kd, .crp .gfig, .crp .ghero { border-width: 1px; border-color: var(--border); }
 .crp .hcard:hover, .crp .pcard:hover, .crp .kd:hover, .crp .cat:hover, .crp .opt:hover, .crp .chip:hover, .crp .ltoc a:hover, .crp .rtabs a:hover, .crp .lres:hover { border-color: var(--accent); }
 .crp .opt.sel, .crp .cat.sel, .crp .pcard.cur, .crp .rtabs a.on { border-color: var(--accent); }
