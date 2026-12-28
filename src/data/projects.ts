@@ -9,6 +9,12 @@ export const projects: Project[] = [
     tags: ['CRA', 'EU', 'Compliance', 'SBOM'],
     link: '/projects/cra-pathfinder/', transition: 'cra-pathfinder',
   },
+  {
+    title: 'MTD-Diorama', year: '2024', status: 'research',
+    summary: 'Pick a cyber attack and see which parts of a system it hits and which Moving Target Defense strategies respond. The interactive web version of the engine from my master’s thesis and Sensors 2024 paper.',
+    tags: ['MTD', 'Visualization', 'Cyber Attack', 'Thesis'],
+    link: '/projects/mtd-diorama/', transition: 'mtd-diorama',
+  },
   // 예시:
   // {
   //   title: '프로젝트 이름', year: '2026', status: 'tool',

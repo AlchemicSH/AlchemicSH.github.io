@@ -1,0 +1,115 @@
+---
+// MTD-Diorama 웹 버전. 계산은 src/lib/mtd-diorama/core.ts, 데이터는 dataset.ts, 화면은 src/scripts/mtd-diorama.ts 에 있어요.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/mtd-diorama.css';
+const icons = {
+  N: 'M5 5h14v9H5zM12 14v4M4 18h16M4 18v3M20 18v3M12 18v3',
+  S: 'M4 4h16v5H4zM4 10h16v5H4zM4 16h16v5H4zM7 6.5h2M7 12.5h2M7 18.5h2',
+  O: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2',
+  A: 'M3 4h18v16H3zM3 9h18M6 6.5h1M9 6.5h1M7 13h6M7 16h4',
+  L: 'M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4',
+};
+const names = { N: 'Network', S: 'Storage', O: 'OS Configuration', A: 'Application', L: 'Log' };
+---
+<BaseLayout title="MTD-Diorama" description="An interactive Moving Target Defense visualization engine: pick a cyber attack and see which attack surfaces it hits and which MTD strategies respond to each one. Web version of the engine from the Sensors 2024 paper.">
+  <!-- 카드에서 넘어오는 전환 효과가 없는 경우(주소로 바로 접속, 미지원 브라우저)에는 창이 튀어나오는 효과를 대신 보여줘요 -->
+  <script is:inline>
+    if ('onpagereveal' in window) addEventListener('pagereveal', (e) => { if (!e.viewTransition) document.documentElement.classList.add('mtd-pop'); });
+    else document.documentElement.classList.add('mtd-pop');
+  </script>
+  <section class="container section mtd" id="mtd" lang="en">
+    <a href="/projects/" class="mono back">← cd ../projects</a>
+    <p class="mono muted prompt">$ ./mtd-diorama --start-engine</p>
+    <div class="head">
+      <h1><span class="gradient-text">MTD-Diorama</span></h1>
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="ko" lang="ko">한국어</button>
+      </div>
+    </div>
+    <p class="muted intro" data-t="intro"></p>
+
+    <div class="win">
+      <div class="bar mono" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/mtd-diorama</span></div>
+      <div class="body">
+        <div class="pick">
+          <h2 id="pick-title" data-t="pick"></h2>
+          <div class="attacks" id="attacks" role="group" aria-labelledby="pick-title"></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+          <div class="core" id="core">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM2 20h20M9 16v4M15 16v4" /></svg>
+            <span data-t="system"></span>
+            <b class="mono" id="core-attack"></b>
+          </div>
+          {Object.entries(names).map(([code, name]) => (
+            <section class="island" data-section={code} aria-label={name}>
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[code as keyof typeof icons]} /></svg>{name}</h3>
+              <div class="surfaces"></div>
+              <div class="answers"></div>
+              <p class="idle" data-t="idle"></p>
+            </section>
+          ))}
+        </div>
+        <div class="legend">
+          <span><i class="k atk"></i><span data-t="kAttack"></span></span>
+          <span><i class="k sur"></i><span data-t="kSurface"></span></span>
+          <span><i class="k ans"></i><span data-t="kMtd"></span></span>
+        </div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+
+        <div class="charts">
+          <section>
+            <h2 data-t="shareTitle"></h2>
+            <div class="share" id="share"></div>
+          </section>
+          <section>
+            <h2 data-t="rateTitle"></h2>
+            <p class="muted note" data-t="rateNote"></p>
+            <div class="rates" id="rates"></div>
+          </section>
+        </div>
+
+        <section>
+          <h2 data-t="tableTitle"></h2>
+          <div class="scroll" tabindex="0" role="region" aria-label="MTD components">
+            <table><thead><tr><th>MTD</th><th data-t="thSurface"></th><th data-t="thWhen"></th><th data-t="thHow"></th></tr></thead><tbody id="rows"></tbody></table>
+          </div>
+        </section>
+
+        <details class="data">
+          <summary data-t="dataTitle"></summary>
+          <p class="muted note" data-t="dataNote"></p>
+          <div class="editors">
+            <div><label for="csv-mtd">MTD.csv</label><textarea id="csv-mtd" spellcheck="false" rows="12"></textarea>
+              <label class="file"><span data-t="open"></span> MTD.csv<input type="file" accept=".csv,text/csv" data-for="csv-mtd" /></label></div>
+            <div><label for="csv-attack">Attack_Info.csv</label><textarea id="csv-attack" spellcheck="false" rows="12"></textarea>
+              <label class="file"><span data-t="open"></span> Attack_Info.csv<input type="file" accept=".csv,text/csv" data-for="csv-attack" /></label></div>
+          </div>
+          <div class="acts">
+            <button type="button" class="btn primary" id="apply" data-t="apply"></button>
+            <button type="button" class="btn" id="reset" data-t="reset"></button>
+          </div>
+          <div class="msg" id="msg" role="status"></div>
+        </details>
+      </div>
+    </div>
+
+    <section class="about">
+      <h2 data-t="aboutTitle"></h2>
+      <p data-t="about1"></p>
+      <p data-t="about2"></p>
+      <p><a href="https://doi.org/10.3390/s24134369" target="_blank" rel="noopener" data-t="paper"></a></p>
+    </section>
+    <p class="copy mono">
+      사이버 공격 정보 연계 MTD 전략 구성 데이터 시각화 엔진 (MTD-Diorama)<br />
+      © 2022-2026 Se-Han Lee (C0D3_S). All rights reserved.<br />
+      <span class="muted" data-t="rights"></span>
+    </p>
+  </section>
+  <script>
+    import '../../scripts/mtd-diorama.ts';
+  </script>
+</BaseLayout>
