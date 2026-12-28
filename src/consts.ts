@@ -35,7 +35,7 @@ export const ROLES = [
 // client 예: 'ca-pub-1234567890123456'   (애드센스 > 계정 > 계정 정보 의 "게시자 ID")
 // slots  예: '1234567890'               (애드센스 > 광고 > 광고 단위별 > 디스플레이 광고 만들기 후 받은 숫자)
 export const ADSENSE = {
-  client: '',
+  client: 'ca-pub-2161925652493067',
   slots: {
     postBottom: '', // 블로그 글 맨 아래
     blogList: '',   // 블로그 목록 아래
