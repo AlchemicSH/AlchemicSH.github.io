@@ -5,7 +5,6 @@ date: 2026-12-28
 category: Security
 subcategory: Automotive
 tags: [Automotive, Security, TARA, Risk Assessment, ISO 21434]
-draft: true
 ---
 
 <div class="notice">
@@ -16,7 +15,7 @@ draft: true
 
 </div>
 
-<p align="center"><img src="/_preview/auto10_1_map.gif" alt="series_road_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1llpIdjOx7lDh9CI0OCk43g2ErTTqcy0R" alt="series_road_map"></p>
 
 ## 0x01. A Blank Sheet of Paper
 
@@ -58,7 +57,7 @@ draft: true
 
 이제 일곱 칸을 채울 차례입니다. 그림 속 공책을 먼저 구경해볼까요?  
 
-<p align="center"><img src="/_preview/auto10_2_notebook.gif" alt="tara_notebook"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1Gl5XrcOb_3A-bdiQ1m9Ao8Gjt4BTfGbc" alt="tara_notebook"></p>
 
 |순서|표준에 나오는 이름 [1]|쉽게 말하면|
 |:---:|:---:|:---:|
@@ -155,7 +154,7 @@ draft: true
 
 점수는 도둑이 넘어야 할 **벽돌**이라고 생각하면 쉬워요. 벽돌이 많이 쌓일수록 벽이 높아집니다. 그림으로 볼까요?  
 
-<p align="center"><img src="/_preview/auto10_3_wall.gif" alt="attack_feasibility_wall"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1MEn4QXynGNt_HALx4e4SD9AV2oTZ83vW" alt="attack_feasibility_wall"></p>
 
 |필요한 것|① 신호 전달|② 열쇠 복제|③ 신호 방해|
 |:---:|:---:|:---:|:---:|
@@ -183,7 +182,7 @@ draft: true
 
 드디어 여섯 번째 칸, `위험 값(Risk Value)`입니다! 두 번째 칸의 **아픔**과 다섯 번째 칸의 **쉬움**이 여기서 만나요. 결과는 **1부터 5까지**의 숫자이고, 1이 가장 작은 위험입니다 [1].  
 
-<p align="center"><img src="/_preview/auto10_4_matrix.gif" alt="risk_matrix"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1Ci8gsx_eyVPYJpNjTyhB-3rYB43-R54r" alt="risk_matrix"></p>
 
 |영향 \ 공격가능성|Very low|Low|Medium|High|
 |:---:|:---:|:---:|:---:|:---:|
