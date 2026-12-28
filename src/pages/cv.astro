@@ -28,7 +28,7 @@ const splitAward = (t: string) => {
   const m = t.match(/^(.*?)\s+-\s+(.*?)\s*\[([^\]]+)\]\s*$/);
   return m ? { name: m[1], org: m[2], date: m[3] } : { name: t, org: '', date: '' };
 };
-// 특허 문장: 저자, "한글 제목", "English title," 출원번호... → 영문 제목 / 한글 제목 / 번호 정보
+// 특허·SW 등록 문장: 저자, "한글 제목", "English title," 출원번호... → 영문 제목 / 한글 제목 / 번호 정보
 const splitPatent = (t: string) => {
   const q = [...t.matchAll(/"([^"]+)"/g)].map((m) => m[1].replace(/,$/, ''));
   const authors = t.split('"')[0].replace(/,\s*$/, '').trim();
@@ -132,6 +132,25 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
               <span class="num">[P{pubs.patents.length - i}]</span>
               <div>
                 <span set:html={me(x.authors.replace('이세한', '<b>이세한</b>'))} />, “{x.en}”
+                <span class="ko-title">({x.ko})</span>
+                <span class="muted">{x.rest}</span>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+
+    <section>
+      <h2>SW Registrations <span class="n">({pubs.software.length})</span></h2>
+      <ol class="pubs">
+        {pubs.software.map((p, i) => {
+          const x = splitPatent(p.text);
+          return (
+            <li>
+              <span class="num">[S{pubs.software.length - i}]</span>
+              <div>
+                <span set:html={x.authors.replace('이세한', '<b>이세한</b>')} />, “{p.url ? <a href={p.url}>{x.en}</a> : x.en}”
                 <span class="ko-title">({x.ko})</span>
                 <span class="muted">{x.rest}</span>
               </div>
