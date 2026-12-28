@@ -81,7 +81,7 @@ print(a, b)
 - `b = a` : `a`가 붙어 있는 값 10에 `b`라는 이름표를 **하나 더** 붙입니다.
 - `a = 20` : `a` 이름표를 떼서 20에 **옮겨 붙입니다.** 10에는 여전히 `b`가 붙어 있어요!
 
-<p align="center"><img src="/_preview/python03_1_nametag.png" alt="name_tag"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1iGCucJKbYzcJF4lkokCcXvjZqv748rSq" alt="name_tag"></p>
 
 지금은 "상자든 이름표든 결과는 똑같은데?"라고 느끼실 수 있어요. 맞습니다! 숫자나 글자에서는 차이가 보이지 않아요. 하지만 09편에서 배울 `리스트`에서는 이 차이 때문에 깜짝 놀랄 일이 생기니, **이름표**라는 것만 꼭 기억해주세요! 😉  
 
@@ -312,7 +312,7 @@ print(is_admin)
 False
 ```
 
-<p align="center"><img src="/_preview/python03_3_bool.png" alt="bool_trap"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1qX7Lxc7WW70qPO-Mdd22kEU6r7zSv3S2" alt="bool_trap"></p>
 
 `answer`가 정확히 `"True"`일 때만 참이 됩니다. 확실하지 않으면 **거짓**이 되니까 훨씬 안전하죠! 🛡️  
 
@@ -383,7 +383,7 @@ C 언어의 정수는 **넘쳐서** 위험했고, Python의 정수는 **끝없�
 
 제한이 생기기 전 버전인 Python 3.10.6으로 직접 시간을 재보면 이렇습니다.  
 
-<p align="center"><img src="/_preview/python03_2_digits.png" alt="int_conversion_time"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/11K8xxlaMH7FViciSq_EeoeP60TKmSJXN" alt="int_conversion_time"></p>
 
 숫자는 **8배** 길어졌을 뿐인데, 시간은 약 **60배**나 늘어났습니다! (정확한 시간은 컴퓨터마다 달라요.) 이런 숫자를 한꺼번에 여러 개 보낸다면... 서버가 왜 힘들어하는지 느껴지시죠? 😅  
 
