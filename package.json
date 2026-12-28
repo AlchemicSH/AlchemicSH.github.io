@@ -15,6 +15,10 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
-    "read-excel-file": "^9.3.28"
+    "read-excel-file": "^9.3.28",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0"
   }
 }

@@ -37,6 +37,17 @@ const names = { N: 'Network', S: 'Storage', O: 'OS Configuration', A: 'Applicati
           <div class="attacks" id="attacks" role="group" aria-labelledby="pick-title"></div>
         </div>
 
+        <div class="tools">
+          <div class="view" id="view" role="group">
+            <button type="button" data-view="3d">3D</button>
+            <button type="button" data-view="map" data-t="viewMap"></button>
+          </div>
+          <button type="button" class="btn sm" id="home" data-t="resetView"></button>
+          <button type="button" class="btn sm" id="save" data-t="save"></button>
+        </div>
+        <div class="scene" id="scene" hidden></div>
+        <p class="muted note drag" id="drag" data-t="drag" hidden></p>
+
         <div class="stage" id="stage">
           <svg class="wires" id="wires" aria-hidden="true"></svg>
           <div class="core" id="core">
@@ -68,9 +79,18 @@ const names = { N: 'Network', S: 'Storage', O: 'OS Configuration', A: 'Applicati
           <section>
             <h2 data-t="rateTitle"></h2>
             <p class="muted note" data-t="rateNote"></p>
+            <div class="versus">
+              <label for="versus" data-t="compareWith"></label>
+              <select id="versus"></select>
+            </div>
             <div class="rates" id="rates"></div>
           </section>
         </div>
+
+        <section id="overlap" hidden>
+          <h2 data-t="overlapTitle"></h2>
+          <div class="overlap" id="overlap-body"></div>
+        </section>
 
         <section>
           <h2 data-t="tableTitle"></h2>
@@ -82,6 +102,27 @@ const names = { N: 'Network', S: 'Storage', O: 'OS Configuration', A: 'Applicati
         <details class="data">
           <summary data-t="dataTitle"></summary>
           <p class="muted note" data-t="dataNote"></p>
+          <div class="view" id="kind" role="group">
+            <button type="button" data-kind="attack" data-t="kindAttack"></button>
+            <button type="button" data-kind="mtd" data-t="kindMtd"></button>
+          </div>
+          <form class="add" id="add">
+            <label><span data-t="fName"></span><select id="f-name"></select></label>
+            <label><span data-t="fSection"></span><select id="f-section">{Object.entries(names).map(([code, name]) => <option value={code}>{name}</option>)}</select></label>
+            <label><span data-t="thSurface"></span><input id="f-what" type="text" list="whats" required maxlength="60" autocomplete="off" /></label>
+            <datalist id="whats"></datalist>
+            <label class="mtd-only"><span data-t="thWhen"></span><select id="f-when"><option>Prevention</option><option>Detection</option></select></label>
+            <label class="mtd-only"><span data-t="thHow"></span><select id="f-how"></select></label>
+            <button type="submit" class="btn primary" data-t="add"></button>
+          </form>
+          <div class="rowset" id="rowset"></div>
+          <div class="acts">
+            <button type="button" class="btn" id="undo" data-t="undo" disabled></button>
+            <button type="button" class="btn" id="reset" data-t="reset"></button>
+          </div>
+          <div class="msg" id="msg" role="status"></div>
+          <details class="csv">
+          <summary data-t="csvTitle"></summary>
           <div class="editors">
             <div><label for="csv-mtd">MTD.csv</label><textarea id="csv-mtd" spellcheck="false" rows="12"></textarea>
               <label class="file"><span data-t="open"></span> MTD.csv<input type="file" accept=".csv,text/csv" data-for="csv-mtd" /></label></div>
@@ -89,10 +130,9 @@ const names = { N: 'Network', S: 'Storage', O: 'OS Configuration', A: 'Applicati
               <label class="file"><span data-t="open"></span> Attack_Info.csv<input type="file" accept=".csv,text/csv" data-for="csv-attack" /></label></div>
           </div>
           <div class="acts">
-            <button type="button" class="btn primary" id="apply" data-t="apply"></button>
-            <button type="button" class="btn" id="reset" data-t="reset"></button>
+            <button type="button" class="btn" id="apply" data-t="apply"></button>
           </div>
-          <div class="msg" id="msg" role="status"></div>
+          </details>
         </details>
       </div>
     </div>
@@ -103,6 +143,13 @@ const names = { N: 'Network', S: 'Storage', O: 'OS Configuration', A: 'Applicati
       <p data-t="about2"></p>
       <p><a href="https://doi.org/10.3390/s24134369" target="_blank" rel="noopener" data-t="paper"></a></p>
     </section>
+    <dialog class="shot" id="shot">
+      <img id="shot-img" alt="" />
+      <div class="acts">
+        <a class="btn primary" id="shot-save" data-t="download"></a>
+        <button type="button" class="btn" id="shot-close" data-t="close"></button>
+      </div>
+    </dialog>
     <p class="copy mono">
       사이버 공격 정보 연계 MTD 전략 구성 데이터 시각화 엔진 (MTD-Diorama)<br />
       Original program © 2022, web version © 2026 Se-Han Lee (C0D3_S). All rights reserved.<br />

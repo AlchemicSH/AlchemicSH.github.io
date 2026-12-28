@@ -1,6 +1,8 @@
 // MTD-Diorama 화면 (웹 버전). 원본 PyQt5 프로그램의 네 화면(다이어그램, MTD 표, 영역 비율, 대응률)을 그대로 옮겼어요.
-import { analyze, parseAttacks, parseMtds, type Attack, type CsvError, type Mtd, type Result, type Section } from '../lib/mtd-diorama/core';
+import { analyze, ATTACK_HEADER, compare, csvLine, MTD_HEADER, parseAttacks, parseMtds, type Attack, type CsvError, type Mtd, type Result, type Section } from '../lib/mtd-diorama/core';
 import { ATTACK_CSV, MTD_CSV } from '../lib/mtd-diorama/dataset';
+import { composeImage, paintStage } from '../lib/mtd-diorama/export-image';
+import type { DioramaScene } from './mtd-diorama-scene';
 
 type Lang = 'en' | 'ko';
 const TEXT: Record<string, [en: string, ko: string]> = {
@@ -23,11 +25,34 @@ const TEXT: Record<string, [en: string, ko: string]> = {
   thHow: ['How to move', '어떻게 바꿀까'],
   dataTitle: ['Try it with your own dataset', '내 데이터로 해보기'],
   dataNote: [
-    'Edit the two CSV files or open your own. Section codes: N network, S storage, O OS configuration, A application, L log. Everything stays in this browser tab.',
-    '두 CSV를 고치거나 내 파일을 열어보세요. 영역 코드는 N 네트워크, S 스토리지, O OS 설정, A 애플리케이션, L 로그예요. 데이터는 이 브라우저 탭 밖으로 나가지 않아요.',
+    'Add or remove rows and the diorama updates right away. Everything stays in this browser tab.',
+    '줄을 추가하거나 지우면 디오라마에 바로 반영돼요. 데이터는 이 브라우저 탭 밖으로 나가지 않아요.',
   ],
   open: ['Open', '열기:'],
-  apply: ['Apply dataset', '적용하기'],
+  apply: ['Apply CSV', 'CSV 적용하기'],
+  viewMap: ['Map', '평면 지도'],
+  resetView: ['Reset view', '시점 되돌리기'],
+  save: ['Save image', '이미지로 저장'],
+  download: ['Download PNG', 'PNG 내려받기'],
+  close: ['Close', '닫기'],
+  drag: ['Drag to turn the diorama. Click an MTD sign to trace it.', '끌면 디오라마가 돌아가요. MTD 표지판을 누르면 연결을 따라가요.'],
+  compareWith: ['Compare with', '비교할 공격'],
+  noCompare: ['No comparison', '비교 안 함'],
+  overlapTitle: ['Attack surfaces of the two attacks', '두 공격의 공격 표면'],
+  both: ['Both', '둘 다'],
+  only: ['Only', '이 공격만:'],
+  nothing: ['none', '없음'],
+  kindAttack: ['Attack information', '공격 정보'],
+  kindMtd: ['MTD strategy', 'MTD 전략'],
+  fName: ['Name', '이름'],
+  fSection: ['Section', '영역'],
+  add: ['Add', '추가하기'],
+  newName: ['new', '새로 만들기'],
+  undo: ['Undo', '실행 취소'],
+  remove: ['Remove', '지우기'],
+  exists: ['is already in the list.', '은(는) 이미 목록에 있어요.'],
+  lastRow: ['At least one row has to stay.', '적어도 한 줄은 남아 있어야 해요.'],
+  csvTitle: ['Edit as CSV or open a file', 'CSV로 고치거나 파일 열기'],
   reset: ['Back to the paper’s dataset', '논문 데이터로 되돌리기'],
   applied: ['Dataset applied.', '적용했어요.'],
   aboutTitle: ['About this engine', '이 엔진에 대해'],
@@ -78,6 +103,12 @@ let attacks: Attack[] = parseAttacks(ATTACK_CSV).data;
 let current = attacks[0].name;
 let result: Result;
 let pinned: string | null = null;
+let versus = '';                                   // 비교할 공격 이름, 비교하지 않으면 빈 글자
+let applied = { mtd: MTD_CSV, attack: ATTACK_CSV };  // 지금 화면에 반영된 데이터
+let undoStack: (typeof applied)[] = [];
+let kind: 'attack' | 'mtd' = 'attack';
+let scene: DioramaScene | null = null;
+let view: '3d' | 'map' = 'map';
 
 const pickLang = (pair: [string, string]) => pair[lang === 'en' ? 0 : 1];
 const t = (key: string) => pickLang(TEXT[key]);
@@ -111,6 +142,12 @@ function highlight(name: string | null) {
     if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', String(e.dataset.mtd === pinned));
   });
   root.querySelectorAll<HTMLElement>('[data-surface]').forEach((e) => e.classList.toggle('on', covered.includes(e.dataset.surface!)));
+  scene?.trace(name && covered.length ? name : null);
+}
+function pin(name: string) {
+  pinned = pinned === name ? null : name;
+  highlight(pinned);
+  drawDetail();
 }
 function drawDetail() {
   const box = $('detail');
@@ -128,10 +165,7 @@ root.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') hig
 root.addEventListener('pointerleave', () => highlight(pinned));
 root.addEventListener('click', (e) => {
   const name = mtdOf(e);
-  if (!name) return;
-  pinned = pinned === name ? null : name;
-  highlight(pinned);
-  drawDetail();
+  if (name) pin(name);
 });
 root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pinned) { pinned = null; highlight(null); drawDetail(); } });
 
@@ -246,7 +280,45 @@ function drawShare() {
   $('share').replaceChildren(ring, list);
 }
 
+/* ---------- 두 공격 비교 ---------- */
+function drawVersus() {
+  const others = attacks.filter((a) => a.name !== current);
+  if (!others.some((a) => a.name === versus)) versus = '';
+  const none = el('option', '', t('noCompare'));
+  none.value = '';
+  $('versus').replaceChildren(none, ...others.map((a) => el('option', '', a.name)));
+  $<HTMLSelectElement>('versus').value = versus;
+  $('overlap').hidden = !versus;
+}
+function drawComparison() {
+  const c = compare(result, analyze(attacks.find((a) => a.name === versus)!, mtds), mtds);
+  const legend = el('p', 'pair', '', el('i', 'k ans'), document.createTextNode(current), el('i', 'k second'), document.createTextNode(versus));
+  $('rates').replaceChildren(legend, ...c.rates.map((r) => {
+    const b = mtdButton(r.mtd, 'rate two');
+    const bar = (value: number, cls: string) => {
+      const fill = el('i', cls);
+      fill.style.width = `${value}%`;
+      return el('span', 'line', '', el('span', 'track', '', fill), el('b', '', `${value.toFixed(1)}%`));
+    };
+    b.replaceChildren(el('span', 'mono', r.mtd), el('span', 'bars', '', bar(r.a, ''), bar(r.b, 'second')));
+    b.setAttribute('aria-label', `${r.mtd}: ${current} ${r.a.toFixed(1)}%, ${versus} ${r.b.toFixed(1)}%`);
+    return b;
+  }));
+  const column = (title: string, whats: string[], cls = '') => el('div', cls, '', el('h3', '', `${title} (${whats.length})`),
+    whats.length ? el('ul', '', '', ...whats.map((w) => el('li', '', w))) : el('p', 'muted', t('nothing')));
+  $('overlap-body').replaceChildren(column(`${t('only')} ${current}`, c.onlyA), column(t('both'), c.both, 'both'), column(`${t('only')} ${versus}`, c.onlyB));
+}
+$('versus').addEventListener('change', (e) => {
+  versus = (e.target as HTMLSelectElement).value;
+  pinned = null;
+  drawVersus();
+  drawRates();
+  drawDetail();
+  highlight(null);
+});
+
 function drawRates() {
+  if (versus) { drawComparison(); return; }
   $('rates').replaceChildren(...result.rates.map((r) => {
     const b = mtdButton(r.mtd, 'rate');
     const fill = el('i');
@@ -276,6 +348,7 @@ function drawAttacks() {
     b.addEventListener('click', () => {
       current = a.name;
       pinned = null;
+      if (kind === 'attack') $<HTMLSelectElement>('f-name').value = current;
       $('attacks').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       render(true);
     });
@@ -289,14 +362,58 @@ const NAMES_LIST = (a: Attack) => {
 
 function render(animate = false) {
   result = analyze(attacks.find((a) => a.name === current)!, mtds);
+  drawVersus();
   drawIslands();
   drawShare();
   drawRates();
   drawTable();
   drawDetail();
   drawWires(animate);
+  scene?.show(result, animate);
   highlight(pinned);
 }
+
+/* ---------- 3D 보기와 평면 지도 ---------- */
+async function setView(next: typeof view) {
+  if (next === '3d' && !scene) {
+    try {
+      $('scene').dataset.none = t('none');
+      $('scene').hidden = false;
+      const { createScene } = await import('./mtd-diorama-scene');
+      scene = createScene($('scene'), { names: NAMES, onHover: (m) => highlight(m ?? pinned), onPick: pin });
+      scene.show(result, true);
+    } catch {
+      // WebGL 을 쓸 수 없는 브라우저에서는 평면 지도만 보여줘요
+      next = 'map';
+      $('view').hidden = true;
+    }
+  }
+  view = next;
+  $('scene').hidden = $('drag').hidden = $('home').hidden = view !== '3d';
+  stage.hidden = view === '3d';
+  root.querySelectorAll<HTMLElement>('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  scene?.setActive(view === '3d');
+  if (view === 'map') drawWires();
+  else scene?.trace(pinned);
+}
+root.querySelectorAll<HTMLElement>('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view as typeof view)));
+$('home').addEventListener('click', () => scene?.resetView());
+
+/* ---------- 이미지 저장 ---------- */
+$('save').addEventListener('click', () => {
+  const diagram = view === '3d' && scene ? scene.snapshot() : paintStage(stage, 2);
+  composeImage(diagram, result, root, t('rateTitle')).toBlob((blob) => {
+    if (!blob) return;
+    const image = $<HTMLImageElement>('shot-img'), link = $<HTMLAnchorElement>('shot-save');
+    if (image.src) URL.revokeObjectURL(image.src);
+    image.src = link.href = URL.createObjectURL(blob);
+    image.alt = `MTD-Diorama ${current}`;
+    link.download = `mtd-diorama-${current.replace(/[^\w-]+/g, '_')}.png`;
+    $<HTMLDialogElement>('shot').showModal();
+  });
+});
+$('shot-close').addEventListener('click', () => $<HTMLDialogElement>('shot').close());
+$('shot').addEventListener('click', (e) => { if (e.target === e.currentTarget) $<HTMLDialogElement>('shot').close(); });
 
 function setLang(next: Lang) {
   lang = next;
@@ -304,7 +421,9 @@ function setLang(next: Lang) {
   root.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t!); });
   root.querySelectorAll<HTMLElement>('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
   $('msg').replaceChildren();
+  $('scene').dataset.none = t('none');
   drawAttacks();
+  drawForm();
   render();
 }
 root.querySelectorAll<HTMLElement>('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang as Lang)));
@@ -315,16 +434,83 @@ function apply() {
   const errors = [...m.errors.map((e) => ['MTD.csv', e] as const), ...a.errors.map((e) => ['Attack_Info.csv', e] as const)];
   if (errors.length) {
     $('msg').replaceChildren(...errors.slice(0, 6).map(([file, e]) => el('p', 'err', `✕ ${file} ${lang === 'en' ? `line ${e.line}` : `${e.line}번째 줄`}: ${pickLang(ERRORS[e.code])}`)));
-    return;
+    return false;
+  }
+  if (mtdBox.value !== applied.mtd || attackBox.value !== applied.attack) {
+    undoStack = [...undoStack.slice(-19), applied];
+    applied = { mtd: mtdBox.value, attack: attackBox.value };
   }
   mtds = m.data;
   attacks = a.data;
   if (!attacks.some((x) => x.name === current)) current = attacks[0].name;
   pinned = null;
   drawAttacks();
+  drawForm();
   render(true);
   $('msg').replaceChildren(el('p', 'ok', `✓ ${t('applied')} MTD ${mtds.length}, Attack ${attacks.length}`));
+  return true;
 }
+const say = (text: string) => $('msg').replaceChildren(el('p', 'err', `✕ ${text}`));
+
+type Row = { name: string; section: Section; what: string; when?: string; how?: string };
+const rowsOf = (k: typeof kind): Row[] => (k === 'mtd'
+  ? mtds.flatMap((m) => m.moves.map((x) => ({ name: m.name, ...x })))
+  : attacks.flatMap((a) => a.surfaces.map((x) => ({ name: a.name, ...x }))));
+function writeRows(rows: Row[]) {
+  const text = [kind === 'mtd' ? MTD_HEADER : ATTACK_HEADER, ...rows.map((r) => csvLine(kind === 'mtd' ? [r.name, r.section, r.what, r.when!, r.how!] : [r.name, r.section, r.what]))].join('\n') + '\n';
+  mtdBox.value = applied.mtd;
+  attackBox.value = applied.attack;
+  (kind === 'mtd' ? mtdBox : attackBox).value = text;
+  apply();
+}
+/** 비어 있는 다음 번호로 새 이름을 만들어요 (예: Attack_05) */
+function nextName(): string {
+  const names = new Set(rowsOf(kind).map((r) => r.name)), prefix = kind === 'mtd' ? 'MTD_' : 'Attack_';
+  let n = names.size + 1;
+  while (names.has(prefix + String(n).padStart(2, '0'))) n++;
+  return prefix + String(n).padStart(2, '0');
+}
+function drawForm() {
+  root.querySelectorAll<HTMLElement>('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
+  $('add').classList.toggle('is-mtd', kind === 'mtd');
+  const rows = rowsOf(kind), names = [...new Set(rows.map((r) => r.name))], fresh = nextName();
+  const select = $<HTMLSelectElement>('f-name'), before = select.value;
+  const option = el('option', '', `+ ${fresh} (${t('newName')})`);
+  option.value = fresh;
+  select.replaceChildren(...names.map((n) => el('option', '', n)), option);
+  select.value = names.includes(before) ? before : kind === 'attack' ? current : names[0];
+  $('whats').replaceChildren(...[...new Set([...rowsOf('attack'), ...rowsOf('mtd')].map((r) => r.what))].map((w) => { const o = el('option'); o.value = w; return o; }));
+  if (!$('f-how').childElementCount) $('f-how').append(...Object.keys(HOW).map((h) => el('option', '', h)));
+  $('rowset').replaceChildren(...names.map((n) => el('div', '', '', el('b', 'mono', n), ...rows.filter((r) => r.name === n).map((r) => {
+    const x = el('button', '', '×');
+    x.type = 'button';
+    x.setAttribute('aria-label', `${t('remove')}: ${n} ${r.what}`);
+    x.addEventListener('click', () => (rows.length > 1 ? writeRows(rows.filter((o) => o !== r)) : say(t('lastRow'))));
+    return el('span', '', `${r.section} · ${r.what}${r.how ? ` · ${r.how}` : ''}`, x);
+  }))));
+  $<HTMLButtonElement>('undo').disabled = !undoStack.length;
+}
+root.querySelectorAll<HTMLElement>('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind as typeof kind; $('msg').replaceChildren(); drawForm(); }));
+$('add').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const value = (id: string) => $<HTMLInputElement | HTMLSelectElement>(id).value.trim();
+  const row: Row = { name: value('f-name'), section: value('f-section') as Section, what: value('f-what'), when: value('f-when'), how: value('f-how') };
+  if (!row.what) return;
+  const rows = rowsOf(kind);
+  if (rows.some((r) => r.name === row.name && r.what === row.what)) { say(`${row.name} · ${row.what} ${t('exists')}`); return; }
+  const at = rows.findLastIndex((r) => r.name === row.name);
+  if (kind === 'attack') current = row.name;
+  writeRows(at < 0 ? [...rows, row] : rows.toSpliced(at + 1, 0, row));
+  $<HTMLInputElement>('f-what').value = '';
+});
+$('undo').addEventListener('click', () => {
+  const back = undoStack.pop();
+  if (!back) return;
+  applied = back;
+  mtdBox.value = back.mtd;
+  attackBox.value = back.attack;
+  apply();
+});
 $('apply').addEventListener('click', apply);
 $('reset').addEventListener('click', () => { mtdBox.value = MTD_CSV; attackBox.value = ATTACK_CSV; apply(); });
 root.querySelectorAll<HTMLInputElement>('input[type=file]').forEach((input) => input.addEventListener('change', async () => {
@@ -337,5 +523,7 @@ mtdBox.value = MTD_CSV;
 attackBox.value = ATTACK_CSV;
 setLang('en');
 drawWires(true);
+// 넓은 화면은 3D, 좁은 화면은 글자가 잘 보이는 평면 지도로 시작해요
+setView(matchMedia('(min-width: 700px)').matches ? '3d' : 'map');
 new ResizeObserver(() => drawWires()).observe(stage);
 document.fonts?.ready.then(() => drawWires());
