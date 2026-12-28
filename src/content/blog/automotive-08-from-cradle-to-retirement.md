@@ -17,7 +17,7 @@ tags: [Automotive, Security, Standard, ISO 21434, TARA]
 
 <p align="center"><img src="https://lh3.googleusercontent.com/d/1vxJJkyaN1pW3zAD869cTFdUdLDasqp9A" alt="series_map"></p>
 
-## 0x01. Monday, 9 A.M.
+## 0x01. Where Do We Start?
 
 > 법은 읽었는데... 이제 뭐 하지? 😶
 
