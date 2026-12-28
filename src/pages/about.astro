@@ -10,16 +10,16 @@ const TYPE_ORDER = ['SCI', 'SCIE', 'SCOPUS', 'KCI', 'International Conference', 
 const types = TYPE_ORDER.filter((t) => pubs.papers.some((p) => p.type === t));
 const typeClass = (t: string) =>
   ({ SCI: 'sci', SCIE: 'sci', SCOPUS: 'sci', KCI: 'kci', 'International Conference': 'intl' } as Record<string, string>)[t] ?? 'dom';
-// 특허/수상/뉴스를 group 별로 묶기
-type Item = { group: string; id: string; url: string; text: string; extra?: { label: string; url: string }[] };
+// 특허/SW 등록/수상/뉴스를 group 별로 묶기
+type Item = { group: string; id: string; url?: string; text: string; extra?: { label: string; url: string }[] };
 const byGroup = (list: Item[]) => {
   const m = new Map<string, Item[]>();
   list.forEach((it) => m.set(it.group, [...(m.get(it.group) ?? []), it]));
   return [...m.entries()];
 };
-const sections = ([['Patents', pubs.patents], ['Awards & Certificates', pubs.awards], ['News', pubs.news]] as [string, Item[]][])
+const sections = ([['Patents', pubs.patents], ['SW Registrations', pubs.software], ['Awards & Certificates', pubs.awards], ['News', pubs.news]] as [string, Item[]][])
   .map(([label, list]) => ({ label, groups: byGroup(list), total: list.length }));
-const groupIcon = (g: string) => (/Award/.test(g) ? '🏆' : /Certificate/.test(g) ? '📜' : /Patent/.test(g) ? '💡' : /News/.test(g) ? '📰' : '•');
+const groupIcon = (g: string) => (/Award/.test(g) ? '🏆' : /Certificate/.test(g) ? '📜' : /Patent/.test(g) ? '💡' : /SW/.test(g) ? '💾' : /News/.test(g) ? '📰' : '•');
 // "Excellent Paper Award - CISC-W'22 [November 2022]" → 이름 / 주관 / 날짜로 나누기
 const splitAward = (t: string) => {
   const m = t.match(/^(.*?)\s+-\s+(.*?)\s*\[([^\]]+)\]\s*$/);
@@ -107,7 +107,6 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
             <span class="muted">{p.year}</span>
             <span class={`ptype ${typeClass(p.type)}`}>{p.type}</span>
             {p.badge && <span class="badge">{p.badge}</span>}
-            {p.swReg && <span class="badge" title="한국저작권위원회 컴퓨터프로그램저작물 등록번호">SW 등록 제 {p.swReg} 호</span>}
           </div>
           <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
           <p class="muted authors" set:html={hl(p.authors)} />
@@ -121,9 +120,9 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
     <p class="mono muted empty" id="pub-empty" hidden>No results found.</p>
   </section>
 
-  <!-- 특허 / 수상 / 뉴스 (publications.json 의 "group" 별로 묶어서 보여줘요) -->
+  <!-- 특허 / SW 등록 / 수상 / 뉴스 (publications.json 의 "group" 별로 묶어서 보여줘요) -->
   <section class="container section">
-    <h2 class="section-title"><span class="num">04.</span> Patents · Awards · News</h2>
+    <h2 class="section-title"><span class="num">04.</span> Patents · SW Registrations · Awards · News</h2>
     <div class="three">
       {sections.map(({ label, groups, total }) => (
         <details class="card reveal" open={label !== 'News'}>
@@ -151,9 +150,11 @@ const hl = (s: string) => s.replace(/Se-Han Lee\*?/g, (m) => `<mark>${m}</mark>`
                 <ul class="simple">
                   {list.map((it) => (
                     <li>
-                      <a class="mono pid" href={it.url} target="_blank" rel="noopener">{it.id}</a>
-                      {label === 'Patents' && (it.text.includes('등록번호')
-                        ? <span class="pstate reg mono">Granted</span>
+                      {it.url
+                        ? <a class="mono pid" href={it.url} target="_blank" rel="noopener">{it.id}</a>
+                        : <span class="mono pid">{it.id}</span>}
+                      {(label === 'Patents' || label === 'SW Registrations') && (it.text.includes('등록번호')
+                        ? <span class="pstate reg mono">{label === 'Patents' ? 'Granted' : 'Registered'}</span>
                         : <span class="pstate mono">Published</span>)}
                       {' '}{it.text}
                     </li>
