@@ -1,6 +1,6 @@
 // MTD-Diorama: 공격 정보와 MTD 전략을 연결하는 계산 부분 (화면과 분리)
 // 원본: MTD-Diorama (Python + PyQt5), 한국저작권위원회 등록번호 C-2026-072854
-// Copyright (c) 2022-2026 Se-Han Lee (C0D3_S). All rights reserved.
+// Original program (c) 2022, web version (c) 2026 Se-Han Lee (C0D3_S). All rights reserved.
 
 export const SECTIONS = ['N', 'S', 'O', 'A', 'L'] as const;
 export type Section = (typeof SECTIONS)[number];
