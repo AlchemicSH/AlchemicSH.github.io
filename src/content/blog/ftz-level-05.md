@@ -15,7 +15,7 @@ tags: [FTZ, HackerSchool, Linux, Security]
 
 </div>
 
-<p align="center"><img src="/_preview/ftz05_1_map.gif" alt="level_map"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/12aZlZbaYdk77HWr_kK-JXAw7ga4PeNZR" alt="level_map"></p>
 
 ## 0x01. The Hint
 
@@ -40,7 +40,7 @@ level5.tmp 라는 이름의 임시파일을 생성한다.
 
 `/usr/bin/level5`의 동작을 정리하면 이렇습니다. (실제 바이너리를 분석한 내용이에요.)
 
-<p align="center"><img src="/_preview/ftz05_2_tmpfile.png" alt="level5_logic"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1wuK_3TGaw8yG1JTk6u48x5CzIUiylX9l" alt="level5_logic"></p>
 
 ```c
 // /usr/bin/level5 (setuid → level6 권한으로 실행)
@@ -69,7 +69,7 @@ remove("/tmp/level5.tmp");                  // ③ 그 이름을 삭제
 
 > 비밀번호를 내 파일로 받아내기 🪝
 
-<p align="center"><img src="/_preview/ftz05_3_symlink.gif" alt="symlink_attack"></p>
+<p align="center"><img src="https://lh3.googleusercontent.com/d/1pytMdWFUbhmwjbbDfQijw3hfNKHgjK4f" alt="symlink_attack"></p>
 
 작전은 세 단계입니다.
 
