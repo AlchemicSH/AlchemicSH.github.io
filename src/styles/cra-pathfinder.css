@@ -671,6 +671,8 @@
 .crp .lvl.l3 { color: var(--onAccent); }
 /* SBOM 그림: 붉게 바뀐 칸의 글자는 늘 흰색, 설명 칸은 글이 길어져도 아래 표가 밀리지 않게 */
 .crp .sbfig.al .sfr.on text { fill: #fff; }
+.crp .sbfig.al .sfr.on text.v { opacity: 1; }
+:root:not([data-theme='dark']) .crp .sfsvg .sfn.nb .u { fill: #92400e; }
 @media (min-width: 900px) { .crp .sbfig .sfbar { min-height: 120px; } }
 /* CVSS 계산기: 점수 색은 어두운 색이라 다크 모드 글자에서는 밝게 */
 :root[data-theme='dark'] .crp :is(.cvnum strong, .cvb.ok strong, .cvt strong) { filter: brightness(2.3); }
