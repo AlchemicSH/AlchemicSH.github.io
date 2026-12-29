@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import { SITE, ADSENSE } from '../consts';
+import { SITE, ADSENSE, GA_ID } from '../consts';
 
 interface Props { title?: string; description?: string; }
 const { title, description = SITE.description } = Astro.props;
@@ -33,6 +33,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+    <!-- 구글 애널리틱스: 실제 사이트 주소에서만 측정해요 (내 PC 미리보기는 통계에서 제외) -->
+    {GA_ID && (
+      <script is:inline define:vars={{ GA_ID }}>
+        if (location.hostname.endsWith('softtrack.co.kr')) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', GA_ID);
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+        }
+      </script>
+    )}
 
     <!-- 구글 애드센스: consts.ts 에 client 를 넣었을 때만 들어가요 -->
     {ADSENSE.client && (
