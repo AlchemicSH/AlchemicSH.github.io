@@ -5,8 +5,9 @@ import Footer from '../components/Footer.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { SITE, ADSENSE, GA_ID } from '../consts';
 
-interface Props { title?: string; description?: string; }
-const { title, description = SITE.description } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; }
+// noindex: 검색에 안 잡혀도 되는 페이지 (태그 목록, 글이 없는 카테고리, 404)
+const { title, description = SITE.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.shortTitle}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -17,6 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

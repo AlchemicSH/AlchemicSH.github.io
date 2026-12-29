@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
-<BaseLayout title={`#${tag}`}>
+<BaseLayout title={`#${tag}`} noindex>
   <section class="container section">
     <p class="mono muted">$ grep -rl "#{tag}" ~/blog</p>
     <h1 class="mono">#{tag} <span class="muted">({posts.length})</span></h1>

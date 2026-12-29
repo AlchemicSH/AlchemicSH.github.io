@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.softtrack.co.kr/sitemap-index.xml

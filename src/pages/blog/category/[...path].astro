@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 const { name, label, posts } = Astro.props;
 const { path } = Astro.params;
 ---
-<BaseLayout title={`${name} 카테고리`} description={`${label} 카테고리의 글 모음`}>
+<BaseLayout title={`${name} 카테고리`} description={`${label} 카테고리의 글 모음`} noindex={posts.length === 0}>
   <BlogListing
     posts={posts}
     prompt={`$ ls -lt ~/blog/${label}/`}
