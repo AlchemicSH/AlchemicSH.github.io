@@ -3,6 +3,7 @@ import { byNewest } from '../utils/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Terminal from '../components/Terminal.astro';
 import ParticleField from '../components/ParticleField.astro';
+import NewYear from '../components/NewYear.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 import { ROLES } from '../consts';
@@ -26,6 +27,7 @@ const focus = [
 ];
 ---
 <BaseLayout>
+  <NewYear />
   <!-- ========== HERO ========== -->
   <section class="hero">
     <ParticleField />

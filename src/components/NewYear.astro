@@ -1,0 +1,201 @@
+---
+// 새해 첫날 이벤트: 홈 화면에 불꽃놀이와 새해 인사를 보여줘요.
+// 아래 시간(한국 시간 기준) 안에서만 나타나고, 지나면 저절로 사라져요.
+const YEAR = 2027;
+const FROM = Date.parse(`${YEAR}-01-01T00:00:00+09:00`);
+const UNTIL = Date.parse(`${YEAR}-01-02T00:00:00+09:00`);
+---
+<div class="ny-bar" id="ny-bar" hidden>
+  <span>🎆 <strong>Happy New Year {YEAR}!</strong> <span lang="ko">새해 복 많이 받으세요!</span></span>
+  <button class="mono" id="ny-replay" type="button">▶ fireworks</button>
+</div>
+
+<div class="ny-sky" id="ny-sky" role="dialog" aria-modal="true" aria-label={`Happy New Year ${YEAR}`} data-from={FROM} data-until={UNTIL} data-year={YEAR} hidden>
+  <canvas id="ny-canvas"></canvas>
+  <div class="ny-text">
+    <p class="mono ny-cmd">$ echo "Happy New Year {YEAR}"</p>
+    <p class="ny-title" lang="ko">새해 복 많이 받으세요!</p>
+    <p class="ny-sub">Wishing you a safe and secure {YEAR} 🔐</p>
+  </div>
+  <button class="mono ny-close" id="ny-close" type="button">close ✕</button>
+</div>
+
+<script is:inline>
+  // 화면이 깜빡이지 않게 여기서 바로 보여줄지 정해요. 불꽃놀이는 방문(탭)마다 한 번만 자동으로 나와요.
+  (() => {
+    const sky = document.getElementById('ny-sky');
+    const now = Date.now();
+    if (now < Number(sky.dataset.from) || now >= Number(sky.dataset.until)) return;
+    document.getElementById('ny-bar').hidden = false;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && !sessionStorage.getItem('ny-seen')) sky.hidden = false;
+  })();
+</script>
+
+<script>
+  const sky = document.getElementById('ny-sky')!;
+  const canvas = document.getElementById('ny-canvas') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const closeBtn = document.getElementById('ny-close') as HTMLButtonElement;
+  const replayBtn = document.getElementById('ny-replay') as HTMLButtonElement;
+
+  type Spark = { x: number; y: number; vx: number; vy: number; life: number; max: number; hue: number; light: number; size: number; drag: number; fall: number; flicker: boolean };
+  type Rocket = { x: number; y: number; vy: number; top: number; hue: number; text: boolean };
+  let sparks: Spark[] = [];
+  let rockets: Rocket[] = [];
+  let W = 0, H = 0, raf = 0, last = 0, clock = 0, nextLaunch = 0, textDone = false;
+  const SHOW = 13;           // 자동으로 닫히기까지 걸리는 시간(초)
+  const TEXT_AT = 5.2;       // 연도 모양 불꽃을 쏘아 올리는 때(초)
+  const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const launch = (x = rand(W * .12, W * .88), top = rand(H * .12, H * .45), text = false) => {
+    rockets.push({ x, y: H, vy: -Math.sqrt(2 * 420 * (H - top)), top, hue: rand(0, 360), text });
+  };
+
+  const burst = (r: Rocket) => {
+    const base = Math.min(W, H);
+    if (r.text) return burstText(r);
+    const kind = Math.random();
+    const n = W < 600 ? 80 : 130;
+    const power = base * rand(.32, .5);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + rand(-.04, .04);
+      // 고리 모양 / 버드나무처럼 늘어지는 모양 / 꽉 찬 공 모양
+      const ring = kind < .25, willow = kind > .72;
+      const v = ring ? power * rand(.95, 1.05) : power * Math.sqrt(Math.random()) * 1.1;
+      const max = willow ? rand(2, 3) : rand(1.1, 1.9);
+      sparks.push({
+        x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * (ring ? .55 : 1), life: max, max,
+        hue: willow ? 42 : r.hue + rand(-18, 18) + (Math.random() < .2 ? 60 : 0), light: willow ? 66 : 62,
+        size: rand(1.1, 2.3), drag: willow ? 1.9 : 1.6, fall: willow ? 95 : 70, flicker: Math.random() < .35,
+      });
+    }
+  };
+
+  // 글자를 점으로 바꿔서, 점마다 불꽃 하나가 날아가 멈추게 해요
+  const burstText = (r: Rocket) => {
+    const size = Math.min(W * .3, H * .3, 230);
+    const off = document.createElement('canvas');
+    off.width = Math.ceil(size * 3); off.height = Math.ceil(size * 1.2);
+    const o = off.getContext('2d', { willReadFrequently: true })!;
+    o.font = `800 ${size}px 'JetBrains Mono', monospace`;
+    o.textAlign = 'center'; o.textBaseline = 'middle';
+    o.fillText(sky.dataset.year!, off.width / 2, off.height / 2);
+    const px = o.getImageData(0, 0, off.width, off.height).data;
+    const gap = Math.max(5, Math.round(size / 26));
+    const drag = 3.2;
+    for (let y = 0; y < off.height; y += gap) for (let x = 0; x < off.width; x += gap) {
+      if (px[(y * off.width + x) * 4 + 3] < 128) continue;
+      const max = rand(3, 3.8);
+      sparks.push({
+        x: r.x, y: r.y, vx: (x - off.width / 2) * drag, vy: (y - off.height / 2) * drag, life: max, max,
+        hue: 28 + (x / off.width) * 300, light: 38, size: gap * .3, drag, fall: 5, flicker: Math.random() < .3,
+      });
+    }
+  };
+
+  const frame = (t: number) => {
+    const dt = Math.min((t - last) / 1000, .04); last = t; clock += dt;
+
+    // 이전 화면을 조금씩 지워서 꼬리가 남게
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(.0015, dt)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    if (!textDone && clock > TEXT_AT) { textDone = true; launch(W / 2, H * .3, true); }
+    // 연도가 떠 있는 동안에는 잠깐 쉬고, 마지막에 한꺼번에 터뜨려요
+    const quiet = clock > TEXT_AT - .4 && clock < TEXT_AT + 3.6;
+    if (!quiet && clock > nextLaunch && clock < SHOW - 2) {
+      const finale = clock > TEXT_AT + 3.6;
+      launch(); if (finale || Math.random() < .4) launch();
+      nextLaunch = clock + (finale ? rand(.18, .35) : rand(.35, .75));
+    }
+
+    rockets = rockets.filter((r) => {
+      r.vy += 420 * dt; r.y += r.vy * dt;
+      ctx.fillStyle = `hsl(${r.hue} 100% 80%)`;
+      ctx.beginPath(); ctx.arc(r.x + rand(-.6, .6), r.y, 1.8, 0, 7); ctx.fill();
+      if (r.vy < -25) return true;
+      burst(r); return false;
+    });
+
+    sparks = sparks.filter((s) => {
+      s.life -= dt; if (s.life <= 0) return false;
+      const k = Math.exp(-s.drag * dt);
+      s.vx *= k; s.vy = s.vy * k + s.fall * dt;
+      s.x += s.vx * dt; s.y += s.vy * dt;
+      let a = Math.min(1, (s.life / s.max) * 1.6);
+      if (s.flicker && s.life < s.max * .6) a *= rand(.25, 1);
+      ctx.fillStyle = `hsl(${s.hue} 100% ${s.light}% / ${a})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, 7); ctx.fill();
+      return true;
+    });
+
+    if (clock > SHOW) return close();
+    raf = requestAnimationFrame(frame);
+  };
+
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+  const open = () => {
+    sessionStorage.setItem('ny-seen', '1');
+    sky.hidden = false; sky.classList.remove('out');
+    sparks = []; rockets = []; clock = 0; nextLaunch = 0; textDone = false;
+    resize(); addEventListener('resize', resize); addEventListener('keydown', onKey);
+    closeBtn.focus({ preventScroll: true });
+    cancelAnimationFrame(raf);
+    last = performance.now(); raf = requestAnimationFrame(frame);
+  };
+  function close() {
+    if (sky.classList.contains('out')) return;
+    sky.classList.add('out');
+    removeEventListener('resize', resize); removeEventListener('keydown', onKey);
+    setTimeout(() => { sky.hidden = true; cancelAnimationFrame(raf); }, 700);
+  }
+
+  closeBtn.addEventListener('click', close);
+  replayBtn.addEventListener('click', open);
+  // 밤하늘을 누르면 그 자리에 불꽃을 하나 더!
+  canvas.addEventListener('pointerdown', (e) => launch(e.clientX, Math.min(e.clientY, H * .8)));
+  if (!sky.hidden) open();
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .ny-bar {
+    display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: center; text-align: center;
+    padding: .6rem 1rem; font-size: .92rem; color: #fff; word-break: keep-all;
+    background: linear-gradient(90deg, #1e1b4b, #5b21b6, #9d174d);
+  }
+  .ny-bar button {
+    font-size: .78rem; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4);
+    border-radius: 999px; padding: .2rem .75rem; cursor: pointer;
+  }
+  .ny-bar button:hover { background: rgba(255,255,255,.28); }
+
+  .ny-sky {
+    position: fixed; inset: 0; z-index: 90; overflow: hidden; color: #fff;
+    background: radial-gradient(120% 80% at 50% 110%, #2e1065 0%, #0f1033 45%, #04050f 100%);
+    transition: opacity .7s;
+  }
+  .ny-sky.out { opacity: 0; pointer-events: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ny-text { position: absolute; left: 0; right: 0; bottom: 13vh; padding: 0 1.2rem; text-align: center; pointer-events: none; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+  .ny-text p { margin: 0; animation: ny-up .9s both; }
+  .ny-cmd { font-size: clamp(.8rem, 2.4vw, 1rem); color: #86efac; }
+  .ny-text .ny-title { margin: .5rem 0; font-size: clamp(2rem, 7.5vw, 4.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; word-break: keep-all; animation-delay: .35s; }
+  .ny-text .ny-sub { font-size: clamp(.95rem, 2.8vw, 1.2rem); color: #e0e7ff; animation-delay: .7s; }
+  @keyframes ny-up { from { opacity: 0; transform: translateY(18px); } }
+  .ny-close {
+    position: absolute; top: 1rem; right: 1rem; font-size: .85rem; color: #fff; cursor: pointer;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); border-radius: 9px; padding: .45rem .8rem;
+  }
+  .ny-close:hover { background: rgba(255,255,255,.25); }
+</style>
